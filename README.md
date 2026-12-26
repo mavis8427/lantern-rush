@@ -31,7 +31,7 @@ The host's browser runs the game, so the host needs to keep the page open. Messa
 
 ## Learning
 
-- **Firefly school:** a short lesson of words, maths and science opens the next stall. A wrong answer is explained and comes back later, with no penalty.
+- **Firefly school:** a short lesson opens the next stall. The Grade 4 level has word cards in Chinese, English, French and Spanish, plus French and English language arts, beginner Spanish, Chinese, maths and Canadian social studies. Maths and social studies can be asked in French. Three other age levels cover words, maths and science. A wrong answer is explained and comes back later, with no penalty.
 - **Times tables:** when the clock runs out, three right answers give 30 more seconds, once per round. When the day's play time is used up, eight right answers give five more minutes, up to twenty a day.
 - **Grown-ups:** behind a multiplication question, choose the age level, subjects, number of questions and daily minutes, turn lessons off, or open every stall.
 
