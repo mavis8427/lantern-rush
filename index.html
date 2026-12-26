@@ -866,7 +866,11 @@ function controllers() {
   });
 }
 let last = performance.now();
-function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; if (state === 'play') { controllers(); if (net.role === 'guest') net.glide(dt); else step(dt); hud(); } draw(); requestAnimationFrame(loop); }
+function loop(now) {                         // on a slow phone, take several small steps per frame so the game keeps real time
+  let left = Math.min(1.2, Math.max(0, now - last) / 1000); last = now; clock += left;
+  if (state === 'play') { controllers(); while (left > .0005 && state === 'play') { const dt = Math.min(.05, left); left -= dt; net.role === 'guest' ? net.glide(dt) : step(dt); } hud(); }
+  draw(); requestAnimationFrame(loop);
+}
 labels(); home(); requestAnimationFrame(loop);
 { const m = /^#join-([A-Za-z0-9]{6})$/.exec(location.hash); if (m && ONLINE) { mode = 2; home(); net.join(m[1].toUpperCase()); } }
 if (location.hash === '#test') window.T_ = {net, free, spots, get state() { return state; }, LEVELS, intro, playStep, musicOn, get beat() { return beat; }, get ac() { return ac; }, step, tapTile, play, get G() { return G; }, get active() { return active; }, set active(v) { active = v; }, stop() { state = 'pause'; }, go() { state = 'play'; }};
