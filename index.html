@@ -80,6 +80,11 @@ footer{display:flex;align-items:center;gap:12px;padding:8px var(--r) var(--b) va
 #card #lwhy{background:#05262b;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:17px;max-width:none}#lgo{width:100%;min-height:54px;font-size:19px;margin-top:12px}
 #next{order:-1;flex:1 0 100%!important;min-height:54px;font-size:19px}#offer{text-align:center}#offer p{margin-inline:auto}#whats{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}#whats button{white-space:normal;padding:4px 4px 9px;border:3px solid #2c0f1e;border-radius:18px;background:var(--cream);font-size:14px;line-height:1.2}#whats [aria-pressed=true]{background:#ffe08a}#whats canvas{display:block;width:100%}#whats small{display:block;font-size:13px;font-weight:600;color:#8a3a2a;margin-top:2px}
 #adult h3{font-size:15px;margin:14px 0 6px;color:var(--butter)}#adult .seg{margin:0;flex-wrap:wrap}#adult .seg button{padding:8px 6px;font-size:15px;white-space:normal;flex:1 1 52px}#card #aq{font-size:30px;font-weight:800;color:#ffe08a}#aa{flex:1;min-width:100px;height:48px;border:3px solid #2c0f1e;border-radius:14px;font:800 22px Nunito,sans-serif;padding:0 12px;background:var(--cream);color:var(--ink)}
+#bwho{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 14px 4px 8px;margin-bottom:10px;background:var(--cream)}#bwho canvas{width:46px;height:44px}#bwho b{display:block;font-size:17px;line-height:1.15}#bwho small{font-size:13px;font-weight:600}
+#wpick,#wfaces{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px}#wfaces{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}#wpick button,#wfaces button{padding:6px 6px 12px;border:3px solid #2c0f1e;border-radius:20px;background:var(--cream);white-space:normal}#wfaces button{padding:3px;border-radius:14px}#wpick canvas,#wfaces canvas{display:block;width:100%}#wpick b{display:block;font-size:20px;overflow-wrap:anywhere}#wpick small{font-size:14px;font-weight:600}#wfaces [aria-pressed=true]{background:#ffe08a;outline:3px solid #ffe08a}
+#who h3,#adult h3{font-size:15px;margin:14px 0 6px;color:var(--butter)}#wname,#fin{width:100%;height:50px;border:3px solid #2c0f1e;border-radius:14px;font:800 19px Nunito,sans-serif;padding:0 14px;background:var(--cream);color:var(--ink);-webkit-user-select:text;user-select:text}#wlevels{flex-wrap:wrap}#wlevels button{flex:1 1 30%;padding:8px 6px;font-size:15px}
+#famcard{background:#05262b;border-radius:18px;padding:4px 14px 14px;margin-top:10px}#famcard p{font-size:15px}#fcode{display:block;font-size:clamp(17px,5vw,22px);letter-spacing:.04em;color:#ffe08a;-webkit-user-select:text;user-select:text}#fenter{display:flex;gap:8px;margin-top:10px}#fin{flex:1;min-width:0;font-size:16px}#famcard a{color:var(--butter)}#card #fstate:empty,#card #jstate:empty{display:none}#card #fstate{margin:10px 0 0;color:#7fe0d2}#premove[data-sure]{background:#ffb39f}
+#lopts.big{grid-template-columns:repeat(3,minmax(0,1fr))}#lopts.big button{min-height:110px;font-size:46px;padding:4px}#lopts.big canvas,#lopts.cards canvas{display:block;width:100%}
 #lang{float:right;margin-top:4px;background:var(--cream)}
 #card p{margin:6px 0 14px;max-width:52ch}
 #levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -124,17 +129,23 @@ header{background:linear-gradient(#86303f,#6d2233);border-bottom:4px solid #2c0f
 </style>
 <div id="menu"><div id="hero"><h1 data-t>Lantern Rush</h1></div><div id="card"><button id="lang"></button>
 <div id="home">
+<button id="bwho"><canvas width="200" height="190"></canvas><span><b id="hname"></b><small data-t>Tap to change player</small></span></button>
 <p data-t>Two lantern spirits, one busy night-market stall. Prep, cook, serve, and don't let your flames burn low.</p>
-<div id="mode" class="seg"><button id="m1" aria-pressed="true" data-t>One player</button><button id="m2" aria-pressed="false" data-t>Play online</button></div><div id="diff" class="seg"><button id="d0" data-t>Normal</button><button id="d1" data-t>Relaxed</button></div><section id="net" hidden>
+<div id="mode" class="seg"><button id="m1" aria-pressed="true" data-t>One player</button><button id="m2" aria-pressed="false" data-t>Play online</button></div><div id="diff" class="seg"><button id="d0" data-t>Normal</button><button id="d1" data-t>Relaxed</button><button id="d2" data-t>Little chef</button></div><section id="net" hidden>
 <div id="nstart"><button id="ncreate" class="go" data-t>Create a room</button><form id="njoin"><input id="ncode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="ABC234" aria-label="Room code"><button data-t>Join</button></form></div>
 <div id="nroom" hidden><div id="nhead"><div><span data-t>Room code</span><b class="n" id="nshow"></b></div><button id="ninvite" class="go" data-t>Send invite link</button><button id="nleave" data-t>Leave room</button></div><div id="nwho"></div></div>
 <p id="nmsg" role="status"></p><p id="nsite" hidden><a href="https://mavis8427.github.io/lantern-rush/" target="_blank" rel="noopener" data-t>Open the Lantern Rush website to play online</a></p></section>
 <p id="how"></p><div id="xrow"><button id="bwear"><b data-t>Dress up</b><small><i class="coin"></i><span id="hcoins">0</span></small></button><button id="blearn"><b data-t>Firefly school</b><small data-t>Practise any time</small></button><button id="badult"><b data-t>Grown-ups</b><small data-t>Lessons and time</small></button></div><p id="htime"></p><div id="levels"></div><p id="lockmsg" role="status"></p></div>
 <div id="learn" hidden><div id="ltop"><canvas id="lface" width="160" height="140"></canvas><div id="lflies" role="img"></div><button id="lquit" data-t>Stop</button></div><p id="lsub"></p><h2 id="lq"></h2><canvas id="lpic" width="640" height="200" hidden></canvas><button id="lhear" data-t hidden>Hear it</button><div id="lopts"></div><p id="lwhy" role="status"></p><button id="lgo" class="go" hidden></button></div>
 <div id="offer" hidden><canvas id="oface" width="160" height="140"></canvas><h2 id="ot"></h2><p id="op"></p><div class="row"><button id="ono"></button><button id="oyes" class="go" data-t>Earn more time</button></div></div>
+<div id="who" hidden><h2 data-t>Who is playing?</h2><div id="wpick"></div><div class="row"><button id="wnew" data-t>Add a player</button></div>
+<form id="wadd" hidden><h3 data-t>Nickname</h3><input id="wname" maxlength="12" autocomplete="off" aria-label="Nickname"><h3 data-t>Picture</h3><div id="wfaces"></div><h3 id="wlt" data-t>Lessons</h3><div class="seg" id="wlevels"><button type="button" data-v="4" data-t>Kindergarten</button><button type="button" data-v="3" data-t>Grade 4</button><button type="button" data-v="0" data-t>Ages 5–7</button><button type="button" data-v="1" data-t>Ages 8–10</button><button type="button" data-v="2" data-t>Ages 11–13</button></div><div class="row"><button type="button" id="wcancel" data-t>Back</button><button id="wok" class="go" data-t>Ready to play</button></div></form></div>
+<div id="fjoin" hidden><h2 data-t>Join your family on this device?</h2><p data-t>This device will get the same players, stars and coins. Only say yes if the link came from your own family.</p><p id="jstate" role="status"></p><div class="row"><button id="jno" data-t>Not now</button><button id="jyes" class="go" data-t>Yes, join</button></div></div>
 <div id="wear" hidden><h2 data-t>Dress up</h2><p><i class="coin"></i> <b id="wcoins"></b> <span data-t>coins. Earn more by playing and learning.</span></p><div id="whats"></div><p id="wmsg" role="status"></p><div class="row"><button id="wback" data-t>Back</button></div></div>
 <div id="adult" hidden><h2 data-t>Grown-ups</h2><form id="agate"><p data-t>Answer this to open the settings.</p><p id="aq"></p><div class="row"><input id="aa" inputmode="numeric" autocomplete="off" aria-label="Answer"><button class="go" data-t>Open</button></div></form>
-<div id="aset"><h3 data-t>Lesson before the next stall</h3><div class="seg"><button id="aon" data-t>On</button><button id="aoff" data-t>Off</button></div><h3 data-t>Level</h3><div class="seg"><button id="al3" data-t>Grade 4</button><button id="al0" data-t>Ages 5–7</button><button id="al1" data-t>Ages 8–10</button><button id="al2" data-t>Ages 11–13</button></div><h3 data-t>Correct answers needed</h3><div class="seg"><button id="an3">3</button><button id="an5">5</button><button id="an8">8</button></div><h3 data-t>Subjects</h3><div class="seg" id="snew"><button id="g4fr" data-t>French</button><button id="g4en" data-t>English class</button><button id="g4es" data-t>Spanish</button><button id="g4zh" data-t>Chinese</button><button id="g4math" data-t>Maths</button><button id="g4soc" data-t>Social studies</button><button id="g4sci" data-t>Science</button></div><div class="seg" id="sold"><button id="aswords" data-t>Words</button><button id="asmath" data-t>Maths</button><button id="assci" data-t>Science</button></div><div id="sfr"><h3 data-t>Ask maths and social studies in</h3><div class="seg"><button id="fq0" data-t>Game language</button><button id="fq1">Français</button></div></div><h3 data-t>Play time each day, in minutes</h3><div class="seg"><button id="am0" data-t>No limit</button><button id="am15">15</button><button id="am30">30</button><button id="am45">45</button><button id="am60">60</button></div><h3 data-t>Times tables for 30 more seconds in a stall</h3><div class="seg"><button id="atab" data-t>Offer it</button></div><h3 data-t>Right answers so far</h3><p id="arep"></p><div class="row"><button id="aopen" data-t>Open every stall</button></div></div><div class="row"><button id="aback" data-t>Back</button></div></div>
+<div id="aset"><div id="famcard"><h3 data-t>Same players on every device</h3><div id="foff"><p data-t>Make a family code on this device, then open the link on the other one. Names, stars, coins and lessons are encrypted before they leave, and only devices with the code can read them.</p><div class="row"><button id="fmake" class="go" data-t>Make a family code</button></div><form id="fenter"><input id="fin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="22" placeholder="ABCD-2345-…" aria-label="Family code"><button data-t>Use a code</button></form></div>
+<div id="fon"><p><span data-t>Family code. Keep it private, like a house key.</span><b id="fcode"></b></p><div class="row"><button id="fsend" class="go" data-t>Send to another device</button><button id="fstop" data-t>Stop on this device</button></div></div><p id="fstate" role="status"></p><p id="fsite" hidden><a href="https://mavis8427.github.io/lantern-rush/" target="_blank" rel="noopener" data-t>Open the website to share players between devices</a></p></div>
+<h3><span data-t>Settings for</span> <span id="pname"></span></h3><div class="row"><button id="pedit" data-t>Change name or picture</button><button id="premove" data-t>Remove this player</button></div><h3 data-t>Lesson before the next stall</h3><div class="seg"><button id="aon" data-t>On</button><button id="aoff" data-t>Off</button></div><h3 data-t>Level</h3><div class="seg"><button id="al4" data-t>Kindergarten</button><button id="al3" data-t>Grade 4</button><button id="al0" data-t>Ages 5–7</button><button id="al1" data-t>Ages 8–10</button><button id="al2" data-t>Ages 11–13</button></div><h3 data-t>Correct answers needed</h3><div class="seg"><button id="an3">3</button><button id="an5">5</button><button id="an8">8</button></div><h3 data-t>Subjects</h3><div class="seg" id="slit"><button id="k5zh" data-t>Chinese</button><button id="k5en" data-t>English class</button><button id="k5fr" data-t>French</button><button id="k5math" data-t>Counting</button></div><div class="seg" id="snew"><button id="g4fr" data-t>French</button><button id="g4en" data-t>English class</button><button id="g4es" data-t>Spanish</button><button id="g4zh" data-t>Chinese</button><button id="g4math" data-t>Maths</button><button id="g4soc" data-t>Social studies</button><button id="g4sci" data-t>Science</button></div><div class="seg" id="sold"><button id="aswords" data-t>Words</button><button id="asmath" data-t>Maths</button><button id="assci" data-t>Science</button></div><div id="sfr"><h3 data-t>Ask maths and social studies in</h3><div class="seg"><button id="fq0" data-t>Game language</button><button id="fq1">Français</button></div></div><h3 data-t>Play time each day, in minutes</h3><div class="seg"><button id="am0" data-t>No limit</button><button id="am15">15</button><button id="am20">20</button><button id="am30">30</button><button id="am45">45</button><button id="am60">60</button></div><h3 data-t>Times tables for 30 more seconds in a stall</h3><div class="seg"><button id="atab" data-t>Offer it</button></div><h3 data-t>Right answers so far</h3><p id="arep"></p><div class="row"><button id="aopen" data-t>Open every stall</button></div></div><div class="row"><button id="aback" data-t>Back</button></div></div>
 <div id="intro" hidden><h2 id="it"></h2><p id="ip"></p><div id="steps"></div><p id="ig"></p><div class="row" id="irow"><button id="iback" data-t>Back</button><button id="igo" class="go" data-t>Start</button></div></div>
 <div id="end" hidden><h2 id="et"></h2><div id="stars"></div><p id="ep"></p><div class="row" id="erow"><button id="again" data-t>Play again</button><button id="next" class="go" data-t>Next stall</button><button id="back" data-t>All stalls</button></div><p id="ewait" hidden data-t>The host picks what happens next.</p></div>
 </div></div>
@@ -206,6 +217,11 @@ const ZH = {
   'Room codes have six letters and numbers.':'房间号是六位字母和数字。', 'Waiting for friends. You can also start now and they can join later.':'正在等朋友加入。你也可以先开始，朋友可以中途加入。', 'Everyone here? Choose a stall to start.':'人到齐了吗？选择一个关卡开始。', 'You are in! Waiting for the host to choose a stall.':'加入成功！等待房主选择关卡。', 'This room is full.':'房间已满。',
   'Waiting for the host…':'正在等待房主……', 'Reconnecting…':'正在重新连接……', 'The host left the room.':'房主已离开房间。', 'A friend joined':'有朋友加入了', 'A friend left':'有朋友离开了', 'You will join at the next stall.':'下一关开始时你就能加入。', 'The host paused the game.':'房主暂停了游戏。',
   Coral:'红色', Teal:'青色', Violet:'紫色', Gold:'金色', you:'你', host:'房主',
+  Kindergarten:'幼儿园', Counting:'数数', 'Little chef':'小小厨师', 'Follow the arrow!':'跟着箭头走！', 'Tap the pictures and listen.':'点一点图片，听一听。', 'Good try!':'没关系！', 'Get 3 counting questions right to keep cooking for 30 more seconds.':'答对 3 道数数题，就能再做 30 秒！', 'Get 5 counting questions right to earn 5 more minutes.':'答对 5 道数数题，就能再玩 5 分钟！',
+  'Who is playing?':'今天谁来玩？', 'Add a player':'添加玩家', Nickname:'昵称', Picture:'头像', Lessons:'学习内容', 'Ready to play':'开始玩', Player:'玩家', 'Tap to change player':'点这里换人', 'Settings for':'正在设置：', 'Change name or picture':'改名字或头像', 'Remove this player':'删除这个玩家', 'Tap again to erase for good':'再点一次，永久删除',
+  'Same players on every device':'多台设备共用记录', 'Make a family code on this device, then open the link on the other one. Names, stars, coins and lessons are encrypted before they leave, and only devices with the code can read them.':'在这台设备上生成家庭码，再到另一台设备打开链接。昵称、星星、金币和学习记录会先加密再传送，只有知道家庭码的设备能读取。', 'Make a family code':'生成家庭码', 'Use a code':'输入家庭码', 'Family code. Keep it private, like a house key.':'家庭码（像家里的钥匙一样，不要给外人）', 'Send to another device':'发到另一台设备', 'Stop on this device':'这台设备停止同步', 'Open the website to share players between devices':'打开网站，才能在多台设备间同步',
+  'In sync':'已同步 ✓', 'Offline for now. Everything is saved here and will sync later.':'暂时没连上。记录已存在这台设备，稍后会自动同步。', 'No saved players found yet. Open the game on the first device, with the internet on.':'还没找到记录。请先在第一台设备上打开游戏并连上网。', 'That code does not look right. It has 16 letters and numbers.':'家庭码不对，应该是 16 位字母和数字。',
+  'Join your family on this device?':'让这台设备加入你的家庭？', 'This device will get the same players, stars and coins. Only say yes if the link came from your own family.':'加入后，这台设备会有同样的玩家、星星和金币。只有链接来自自己家人时才点“加入”。', 'Not now':'先不要', 'Yes, join':'加入',
   'Dress up':'装扮', 'Grade 4':'四年级', French:'法语', 'English class':'英语', Spanish:'西班牙语', Chinese:'中文', 'Social studies':'社会', 'Three words in four languages. Tap a card to hear them.':'三个词，四种语言。点一下卡片，听听怎么说。', 'Ask maths and social studies in':'数学和社会题用什么语言', 'Game language':'跟随游戏语言', 'Firefly school':'萤火虫学堂', 'Practise any time':'随时练习', 'Grown-ups':'大人设置', 'Lessons and time':'学习与时间', Stop:'先不学了', 'Hear it':'听一听', 'Earn more time':'答题赚时间',
   'Learn these three words first. Tap a card to hear it.':'先学三个词语。点一下卡片，可以听发音。', 'I am ready':'我准备好了', 'Great!':'真棒！', 'You got it!':'答对啦！', 'So bright!':'好亮呀！', 'Good try! Here is how it works:':'没关系，我们一起看看：', 'All lit! Finish':'全部点亮啦！完成', 'Next question':'下一题',
   'Finish the stall before it first, then the little lesson opens this one.':'先玩完前一关，再完成小课堂，这一关就会打开。', 'Lesson, then next stall':'小课堂 → 下一关',
@@ -257,17 +273,17 @@ const fixed = [...document.querySelectorAll('[data-t]')].map(e => [e, e.textCont
 
 /* ---------- state ---------- */
 let mode = 1, lv = 0, G = null, state = 'menu', snd = 0, active = 0, T = 40, ox = 0, oy = 0, clock = 0;
-let best = {}; try { best = JSON.parse(localStorage.getItem('lantern-best')) || {}; } catch {}
+let best = {}, kept = null, adult = null;   // the player in use; see players below
 try { snd = +localStorage.getItem('lantern-sound') % 3 || 0; } catch {}
 const SND = ['Sound on', 'No music', 'Sound off'];
 const keys = {}, touch = matchMedia('(pointer:coarse)').matches;
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
 
-let easy = false; try { easy = localStorage.getItem('lantern-easy') === '1'; } catch {}
+let easy = 0;   // 0 normal, 1 relaxed, 2 little chef
 const pad2 = [];   // direction from a game controller
 // more friends means more orders and higher star targets
 const crowd = () => net.role ? Math.max(1, net.slots.filter(q => q && !q.gone).length) : 1;
-const goalsFor = i => LEVELS[i].goals.map(n => Math.round(n * [1, 1, 1.15, 1.4, 1.65][crowd()] / 5) * 5);
+const goalsFor = i => LEVELS[i].goals.map(n => Math.round(n * [1, 1, 1.15, 1.4, 1.65][crowd()] * (easy === 2 ? .45 : 1) / 5) * 5);
 function spots(L, n) {
   const out = L.start.map(q => [...q]);
   for (let i = 2; i < n; i++) { const q = [[...L.start[i % 2]]], seen = new Set([String(q[0])]); while (q.length) { const c = q.shift(); if (!out.some(o => String(o) === String(c))) { out.push(c); break; } for (const [dx, dy] of DIRS) { const m = [c[0] + dx, c[1] + dy]; if (!seen.has(String(m)) && L.map[m[1]]?.[m[0]] === '.') { seen.add(String(m)); q.push(m); } } } }
@@ -276,13 +292,13 @@ function spots(L, n) {
 function newGame(i, count = 2) {
   lv = i; active = net.role === 'guest' ? net.slot : 0;
   const L = LEVELS[i];
-  G = {L, id:Math.random() * 1e9 | 0, goals:goalsFor(i), gap:L.gap * [1, 1, .85, .7, .6][crowd()], ev:[], seq:0, W:8, H:L.map.length, t:LENGTH, score:0, served:0, missed:0, orders:[], next:2, n:0, fx:[], gust:16, blow:0, gate:'g', rain:14, wet:false, wait:0, shake:0, streak:0, top:0, pat:easy ? 110 : 75, side:'x', plank:PLANK,
+  G = {L, id:Math.random() * 1e9 | 0, goals:goalsFor(i), gap:L.gap * [1, 1, .85, .7, .6][crowd()] * (easy === 2 ? 1.5 : 1), ev:[], seq:0, W:8, H:L.map.length, t:LENGTH, score:0, served:0, missed:0, orders:[], next:2, n:0, fx:[], gust:16, blow:0, gate:'g', rain:14, wet:false, wait:0, shake:0, streak:0, top:0, pat:[75, 110, 220][easy], side:'x', plank:PLANK,
     tiles:L.map.map((r, y) => [...r].map((k, x) => ({k, x, y, it:null, p:0}))),
     men:spots(L, count).map(([x, y], id) => ({id, x, y, cx:x, cy:y, tx:x, ty:y, t:1, d:[0,1], path:[], goal:null, hold:null, work:null, flame:100, bump:0, pop:0, last:null}))};
   petStart(); addOrder(L.menu[0]);
 }
 function addOrder(k) {
-  const m = G.L.menu; k = k || m[Math.random() * m.length | 0];
+  const m = G.L.menu; { const one = m.filter(k => DISH[k].c.length === 1), l = G.pat >= 200 && one.length ? one : m; k = k || l[Math.random() * l.length | 0]; }
   const gold = lv > 7 && G.n > 1 && Math.random() < .17; G.orders.push({k, gold, t:G.pat, id:G.n, who:G.n++ * 3 % 5, mood:0}); drawOrders();
 }
 
@@ -569,7 +585,7 @@ function step(dt) {
   if (G.wait > 0) { const n = Math.ceil(G.wait); G.wait -= dt; if (Math.ceil(G.wait) !== n) beep(G.wait > 0 ? 523 : 1046); return; }
   G.shake = Math.max(0, G.shake - dt); if (G.pet) petStep(G.pet, dt);
   G.t -= dt; G.next -= dt;
-  if (G.next <= 0) { if (G.orders.length < 4) addOrder(); G.next = G.gap; }
+  if (G.next <= 0) { if (G.orders.length < (tiny() ? 2 : 4)) addOrder(); G.next = G.gap; }
   for (const o of [...G.orders]) { o.t -= dt; if (o.t <= 0) { G.orders.splice(G.orders.indexOf(o), 1); G.missed++; G.score = Math.max(0, G.score - 10); G.streak = 0; G.shake = .3; toast('A customer left'); beep(260, 180); drawOrders(); } }
   if (G.L.planks && (G.plank -= dt) <= 0) {
     G.plank = PLANK; G.side = G.side === 'x' ? 'y' : 'x';
@@ -583,7 +599,7 @@ function step(dt) {
     if (near && Math.abs(gap) > 6) { const q = Math.sign(gap) * Math.min(Math.abs(gap) / 2, 45 * dt); a.flame -= q; b.flame += q; if (Math.random() < .3) puff((a.x + b.x) / 2, (a.y + b.y) / 2, '#ffd36b', 1); } }
   if (G.L.gust) { G.blow -= dt; if ((G.gust -= dt) <= 0) { G.gust = 22; G.blow = 1.6; for (const m of G.men) m.flame = Math.max(0, m.flame - 28); toast('A gust! Check your flames'); beep(220, 330, 220); } }
   for (const m of G.men) {
-    m.flame = Math.max(0, m.flame - dt * (easy ? .8 : 1.3) * (G.L.cold ? 1.5 : 1)); m.pop = Math.max(0, m.pop - dt); if (m.hold !== m.last) { m.last = m.hold; m.pop = .22; } m.bump = Math.max(0, m.bump - dt);
+    m.flame = Math.max(0, m.flame - dt * [1.3, .8, .35][easy] * (G.L.cold ? 1.5 : 1)); m.pop = Math.max(0, m.pop - dt); if (m.hold !== m.last) { m.last = m.hold; m.pop = .22; } m.bump = Math.max(0, m.bump - dt);
     if (m.t < 1) {
       m.t = Math.min(1, m.t + dt * (m.flame < 20 ? 3 : 6.5));
       m.x = m.cx + (m.tx - m.cx) * m.t; m.y = m.cy + (m.ty - m.cy) * m.t;
@@ -605,6 +621,7 @@ function step(dt) {
   for (const t of G.tiles.flat()) if (HOT.includes(t.k) && t.it) {
     t.p += dt * (G.wet && t.k === 'F' ? .5 : 1); mist(t, t.k === 'Z' ? '#e6f6ff77' : t.it.s === 3 ? '#2a2226aa' : '#ffffff55', t.it.s === 3 ? .16 : .07);
     if (t.it.s < 2 && t.p >= COOK) { t.it.s = 2; puff(t.x, t.y, '#fff3cf', 8); beep(880, 880); }
+    if (tiny()) t.p = Math.min(t.p, COOK + 2);
     if (t.it.s === 2 && t.p >= COOK + BURN) { t.it.s = 3; G.shake = .25; toast(t.k === 'Z' ? 'Frozen solid!' : 'Something burnt'); beep(200, 140); }
   }
   G.fx = G.fx.filter(f => (f.t -= dt) > 0); for (const f of G.fx) { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += (f.a ?? 6) * dt; }
@@ -616,6 +633,7 @@ function guide() {
   const m = G.men[active]; if (!m) return {s:'You will join at the next stall.'};
   const h = m.hold, all = G.tiles.flat(), f = p => all.find(p), r = (s, t) => ({s, t});
   if (m.flame < 20) return r('Your flame is low, so you are slow. Visit the brazier.', f(t => t.k === 'R' && route(m, t.x, t.y, true)));
+  if (tiny()) return {s:'Follow the arrow!', t:nextStep(m)};
   if (lv || G.served || net.role) return {s:['Knead or chop, cook, put it on a leaf, then serve at the window.', 'Only the left side can prep. Pass food over the middle counters.', 'One side of the pier is always up. Blinking planks are about to sink.', 'A gust steals flame. Relight at the brazier.', 'Bells swap which doors are open. You can also pass food over the wall.', 'Low light? Visit a brazier, or stand beside the other spirit.', 'Pots cook pumpkin and blossoms. Fires cook buns and skewers.', 'Pots cook pumpkin and blossoms. Fires cook buns and skewers.'][lv] ?? TIPS[lv]};
   if (h?.leaf) { if (h.c.length) return r('Serve it at the window.', f(t => t.k === 'W')); const s = f(t => t.k === 'F' && t.it); return s ? r(s.it.s < 2 ? 'Wait for the bun to cook, then collect it.' : 'Scoop the bun onto your leaf.', s) : r('Leaf in hand. Put it on a counter for now.', f(t => t.k === '#' && t.y === 4)); }
   if (h?.k === 'dough') return h.s === 0 ? r('Take the dough to a board to knead it.', f(t => t.k === 'C')) : h.s === 1 ? r('Now cook it over a fire.', f(t => t.k === 'F' && !t.it)) : h.s === 2 ? r('Put the bun on a leaf.', f(t => t.k === 'L')) : r('Burnt! Bin it.', f(t => t.k === 'T'));
@@ -939,7 +957,9 @@ function rawGuest(g, k, x, y, r, mood) {
   if (k === 1) for (const s of [-1, 1]) el(g, x + s * r * .45, y - r * .65, r * .32, r * .32, c);
   if (k === 2 || k === 3) el(g, x, y + r * .12, r * .7, r * .6, '#f3dcb8'); if (k === 4) el(g, x - r * .3, y - r * .5, r * .4, r * .25, d);
   const ey = y - r * (k === 1 ? .6 : .08);
+  if (k === 2) { for (const q of [-1, 1]) { el(g, x + q * r * .38, ey, r * .36, r * .36, '#fff6e2'); g.strokeStyle = d; g.lineWidth = r * .06; g.beginPath(); g.arc(x + q * r * .38, ey, r * .34, 0, 7); g.stroke(); } for (let q = -1; q < 2; q++) { g.strokeStyle = '#c9975f'; g.beginPath(); g.arc(x + q * r * .24, y + r * .52, r * .11, .2, 2.9); g.stroke(); } }
   for (const s of [-1, 1]) { el(g, x + s * r * .4, ey, r * .13, r * .17, '#2a1420'); el(g, x + s * r * .36, ey - r * .06, r * .045, r * .05, '#fff'); if (mood === 2) { g.strokeStyle = '#2a1420'; g.lineWidth = r * .12; g.beginPath(); g.moveTo(x + s * r * .62, ey - r * .42); g.lineTo(x + s * r * .2, ey - r * .24); g.stroke(); } else if (!mood) el(g, x + s * r * .62, y + r * .22, r * .14, r * .08, '#ff6f5288'); }
+  if (k === 2) { g.fillStyle = '#ff9a2e'; g.strokeStyle = '#2a1420'; g.lineWidth = r * .06; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - r * .15, y + r * .14); g.lineTo(x + r * .15, y + r * .14); g.lineTo(x, y + r * .42); g.closePath(); g.fill(); g.stroke(); return; }
   g.strokeStyle = '#2a1420'; g.lineWidth = r * .11; g.lineCap = 'round'; g.beginPath(); if (mood === 1) { g.moveTo(x - r * .16, y + r * .34); g.lineTo(x + r * .16, y + r * .34); } else g.arc(x, y + r * (mood ? .5 : .2), r * .2, mood ? Math.PI * 1.15 : Math.PI * .15, mood ? Math.PI * 1.85 : Math.PI * .85); g.stroke();
 }
 function face(e, o) { const g = e.querySelector('.f').getContext('2d'); g.clearRect(0, 0, 90, 76); guest(g, o.who, 45, 42, 29, o.mood); }
@@ -992,11 +1012,165 @@ const FACTS = [
 [2,'What carries oxygen around your body?','什么把氧气送到全身？',['Red blood cells','Bones','Nerves','Hair'],['红细胞','骨头','神经','头发'],'Red blood cells hold oxygen with a protein called haemoglobin.','红细胞里的血红蛋白负责携带氧气。'],
 [2,'In a fair experiment, how many things should you change at a time?','做公平实验时，一次应该改变几个条件？',['One','Two','All of them','None'],['一个','两个','全部','都不变'],'Then you know what caused the result.','这样才能知道结果是由什么引起的。']
 ];
-let adult = {on:1, n:5, level:1, math:1, words:1, sci:1, mins:30, tab:1, v:0, frq:0, s4:{fr:1, en:1, es:1, zh:1, math:1, soc:1, sci:0}}; try { Object.assign(adult, JSON.parse(localStorage.getItem('lantern-adult')) || {}); } catch {}
-if (adult.v < 4) { adult.v = 4; adult.level = 3; }   // grade 4 is now the starting level
-let kept = {coins:0, open:-1, done:-1, hat:0, own:[0], box:{}, tally:{}}; try { Object.assign(kept, JSON.parse(localStorage.getItem('lantern-kept')) || {}); } catch {}
-if (kept.open < 0) kept.open = Math.max(0, ...Object.keys(best).filter(k => best[k] > 0).map(Number));   // stalls already beaten stay open
-const keep = () => { try { localStorage.setItem('lantern-kept', JSON.stringify(kept)); localStorage.setItem('lantern-adult', JSON.stringify(adult)); } catch {} };
+/* ---------- players: everyone in the family keeps their own stars, coins, hats and lessons ---------- */
+const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, drop(k) { try { localStorage.removeItem(k); } catch {} }};
+const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4);
+let DEV = store.get('lantern-dev'); if (!/^[a-z0-9]{8,12}$/.test(DEV || '')) { DEV = uid(); store.set('lantern-dev', DEV); }
+const LITTLE = 4;                            // the kindergarten level
+const freshAdult = () => ({on:1, n:5, level:3, math:1, words:1, sci:1, mins:30, tab:1, v:4, at:0, frq:0, s4:{fr:1, en:1, es:1, zh:1, math:1, soc:1, sci:0}, k5:{zh:1, en:1, fr:1, math:1}});
+const freshKept = () => ({coins:0, open:0, done:-1, hat:0, own:[0], box:{}, tab:{}, day:'', used:0, extra:0, earn:{}, spend:{}, ub:{}, eb:{}, tb:{}, cb:0, uc:0, xc:0});
+let crew = store.get('lantern-crew'), live = 0;
+const total = o => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0), clone = o => JSON.parse(JSON.stringify(o)), pkey = id => 'lantern-p-' + id;
+function readPlayer(id) { const d = store.get(pkey(id)) || {}; return {best:d.best || {}, kept:{...freshKept(), ...d.kept}, adult:{...freshAdult(), ...d.adult, s4:{...freshAdult().s4, ...d.adult?.s4}, k5:{...freshAdult().k5, ...d.adult?.k5}}, easy:+d.easy || 0, at:d.at || 0}; }
+function loadPlayer(id) { crew.cur = id; store.set('lantern-crew', crew); const d = readPlayer(id); best = d.best; kept = d.kept; adult = d.adult; easy = d.easy; live = d.at; }
+if (!crew?.list?.length) {                   // first visit, or a save from before there were players
+  const id = uid(), a = store.get('lantern-adult'), k = store.get('lantern-kept'), b = store.get('lantern-best') || {}, d = {best:b, kept:{...freshKept(), ...k}, adult:{...freshAdult(), ...a}, easy:+(store.get('lantern-easy') || 0), at:k || a ? 1 : 0};
+  if (a && !(a.v >= 4)) { d.adult.level = 3; d.adult.v = 4; } d.kept.open = Math.max(d.kept.open, 0, ...Object.keys(b).filter(i => b[i] > 0).map(Number)); if (k?.tally) d.kept.tb = {['old' + DEV]:k.tally}; delete d.kept.tally;
+  crew = {cur:id, list:[{id, name:'', face:0, at:1}]}; store.set(pkey(id), d);
+}
+const folk = () => crew.list.filter(p => !p.gone), me_ = () => crew.list.find(p => p.id === crew.cur);
+function keep(quiet) {                       // totals are kept per device, so two devices can be added together later
+  clockDay(); const add = (o, v) => { o[DEV] = Math.max(0, (o[DEV] || 0) + v); }, c = kept.coins - kept.cb; if (c > 0) add(kept.earn, c); if (c < 0) add(kept.spend, -c); kept.cb = kept.coins;
+  if (kept.used !== kept.uc) add(kept.ub, kept.used - kept.uc); if (kept.extra !== kept.xc) add(kept.eb, kept.extra - kept.xc); kept.uc = kept.used; kept.xc = kept.extra;
+  live = Date.now(); store.set(pkey(crew.cur), {best, kept, adult, easy, at:live}); if (!quiet) fam.soon();
+}
+const most = (a = {}, b = {}) => { const o = {...a}; for (const k in b) o[k] = Math.max(+o[k] || 0, +b[k] || 0); return o; };
+const flat_ = o => JSON.stringify(o, (_, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
+const later = (a, b, x, y) => a !== b ? a > b : flat_(x) >= flat_(y);
+const dayNum = d => { const m = /^(\d+)-(\d+)-(\d+)$/.exec(d || ''); return m ? m[1] * 10000 + m[2] * 100 + +m[3] : 0; };
+function join2(a, b) {                       // two saves of one player: nothing earned on either side is lost
+  const n = later(a.at, b.at, a, b) ? a : b, k = {...freshKept(), ...clone(n.kept)}, A = a.kept, B = b.kept, x = dayNum(A.day), y = dayNum(B.day);
+  k.open = Math.max(A.open, B.open); k.done = Math.max(A.done, B.done); k.own = [...new Set([...A.own, ...B.own])].sort((p, q) => p - q); k.earn = most(A.earn, B.earn); k.spend = most(A.spend, B.spend); k.coins = k.cb = Math.max(0, total(k.earn) - total(k.spend));
+  const d = x > y ? A : B; k.day = d.day; k.ub = x === y ? most(A.ub, B.ub) : {...d.ub}; k.eb = x === y ? most(A.eb, B.eb) : {...d.eb}; k.used = k.uc = total(k.ub); k.extra = k.xc = Math.min(EXTRA_MAX, total(k.eb));
+  k.tb = {}; for (const v of new Set([...Object.keys(A.tb), ...Object.keys(B.tb)])) { const p = A.tb[v] || {}, q = B.tb[v] || {}, o = k.tb[v] = {}; for (const s of new Set([...Object.keys(p), ...Object.keys(q)])) o[s] = (p[s]?.[1] || 0) >= (q[s]?.[1] || 0) ? p[s] : q[s]; }
+  return {best:most(a.best, b.best), kept:k, adult:clone(later(a.adult.at || 0, b.adult.at || 0, a.adult, b.adult) ? a.adult : b.adult), easy:n.easy, at:Math.max(a.at, b.at)};
+}
+const untouched = p => { const d = readPlayer(p.id); return !p.name && d.kept.done < 0 && !Object.keys(d.best).length && !total(d.kept.earn); };
+const book = () => ({v:1, folk:Object.fromEntries(crew.list.map(p => [p.id, {...p, data:p.gone ? null : readPlayer(p.id)}]))});
+function blend(other) {                      // fold another device's book into this one
+  if (other?.v !== 1 || typeof other.folk !== 'object') return false; keep(true); const list = [];
+  for (const id of new Set([...crew.list.map(p => p.id), ...Object.keys(other.folk)])) {
+    if (!/^[a-z0-9]{6,20}$/.test(id)) continue; const mine = crew.list.find(p => p.id === id), o = other.folk[id], they = o && {id, name:String(o.name || '').slice(0, 12), face:num(o.face, 0, 8) | 0, at:+o.at || 0, ...(o.gone ? {gone:1} : {})}, m = !mine ? they : !they ? mine : later(mine.at, they.at, mine, they) ? mine : they;
+    list.push(m); if (m.gone) { store.drop(pkey(id)); continue; }
+    if (o?.data) { const d = o.data, r = {best:d.best || {}, kept:{...freshKept(), ...d.kept}, adult:{...freshAdult(), ...d.adult}, easy:+d.easy || 0, at:+d.at || 0}; store.set(pkey(id), mine && !mine.gone ? join2(readPlayer(id), r) : r); }
+  }
+  list.sort((a, b) => a.id < b.id ? -1 : 1); crew.list = list; const left = folk(); if (!left.length) return false; loadPlayer(left.some(p => p.id === crew.cur) ? crew.cur : left[0].id); return true;
+}
+
+/* ---------- one family, many devices: an encrypted copy of the book passes through the same public relays ---------- */
+const fam = {
+  code:store.get('lantern-family') || '', cl:[], state:'', wait:0, sent:0, timer:0, found:false,
+  async begin() {
+    this.end(); if (!this.code || !ONLINE || !crypto.subtle) return; this.say('Connecting…'); const run = this.run = {};
+    try {
+      const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(this.code), 'PBKDF2', false, ['deriveBits']), bits = new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:new TextEncoder().encode('lantern-rush family v1'), iterations:200000}, raw, 512));
+      this.key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']); this.topic = 'lantern-rush/v1/family/' + [...bits.slice(32, 52)].map(b => b.toString(16).padStart(2, '0')).join(''); await net.load();
+    } catch { return this.say('Offline for now. Everything is saved here and will sync later.'); }
+    if (run !== this.run) return; this.found = false;
+    this.cl = RELAYS.map(u => { const c = window.mqtt.connect(u, {clientId:'lf_' + uid(), keepalive:30, connectTimeout:8000, reconnectPeriod:5000, clean:true}); c.on('error', () => {}); c.on('connect', () => { c.subscribe(this.topic, {qos:1}); this.mark(); setTimeout(() => { if (run === this.run && (this.found || !this.joining)) this.now(); }, 2500); }); c.on('close', () => this.mark()); c.on('message', (_, b) => this.hear(b, c)); return c; });
+    setTimeout(() => { if (run === this.run && this.joining && !this.found) this.say('No saved players found yet. Open the game on the first device, with the internet on.'); }, 9000);
+  },
+  end() { this.run = null; clearTimeout(this.timer); for (const c of this.cl) c.end(true); this.cl = []; },
+  mark() { if (this.joining && !this.found) return; this.say(this.cl.some(c => c.connected) ? 'In sync' : 'Offline for now. Everything is saved here and will sync later.'); },
+  say(m) { this.state = m; if ($('fstate')) $('fstate').textContent = tr(m); if ($('jstate')) $('jstate').textContent = tr(m); },
+  soon() { if (!this.cl.length || this.joining) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.now(), Math.max(3000, 15000 - (Date.now() - this.sent))); },
+  async now() {
+    clearTimeout(this.timer); if (!this.cl.some(c => c.connected)) return; this.sent = Date.now();
+    try { const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, this.key, new TextEncoder().encode(JSON.stringify(book())))), out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); for (const c of this.cl) if (c.connected) c.publish(this.topic, out, {qos:1, retain:true}); this.mark(); } catch {}
+  },
+  async hear(b) {
+    if (b.length < 30 || b.length > 400000) return; let other; try { const u = new Uint8Array(b); other = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0, 12)}, this.key, u.slice(12)))); } catch { return; }
+    const first = !this.found; this.found = true; if (this.joining) { for (const p of crew.list) if (untouched(p)) { store.drop(pkey(p.id)); p.drop = 1; } crew.list = crew.list.filter(p => !p.drop); if (!crew.list.length) { const id = Object.keys(other.folk)[0]; crew.list = []; crew.cur = id; } }
+    const before = flat_(crew.list) + kept.coins + kept.open; if (this.joining) { const ok = this.adopt(other); if (!ok) return; } else if (!blend(other)) return; this.mark();
+    if (flat_(book()) !== flat_(other)) { clearTimeout(this.timer); this.timer = setTimeout(() => this.now(), 800 + Math.random() * 1500); }
+    if (this.joining) { this.joining = false; return who(); }
+    if (state === 'menu' && !$('home').hidden && before !== flat_(crew.list) + kept.coins + kept.open) home(); if (first && state === 'menu' && !$('who').hidden) who();
+  },
+  adopt(other) { if (!crew.list.length) { const id = Object.keys(other.folk).find(i => !other.folk[i].gone); if (!id) return false; const o = other.folk[id]; crew.list = [{id, name:o.name, face:o.face, at:o.at}]; store.set(pkey(id), o.data); loadPlayer(id); } return blend(other); },
+  open(code, joining) { this.code = code; this.joining = joining; store.set('lantern-family', code); return this.begin(); },
+  stop() { this.end(); this.code = ''; this.joining = false; store.drop('lantern-family'); this.state = ''; }
+};
+const pretty = c => c.replace(/(.{4})(?=.)/g, '$1-'), plain = c => c.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const goodCode = c => c.length === 16 && [...c].every(q => ABC.includes(q));
+
+/* ---------- who is playing ---------- */
+function mug(c, i) { const g = c.getContext('2d'); g.clearRect(0, 0, 200, 190); if (i < 4) lamp(g, i, 100, 178, 128, {glow:1}); else guest(g, i - 4, 100, 104, 62, 0); }
+const nameOf = p => p.name || tr('Player') + ' ' + (folk().indexOf(p) + 1);
+function who() {
+  state = 'menu'; document.body.classList.add('home'); panel('who'); $('wadd').hidden = true; $('wpick').hidden = false; $('wnew').hidden = false; $('wok').hidden = true;
+  $('wpick').innerHTML = folk().map(p => `<button data-p="${p.id}"><canvas width="200" height="190"></canvas><b>${esc(nameOf(p))}</b><small>${tr(LEVELNAME[readPlayer(p.id).adult.level])}</small></button>`).join(''); [...$('wpick').querySelectorAll('canvas')].forEach((c, i) => mug(c, folk()[i].face));
+}
+const LEVELNAME = ['Ages 5–7', 'Ages 8–10', 'Ages 11–13', 'Grade 4', 'Kindergarten']; let draft = null;
+function addForm(edit) {                     // edit: change the name and picture of the player in use
+  draft = edit ? {edit:1, face:me_().face} : {face:folk().length % 9, level:3}; panel('who'); $('wpick').hidden = $('wnew').hidden = true; $('wadd').hidden = $('wok').hidden = false; $('wname').value = edit ? me_().name : ''; $('wlevels').hidden = $('wlt').hidden = !!edit;
+  $('wfaces').innerHTML = Array.from({length:9}, (_, i) => `<button type="button" data-f="${i}" aria-label="${i + 1}"><canvas width="200" height="190"></canvas></button>`).join(''); [...$('wfaces').querySelectorAll('canvas')].forEach(mug); paintDraft();
+}
+function paintDraft() { for (const b of $('wfaces').children) b.setAttribute('aria-pressed', +b.dataset.f === draft.face); for (const b of $('wlevels').children) b.setAttribute('aria-pressed', +b.dataset.v === draft.level); }
+function levelSetup(v) { adult.level = v; if (v === LITTLE) { adult.n = 3; easy = 2; if (adult.mins === 30) adult.mins = 20; } else if (easy === 2) easy = 0; adult.at = Date.now(); }
+function saveDraft() {
+  const name = $('wname').value.trim().slice(0, 12); if (draft.edit) { Object.assign(me_(), {name, face:draft.face, at:Date.now()}); store.set('lantern-crew', crew); keep(); return home(); }
+  keep(); const id = uid(); crew.list.push({id, name, face:draft.face, at:Date.now()}); store.drop(pkey(id)); loadPlayer(id); levelSetup(draft.level); keep(); lv = 0; tone(784, 1046); home();
+}
+function switchTo(id) { keep(); loadPlayer(id); lv = 0; tone(660, 880); home(); }
+function removeMe() { if (folk().length < 2) return; const p = me_(); p.gone = 1; p.at = Date.now(); store.drop(pkey(p.id)); loadPlayer(folk()[0].id); keep(); who(); }
+function famPaint() {
+  $('fon').hidden = !fam.code; $('foff').hidden = !!fam.code || !ONLINE; $('fsite').hidden = ONLINE; $('fcode').textContent = pretty(fam.code); $('fstate').textContent = tr(fam.state); $('premove').hidden = folk().length < 2;
+}
+async function sendFamily() { const url = location.origin + location.pathname + '#family-' + fam.code; if (touch && navigator.share) { try { await navigator.share({title:tr('Lantern Rush'), url}); } catch {} return; } try { await navigator.clipboard.writeText(url); $('fstate').textContent = tr('Link copied'); } catch { $('fstate').textContent = url; } }
+function askJoin(code) { state = 'menu'; document.body.classList.add('home'); panel('fjoin'); $('jstate').textContent = ''; $('jyes').onclick = () => { $('jstate').textContent = tr('Connecting…'); fam.open(code, true); }; $('jno').onclick = home; }
+
+/* ---------- kindergarten: listen, look and tap. Nothing needs to be read ---------- */
+const food_ = (k, s = 0) => (g, x, y, r) => item(g, {k, s}, x, y, r * 1.5), beast = k => (g, x, y, r) => guest(g, k, x, y, r * .8, 0);
+const NOUN = [
+  ['鸡蛋', 'egg', 'l’œuf', food_('egg')], ['蘑菇', 'mushroom', 'le champignon', food_('mush')], ['南瓜', 'pumpkin', 'la citrouille', food_('pump')], ['云', 'cloud', 'le nuage', food_('cloud')], ['花', 'flower', 'la fleur', food_('tea')],
+  ['星星', 'star', 'l’étoile', (g, x, y, r) => { star(g, x, y, r * .7 + 5, INK); star(g, x, y, r * .7, '#ffd046'); }], ['月亮', 'moon', 'la lune', (g, x, y, r) => { el(g, x, y, r * .85, r * .85, '#2a2352'); el(g, x, y, r * .62, r * .62, '#fff0a8'); el(g, x + r * .26, y - r * .14, r * .5, r * .5, '#2a2352'); }], ['爱心', 'heart', 'le cœur', (g, x, y, r) => { heart(g, x, y, r * .72, INK); heart(g, x, y, r * .62, '#ff6f9c'); }],
+  ['铃铛', 'bell', 'la cloche', (g, x, y, r) => stamp(g, inked('bell', (g, x, y, s) => prop(g, 'bell', x, y, s), 5), x, y, r * 2)], ['叶子', 'leaf', 'la feuille', (g, x, y, r) => item(g, LEAVES, x, y, r * 1.35)], ['猫头鹰', 'owl', 'le hibou', beast(2)], ['青蛙', 'frog', 'la grenouille', beast(1)], ['刺猬', 'hedgehog', 'le hérisson', beast(3)], ['小鱼', 'fish', 'le poisson', beast(4)],
+  ['兔子', 'rabbit', 'le lapin', (g, x, y, r) => { const old = [T, ox, oy]; T = r * 1.9; ox = x - T * .5; oy = y - T * .56; bunny(g, {x:0, y:0, t:1, joy:0, cool:9, dir:1}); [T, ox, oy] = old; }], ['灯笼', 'lantern', 'la lanterne', (g, x, y, r) => lamp(g, 0, x, y + r * .85, r * 1.5, {glow:1})]
+];
+const HUE = [['红色', 'red', 'rouge', '#e8402f'], ['蓝色', 'blue', 'bleu', '#2f7fe0'], ['黄色', 'yellow', 'jaune', '#ffd22e'], ['绿色', 'green', 'vert', '#3fae4f'], ['橙色', 'orange', 'orange', '#ff8a24'], ['紫色', 'purple', 'violet', '#8b4fd0'], ['粉色', 'pink', 'rose', '#ff93b8'], ['黑色', 'black', 'noir', '#2a2228']];
+const SHAPE = [['圆形', 'circle', 'le cercle', (g, x, y, r) => el(g, x, y, r * .72, r * .72, '#ff8058')], ['正方形', 'square', 'le carré', (g, x, y, r) => box(g, x - r * .64, y - r * .64, r * 1.28, r * 1.28, 5, '#45b8e0')], ['三角形', 'triangle', 'le triangle', (g, x, y, r) => { g.fillStyle = '#5fbf6a'; g.beginPath(); g.moveTo(x, y - r * .75); g.lineTo(x + r * .82, y + r * .65); g.lineTo(x - r * .82, y + r * .65); g.fill(); }], ['长方形', 'rectangle', 'le rectangle', (g, x, y, r) => box(g, x - r * 1.05, y - r * .45, r * 2.1, r * .9, 5, '#c08bff')], ['爱心', 'heart', 'le cœur', (g, x, y, r) => heart(g, x, y, r * .66, '#ff6f9c')]];
+const TALKS = ['zh-CN', 'en-CA', 'fr-CA'], L5 = {zh:0, en:1, fr:2}, FRN = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'];
+const three = (all, right) => [right, ...mix(all.filter(x => x !== right)).slice(0, 2)];
+const crowd_ = (n, d) => (g, x, y, r) => { const c = n > 4 ? 3 : 2, R = r * (n > 4 ? .4 : .5), rows = Math.ceil(n / c); for (let i = 0; i < n; i++) d(g, x + (i % c - (Math.min(c, n) - 1) / 2) * R * 2.05, y + ((i / c | 0) - (rows - 1) / 2) * R * 1.7, R); };
+function little(k, card) {                   // one spoken question with three pictures, letters or numbers to tap
+  const L = k === 'math' ? zh_() ? 0 : 1 : L5[k], say = (a, b, c) => [a, b, c][L], Q = (q, o) => ({sub:k, q, read:[q, TALKS[L]], auto:1, why:'', ...o}), w = rnd(3);
+  if (k === 'math') {
+    const m = rnd(6), n = 1 + rnd(m === 0 ? 10 : 5), pal = NOUN[[0, 1, 2, 4, 5, 14][rnd(6)]][3], nums = v => { const s = new Set([v]); while (s.size < 3) { const x = v + rnd(5) - 2; if (x > 0 && x < 11) s.add(x); } return [...s].map(String); };
+    if (m === 0) return Q(say('数一数，有几个？', 'Count them. How many?'), {opts:nums(n), show2:[n, pal], why:say(`有 ${n} 个。`, `There are ${n}.`)});
+    if (m === 1) { const a = 1 + rnd(3), b = 5 + rnd(4); return Q(say('哪一边最多？', 'Which one has the most?'), {opts:['a', 'b', 'c'], pics:[crowd_(b, pal), crowd_(a, pal), crowd_(a === 3 ? 2 : a + 1, pal)], why:say(`${b} 个最多。`, `${b} is the most.`)}); }
+    if (m === 2) { const v = 1 + rnd(9); return Q(say(`${v} 的后面是几？`, `What number comes after ${v}?`), {opts:nums(v + 1), why:say(`${v}，${v + 1}。`, `${v}, ${v + 1}.`)}); }
+    if (m === 3) { const a = 1 + rnd(3), b = 1 + rnd(2); return Q(say(`${a} 个加 ${b} 个，一共有几个？`, `${a} and ${b} more. How many altogether?`), {opts:nums(a + b), show2:[a, pal, b], why:say(`${a} 加 ${b} 等于 ${a + b}。`, `${a} plus ${b} makes ${a + b}.`)}); }
+    if (m === 4) { const s = SHAPE[rnd(4)], o = three(SHAPE.slice(0, 4), s); return Q(say(`哪一个是${s[0]}？`, `Which one is the ${s[1]}?`), {opts:o.map(x => x[1]), pics:o.map(x => x[3]), why:say(`这是${s[0]}。`, `This is a ${s[1]}.`)}); }
+    const [a, b, c] = mix(NOUN).slice(0, 3); return Q(say('接下来应该是哪一个？', 'What comes next?'), {opts:['a', 'b', 'c'], pics:[b[3], a[3], c[3]], row:[a[3], b[3], a[3], b[3], a[3]], why:say(`${a[0]}，${b[0]}，${a[0]}，${b[0]}，${a[0]}，${b[0]}。`, `${a[1]}, ${b[1]}, ${a[1]}, ${b[1]}, ${a[1]}, ${b[1]}.`)});
+  }
+  if (card !== undefined || w === 0) { const s = NOUN[card ?? rnd(NOUN.length)], o = three(NOUN, s); return Q(say(`哪一个是${s[0]}？`, `Which one is the ${s[1]}?`, `Où est ${s[2]} ?`), {noun:card, opts:o.map(x => x[1]), pics:o.map(x => x[3]), why:say(`对，${s[0]}。`.slice(2), `The ${s[1]}.`, `C’est ${s[2]}.`)}); }
+  if (w === 1) { const s = HUE[rnd(HUE.length)], o = three(HUE, s); return Q(say(`哪一个是${s[0]}？`, `Which one is ${s[1]}?`, `Où est la couleur ${s[2]} ?`), {opts:o.map(x => x[1]), pics:o.map(x => (g, x0, y, r) => { el(g, x0, y, r * .78, r * .78, INK); el(g, x0, y, r * .7, r * .7, x[3]); el(g, x0 - r * .25, y - r * .28, r * .16, r * .1, '#ffffff99'); }), why:say(`这是${s[0]}。`, `This is ${s[1]}.`, `C’est ${s[2]}.`)}); }
+  if (k === 'zh') { const all = [...'一二三人口日月水火山大小上下手'], c = all[rnd(all.length)], hint = {一:'一个', 二:'二个', 三:'三个', 人:'大人', 口:'门口', 日:'生日', 月:'月亮', 水:'喝水', 火:'火车', 山:'高山', 大:'大小', 小:'小鸟', 上:'上面', 下:'下面', 手:'小手'}[c]; return Q(`哪个字是“${c}”？${c === '二' ? '' : `${hint}的${c}。`}`, {opts:three(all, c), why:`这个字是${c}。`}); }
+  if (k === 'en') { const all = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'], c = all[rnd(26)], low = rnd(2), bad = {I:'L', L:'I', O:'Q', Q:'O', B:'D', D:'B', P:'Q', M:'N', N:'M'}[c], o = three(all.filter(x => x !== bad), c); return Q(low ? `Find the small letter ${c}.` : `Find the letter ${c}.`, {opts:o.map(x => low ? x.toLowerCase() : x), hide:c, why:`That is ${c}.`}); }
+  const n = 1 + rnd(10), s = three(Array.from({length:10}, (_, i) => i + 1), n); return Q(`Où est le chiffre ${FRN[n]} ?`.replace('chiffre dix', 'nombre dix'), {opts:s.map(String), why:`C’est ${FRN[n]}.`});
+}
+function planK() {
+  const s = adult.k5, tongues = ['zh', 'en', 'fr'].filter(k => s[k]), kinds = [...tongues, ...(s.math ? ['math'] : [])], seen = i => kept.box['k.' + i] || 0, cards = tongues.length ? mix(NOUN.map((_, i) => i)).sort((a, b) => seen(a) - seen(b)).slice(0, 3) : [], plan = []; kept.turn ??= 0; let c = 0;
+  for (let i = 0; i < adult.n; i++) { const k = kinds.length ? kinds[kept.turn++ % kinds.length] : 'math'; plan.push(k !== 'math' && c < cards.length && c <= i / 2 ? {k, card:cards[c++]} : {k}); } keep(); return {cards, plan};
+}
+function chat(parts) { try { speechSynthesis.cancel(); for (const [t, l] of parts) { const u = new SpeechSynthesisUtterance(t); u.lang = l; u.rate = .8; speechSynthesis.speak(u); } } catch {} }
+
+/* ---------- little chefs: an arrow always shows the next step ---------- */
+const tiny = () => G.pat >= 200;
+function nextStep(m) {                       // when a wall is in the way: leave it on a shared counter, then point at the other spirit
+  const t = wanted(m), o = G.men.find(q => q !== m && free().includes(q.id)), can = (q, t) => !!route(q, t.x, t.y, true); if (!t || !o) return t;
+  if (m.hold) return can(m, t) || !can(o, t) ? t : G.tiles.flat().find(c => c.k === '#' && !c.it && can(m, c) && can(o, c)) || t;
+  if (t.it && t.k === '#' && can(m, t)) { const i = t.it, k = i.leaf ? 'W' : ready(i) ? 'L' : WAY[i.k][i.s], d = G.tiles.flat().filter(q => q.k === k); if (!d.some(q => can(m, q)) && d.some(q => can(o, q))) return {x:Math.round(o.x), y:Math.round(o.y)}; }
+  return t;
+}
+function wanted(m) {
+  const all = G.tiles.flat(), f = p => all.find(p), h = m.hold, o = G.orders[0], at = k => f(t => t.k === k && !t.it && route(m, t.x, t.y)) || f(t => t.k === k && !t.it) || f(t => t.k === k); if (!o) return null; const need = DISH[o.k].c;
+  if (h && !h.leaf) { if (h.s === 3) return at('T'); if (ready(h)) return f(t => t.it?.leaf && !t.it.c.includes(h.k)) || at('L'); return at(WAY[h.k][h.s]); }
+  if (h) { if (h.c.some(k => !need.includes(k))) return at('T'); const miss = need.filter(k => !h.c.includes(k)); if (!miss.length) return at('W'); return f(t => t.it && !t.it.leaf && miss.includes(t.it.k) && (ready(t.it) || HOT.includes(t.k))) || at('#'); }
+  if (m.work) return null; const lt = f(t => t.it?.leaf && t.it.c.every(k => need.includes(k))); if (lt && need.every(k => lt.it.c.includes(k))) return lt;
+  for (const k of need.filter(k => !lt?.it.c.includes(k))) { const t = f(t => t.it && !t.it.leaf && t.it.k === k); if (!t) return f(t => CRATE[t.k] === k); if (ready(t.it) || HOT.includes(t.k)) return lt || at('L'); return t; }
+  return null;
+}
 const locked = i => !!adult.on && i > kept.open;
 const zh_ = () => lang === 'zh', rnd = n => Math.random() * n | 0, mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function talk(text, l) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = l; u.rate = .85; speechSynthesis.speak(u); } catch {} }
@@ -1179,7 +1353,7 @@ function factAsk() { const z = zh_(), pool = FACTS.filter(f => f[0] === (adult.l
 let les = null;
 function school(next) {                      // next: the stall to open afterwards, or null when just practising
   wake(); state = 'learn'; document.body.classList.remove('home'); net.push(); panel('learn');
-  if (adult.level === 3) { const {cards, plan} = plan4(); les = {next, cards, plan, need:plan.length, lit:0, at:cards.length ? -1 : 0}; return les.at < 0 ? showCards() : ask(); }
+  if (adult.level >= 3) { const {cards, plan} = adult.level === LITTLE ? planK() : plan4(); les = {next, cards, plan, need:plan.length, lit:0, at:cards.length ? -1 : 0}; return les.at < 0 ? showCards() : ask(); }
   const kinds = ['words', 'math', 'sci'].filter(k => adult[k]); if (!kinds.length) kinds.push('math');
   const seen = i => kept.box[adult.level + '.' + i] || 0, cards = kinds.includes('words') ? mix(WORDS[adult.level].map((_, i) => i)).sort((a, b) => seen(a) - seen(b)).slice(0, 3) : [];
   const plan = []; for (let i = 0; i < adult.n; i++) { const k = kinds[i % kinds.length]; plan.push(k === 'words' ? {k, w:cards[plan.filter(p => p.k === 'words').length % 3]} : {k}); }
@@ -1189,22 +1363,29 @@ function flies() { $('lflies').innerHTML = Array.from({length:les.need}, (_, i) 
 function teacher(mood) { const g = $('lface').getContext('2d'); g.clearRect(0, 0, 160, 140); guest(g, 2, 80, 78, 50, mood); g.fillStyle = '#2c0f1e'; g.beginPath(); g.moveTo(34, 30); g.lineTo(80, 12); g.lineTo(126, 30); g.lineTo(80, 48); g.fill(); g.strokeStyle = '#ffd46b'; g.lineWidth = 4; g.beginPath(); g.moveTo(118, 32); g.lineTo(122, 56); g.stroke(); }
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 function showCards() {
-  flies(); teacher(0); $('lq').textContent = tr(adult.level === 3 ? 'Three words in four languages. Tap a card to hear them.' : 'Learn these three words first. Tap a card to hear it.'); $('lsub').textContent = ''; $('lpic').hidden = true; $('lwhy').textContent = ''; $('lhear').hidden = true;
-  $('lopts').className = 'cards'; $('lopts').innerHTML = adult.level === 3 ? les.cards.map(i => { const w = QUAD[i]; return `<button data-w="${i}"><b>${esc(w[0])}</b><small>${esc(w[1])}</small><em class="en">${esc(w[2])}</em><em class="fr">${esc(w[3])}</em><em class="es">${esc(w[4])}</em></button>`; }).join('') : les.cards.map(i => { const w = WORDS[adult.level][i]; return `<button data-w="${i}"><b>${esc(w[0])}</b><small>${esc(w[1])}</small><em>${esc(w[2])}</em></button>`; }).join(''); $('lgo').hidden = false; $('lgo').textContent = tr('I am ready');
+  flies(); teacher(0); $('lq').textContent = tr(adult.level === LITTLE ? 'Tap the pictures and listen.' : adult.level === 3 ? 'Three words in four languages. Tap a card to hear them.' : 'Learn these three words first. Tap a card to hear it.'); $('lsub').textContent = ''; $('lpic').hidden = true; $('lwhy').textContent = ''; $('lhear').hidden = true;
+  $('lopts').className = 'cards'; $('lopts').innerHTML = adult.level === LITTLE ? les.cards.map(i => { const w = NOUN[i]; return `<button data-w="${i}"><canvas width="220" height="190"></canvas><b>${esc(w[0])}</b><em class="en">${esc(w[1])}</em><em class="fr">${esc(w[2])}</em></button>`; }).join('') : adult.level === 3 ? les.cards.map(i => { const w = QUAD[i]; return `<button data-w="${i}"><b>${esc(w[0])}</b><small>${esc(w[1])}</small><em class="en">${esc(w[2])}</em><em class="fr">${esc(w[3])}</em><em class="es">${esc(w[4])}</em></button>`; }).join('') : les.cards.map(i => { const w = WORDS[adult.level][i]; return `<button data-w="${i}"><b>${esc(w[0])}</b><small>${esc(w[1])}</small><em>${esc(w[2])}</em></button>`; }).join(''); $('lgo').hidden = false; $('lgo').textContent = tr('I am ready'); if (adult.level === LITTLE) { [...$('lopts').querySelectorAll('canvas')].forEach((c, j) => NOUN[les.cards[j]][3](c.getContext('2d'), 110, 95, 74)); chat([[tr('Tap the pictures and listen.'), zh_() ? 'zh-CN' : 'en-CA']]); }
 }
 function ask() {
-  const p = les.plan[0]; les.q = p.k === 'table' ? tableAsk() : adult.level === 3 ? pose4(p) : p.k === 'words' ? wordAsk(p.w) : p.k === 'sci' ? factAsk() : sums(); les.done = false; les.order = mix(les.q.opts.map((_, i) => i));
+  const p = les.plan[0]; les.q = adult.level === LITTLE ? little(p.k, p.card) : p.k === 'table' ? tableAsk() : adult.level === 3 ? pose4(p) : p.k === 'words' ? wordAsk(p.w) : p.k === 'sci' ? factAsk() : sums(); les.done = false; les.order = mix(les.q.opts.map((_, i) => i));
   flies(); teacher(0); $('lq').textContent = les.q.q; $('lwhy').textContent = ''; $('lgo').hidden = true; $('lhear').hidden = !(les.q.say || les.q.read?.[0]); $('lsub').textContent = tr(SUBS[les.q.sub] || ''); $('lopts').className = ''; $('lopts').innerHTML = les.order.map(i => `<button data-i="${i}">${esc(les.q.opts[i])}</button>`).join('');
+  const Q = les.q; if (Q.sub && adult.level === LITTLE) {
+    $('lopts').className = 'big'; if (Q.pics) $('lopts').innerHTML = les.order.map(i => `<button data-i="${i}" aria-label="${esc(Q.opts[i])}"><canvas width="220" height="190"></canvas></button>`).join(''); if (Q.pics) [...$('lopts').querySelectorAll('canvas')].forEach((c, j) => Q.pics[les.order[j]](c.getContext('2d'), 110, 95, 74));
+    const g = $('lpic').getContext('2d'), pic = Q.show2 || Q.row; $('lpic').hidden = !pic; g.clearRect(0, 0, 640, 200); if (Q.row) { Q.row.forEach((d, i) => d(g, 60 + i * 104, 100, 44)); g.fillStyle = '#c94f45'; g.font = '800 90px Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 585, 104); }
+    if (Q.show2) { const [n, d, b] = Q.show2; if (b) { for (let i = 0; i < n; i++) d(g, 60 + i * 95, 100, 42); g.fillStyle = '#c94f45'; g.font = '800 80px Nunito, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('+', 60 + n * 95, 100); for (let i = 0; i < b; i++) d(g, 60 + (n + 1 + i) * 95, 100, 42); } else for (let i = 0; i < n; i++) d(g, 70 + i % 5 * 125, n > 5 ? 52 + (i / 5 | 0) * 95 : 100, 42); }
+    $('menu').scrollTop = 0; return chat([Q.read]);
+  }
   const s = les.q.show; $('lpic').hidden = !s; if (s) { const g = $('lpic').getContext('2d'); g.clearRect(0, 0, 640, 200); for (let i = 0; i < s[0]; i++) item(g, {k:s[1], s:0}, 70 + i % 5 * 125, s[0] > 5 ? 52 + (i / 5 | 0) * 95 : 100, 78); } $('menu').scrollTop = 0;
 }
 function answer(b) {
-  if (les.done) return; const good = +b.dataset.i === 0, q = les.q, p = les.plan.shift(), t = kept.tally[q.sub] ??= [0, 0]; les.done = true; t[1]++; if (good) t[0]++;
+  if (les.done) return; const good = +b.dataset.i === 0, q = les.q, p = les.plan.shift(), t = (kept.tb[DEV] ??= {})[q.sub] ??= [0, 0]; les.done = true; t[1]++; if (good) t[0]++;
   for (const o of $('lopts').children) { o.disabled = true; if (+o.dataset.i === 0) o.classList.add('yes'); } if (!good) b.classList.add('no');
+  if (q.noun !== undefined) { const k = 'k.' + q.noun; kept.box[k] = Math.max(0, (kept.box[k] || 0) + (good ? 1 : -1)); }
   if (q.quad !== undefined) { const k = 'q.' + q.quad; kept.box[k] = Math.max(0, (kept.box[k] || 0) + (good ? 1 : -1)); }
   if (q.sub === 'words') { const k = adult.level + '.' + q.w; kept.box[k] = Math.max(0, (kept.box[k] || 0) + (good ? 1 : -1)); }
   if (q.sub === 'table') kept.tab[q.key] = Math.max(-2, (kept.tab[q.key] || 0) + (good ? 1 : -2));
   if (good) { les.lit++; kept.coins += 2; beep(659, 784, 1046); } else { les.plan.push(p); beep(330, 294); }   // a miss comes back later, with no penalty
-  keep(); flies(); teacher(good ? 0 : 1); $('lwhy').textContent = tr(good ? ['Great!', 'You got it!', 'So bright!'][rnd(3)] : 'Good try! Here is how it works:') + ' ' + q.why; $('lgo').hidden = false; $('lgo').textContent = tr(les.lit >= les.need ? 'All lit! Finish' : 'Next question'); $('lgo').scrollIntoView({block:'nearest'});
+  keep(); flies(); teacher(good ? 0 : 1); $('lwhy').textContent = tr(good ? ['Great!', 'You got it!', 'So bright!'][rnd(3)] : 'Good try! Here is how it works:') + ' ' + q.why; $('lgo').hidden = false; $('lgo').textContent = tr(les.lit >= les.need ? 'All lit! Finish' : 'Next question'); $('lgo').scrollIntoView({block:'nearest'}); if (adult.level === LITTLE) chat([[tr(good ? 'Great!' : 'Good try!'), zh_() ? 'zh-CN' : 'en-CA'], [q.why, q.read[1]]]);
 }
 function schoolNext() {
   if (les.at < 0) { les.at = 0; return ask(); }
@@ -1217,7 +1398,7 @@ function choose(i) {                         // a stall picked from the menu
   $('lockmsg').textContent = tr('Finish the stall before it first, then the little lesson opens this one.'); tone(200, 170);
 }
 function goNext() { const n = lv + 1; adult.on ? school(n) : intro(n); }
-function panel(id) { for (const p of ['home', 'intro', 'end', 'learn', 'wear', 'adult', 'offer']) $(p).hidden = p !== id; $('menu').hidden = false; $('hud').hidden = $('orders').hidden = $('foot').hidden = true; $('lang').hidden = id === 'learn'; $('menu').scrollTop = 0; }
+function panel(id) { for (const p of ['home', 'intro', 'end', 'learn', 'wear', 'adult', 'offer', 'who', 'fjoin']) $(p).hidden = p !== id; $('menu').hidden = false; $('hud').hidden = $('orders').hidden = $('foot').hidden = true; $('lang').hidden = id === 'learn'; $('menu').scrollTop = 0; }
 
 /* ---------- dress-up ---------- */
 const SUBS = {fr:'French', en:'English class', es:'Spanish', zh:'Chinese', math:'Maths', soc:'Social studies', sci:'Science', words:'Words', table:'Times tables'};
@@ -1242,10 +1423,10 @@ function wear(i) { if (!kept.own.includes(i)) { if (kept.coins < HATS[i][1]) { $
 let sum = null;
 function grown(ok) {
   panel('adult'); $('agate').hidden = !!ok; $('aset').hidden = !ok; if (!ok) { sum = [12 + rnd(8), 13 + rnd(6)]; $('aq').textContent = `${sum[0]} × ${sum[1]} = ?`; $('aa').value = ''; return; }
-  const on = (id, v) => $(id).setAttribute('aria-pressed', !!v); on('aon', adult.on); on('aoff', !adult.on); [0, 1, 2, 3].forEach(i => on('al' + i, adult.level === i)); for (const n of [3, 5, 8]) on('an' + n, adult.n === n); for (const k of ['words', 'math', 'sci']) on('as' + k, adult[k]);
-  for (const n of [0, 15, 30, 45, 60]) on('am' + n, adult.mins === n); on('atab', adult.tab);
-  $('sold').hidden = adult.level === 3; $('snew').hidden = $('sfr').hidden = adult.level !== 3; for (const k of Object.keys(adult.s4)) on('g4' + k, adult.s4[k]); on('fq0', !adult.frq); on('fq1', adult.frq);
-  const T = kept.tally, name = SUBS; $('arep').textContent = (adult.level === 3 ? ['fr', 'en', 'es', 'zh', 'math', 'soc', ...(adult.s4.sci ? ['sci'] : []), 'table'] : ['words', 'math', 'sci', 'table']).map(k => `${tr(name[k])} ${T[k] ? `${T[k][0]} / ${T[k][1]}` : '0 / 0'}`).join('   ·   ');
+  const on = (id, v) => $(id).setAttribute('aria-pressed', !!v); on('aon', adult.on); on('aoff', !adult.on); famPaint(); $('pname').textContent = nameOf(me_()); [0, 1, 2, 3, 4].forEach(i => on('al' + i, adult.level === i)); for (const n of [3, 5, 8]) on('an' + n, adult.n === n); for (const k of ['words', 'math', 'sci']) on('as' + k, adult[k]);
+  for (const n of [0, 15, 20, 30, 45, 60]) on('am' + n, adult.mins === n); on('atab', adult.tab);
+  $('sold').hidden = adult.level >= 3; $('slit').hidden = adult.level !== LITTLE; for (const k of Object.keys(adult.k5)) on('k5' + k, adult.k5[k]); $('snew').hidden = $('sfr').hidden = adult.level !== 3; for (const k of Object.keys(adult.s4)) on('g4' + k, adult.s4[k]); on('fq0', !adult.frq); on('fq1', adult.frq);
+  const T = {}, name = SUBS; for (const d of Object.values(kept.tb)) for (const k in d) { T[k] ??= [0, 0]; T[k][0] += d[k][0]; T[k][1] += d[k][1]; } $('arep').textContent = (adult.level === LITTLE ? ['zh', 'en', 'fr', 'math'] : adult.level === 3 ? ['fr', 'en', 'es', 'zh', 'math', 'soc', ...(adult.s4.sci ? ['sci'] : []), 'table'] : ['words', 'math', 'sci', 'table']).map(k => `${tr(name[k])} ${T[k] ? `${T[k][0]} / ${T[k][1]}` : '0 / 0'}`).join('   ·   ');
 }
 
 /* ---------- earning time with the nine-by-nine table ---------- */
@@ -1261,7 +1442,7 @@ function tableAsk() {                        // facts she has missed, or not met
   if (k === 0) { const s = new Set([b]); while (s.size < 4) s.add(2 + rnd(8)); return {sub:'table', key, q:`${a} × ? = ${p}`, opts:[...s].map(String), why}; }
   const s = new Set([p]); for (const v of mix([p + a, p - a, p + b, p - b, p + 1, p - 1, p + 10, p - 2])) if (v > 1 && s.size < 4) s.add(v); return {sub:'table', key, q:k === 1 && zh_() ? `${NUM[Math.min(a, b)]}${NUM[Math.max(a, b)]}……是多少？` : `${a} × ${b} = ?`, opts:[...s].map(String), why};
 }
-function tables(kind, need, next) { wake(); state = 'learn'; document.body.classList.remove('home'); net.push(); panel('learn'); les = {kind, next, cards:[], plan:Array.from({length:need}, () => ({k:'table'})), need, lit:0, at:0, used:new Set()}; ask(); }
+function tables(kind, need, next) { wake(); state = 'learn'; document.body.classList.remove('home'); net.push(); panel('learn'); les = {kind, next, cards:[], plan:Array.from({length:need}, () => ({k:adult.level === LITTLE ? 'math' : 'table'})), need, lit:0, at:0, used:new Set()}; ask(); }
 function earned() {
   try { speechSynthesis.cancel(); } catch {} beep(523, 659, 784, 1046);
   if (les.kind === 'clock') { G.t = 30; G.shake = 0; stage(); say('30 more seconds!'); return; }
@@ -1270,28 +1451,29 @@ function earned() {
 function offer(kind, next) {                 // time is up: stop here, or earn some more
   state = 'learn'; document.body.classList.remove('home'); net.push(); panel('offer'); clockDay(); const full = kind === 'day' && kept.extra >= EXTRA_MAX, g = $('oface').getContext('2d'); g.clearRect(0, 0, 160, 140); guest(g, 2, 80, 78, 50, full ? 1 : 0);
   $('ot').textContent = tr(full ? 'Time to rest' : kind === 'clock' ? 'Time is up!' : 'Today’s play time is used up'); $('op').textContent = tr(full ? 'You earned every extra minute today. The lanterns will be waiting tomorrow!' : kind === 'clock' ? 'Get 3 times-table questions right to keep cooking for 30 more seconds.' : 'Get 8 times-table questions right to earn 5 more minutes.');
-  $('oyes').hidden = full; $('oyes').onclick = () => tables(kind, kind === 'clock' ? 3 : 8, next); $('ono').textContent = tr(kind === 'clock' ? 'Finish here' : 'Stop for today'); $('ono').onclick = () => { if (kind === 'clock') { state = 'play'; finish(true); } else home(); };
+  if (!full && adult.level === LITTLE) $('op').textContent = tr(kind === 'clock' ? 'Get 3 counting questions right to keep cooking for 30 more seconds.' : 'Get 5 counting questions right to earn 5 more minutes.');
+  $('oyes').hidden = full; $('oyes').onclick = () => tables(kind, kind === 'clock' ? 3 : adult.level === LITTLE ? 5 : 8, next); $('ono').textContent = tr(kind === 'clock' ? 'Finish here' : 'Stop for today'); $('ono').onclick = () => { if (kind === 'clock') { state = 'play'; finish(true); } else home(); };
 }
 
 /* ---------- screens ---------- */
 const svgStar = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${on ? '#e8503a' : '#b99f78'}" d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z"/></svg>`;
 const starsOf = n => [1, 2, 3].map(i => svgStar(n >= i)).join('');
 function home() {
-  state = 'menu'; document.body.classList.add('home'); newGame(lv); $('menu').hidden = false; for (const p of ['end', 'intro', 'learn', 'offer', 'wear', 'adult']) $(p).hidden = true; $('home').hidden = $('lang').hidden = false; $('lockmsg').textContent = ''; $('hud').hidden = $('orders').hidden = $('foot').hidden = true;
+  state = 'menu'; document.body.classList.add('home'); newGame(lv); $('menu').hidden = false; for (const p of ['end', 'intro', 'learn', 'offer', 'wear', 'adult', 'who', 'fjoin']) $(p).hidden = true; $('home').hidden = $('lang').hidden = false; $('lockmsg').textContent = ''; $('hud').hidden = $('orders').hidden = $('foot').hidden = true;
   $('levels').innerHTML = LEVELS.map((l, i) => `<button data-l="${i}"${locked(i) ? ' class="lock"' : ''}><canvas width="400" height="150"></canvas><b>${tr(l.name)}</b><small>${tr(l.note)}</small><span aria-label="${lang === 'zh' ? `3 颗星中的 ${best[i] || 0} 颗` : `${best[i] || 0} of 3 stars`}">${starsOf(best[i] || 0)}</span></button>`).join('');
   [...$('levels').querySelectorAll('canvas')].forEach(thumb);
   $('hcoins').textContent = kept.coins; { const t = timeLeft(); $('htime').textContent = t === Infinity ? '' : zh_() ? `今天还能玩 ${Math.ceil(t / 60)} 分钟` : `${Math.ceil(t / 60)} min of play left today`; }
-  $('d0').setAttribute('aria-pressed', !easy); $('xrow').hidden = net.role === 'guest'; $('lockmsg').hidden = false; $('d1').setAttribute('aria-pressed', easy);
+  for (const d of [0, 1, 2]) $('d' + d).setAttribute('aria-pressed', easy === d); $('hname').textContent = nameOf(me_()); mug($('bwho').querySelector('canvas'), me_().face); $('bwho').hidden = !!net.role; $('xrow').hidden = net.role === 'guest'; $('lockmsg').hidden = false;
   $('m1').setAttribute('aria-pressed', mode === 1); $('m2').setAttribute('aria-pressed', mode === 2);
   $('swap').hidden = !free().length; lobby();
   $('how').textContent = tr(mode === 2 ? 'Tap a station and your spirit goes there and uses it. Your spirit has the white ring.' : touch ? 'Tap a station and your spirit goes there and uses it. Tap the other spirit to switch.' : 'Tap a station and your spirit goes there and uses it. Tap the other spirit to switch. On a keyboard: arrows, Space to use, Q to switch.');
   $('levels').hidden = mode === 2 && net.role !== 'host'; $('diff').hidden = net.role === 'guest';
-  net.push(); $('menu').scrollTop = 0;
+  net.push(); $('menu').scrollTop = 0; if (fam.cl.length && Date.now() - fam.sent > 4000 && !fam.joining) fam.now();
 }
 const TIPS = ['Cook star buns and skewers. Tip: stand side by side to share flame.', 'The kitchen is cut in two. Prep on the left, cook and serve on the right.', 'Two bridges take turns to sink. Get off when the planks blink.', 'Gusts blow your flames down. Keep near a brazier or a bright friend.', 'Ring a bell to open one set of paper doors and close the other.', 'It is very dark. The brighter your flame, the further you see.', 'Rain halves the heat of open fires. Pots are not affected.', 'Every dish, gusts and a dim moon. Good luck!', 'Eggs go straight onto the fire. Walk up to Mochi the bunny for a cuddle and brighter flames.', 'Chill cloud puffs in the ice chest. It is cold, so flames burn down faster.', 'Step on a moon ring to pop out of the other one.', 'Bridges sink in turn, clouds need chilling, and Mochi is waiting for a cuddle.', 'It is dark and the kitchen is cut in two. Use the rings, or pass food over the wall.', 'Everything you have learned, all together. You can do it!'];
 function intro(i) {                          // what to cook here, step by step, before the clock starts
   wake(); newGame(i); state = 'intro'; document.body.classList.remove('home'); net.push(); const L = LEVELS[i], use = [...new Set(L.menu.flatMap(k => DISH[k].c))];
-  for (const p of ['home', 'end', 'learn', 'offer', 'wear', 'adult']) $(p).hidden = true; $('lang').hidden = false; $('intro').hidden = $('menu').hidden = false; $('hud').hidden = $('orders').hidden = $('foot').hidden = true;
+  for (const p of ['home', 'end', 'learn', 'offer', 'wear', 'adult', 'who', 'fjoin']) $(p).hidden = true; $('lang').hidden = false; $('intro').hidden = $('menu').hidden = false; $('hud').hidden = $('orders').hidden = $('foot').hidden = true;
   $('it').textContent = tr(L.name); $('ip').textContent = tr(TIPS[i]) + (i > 7 ? ' ' + tr('Golden orders pay double.') : ''); $('ig').innerHTML = G.goals.map((n, q) => starsOf(q + 1).split('</svg>').slice(0, q + 1).join('</svg>') + '</svg> ' + n).join(' &nbsp; ');
   $('steps').innerHTML = use.map(() => '<canvas width="420" height="100"></canvas>').join('');
   use.forEach((k, q) => {
@@ -1324,8 +1506,8 @@ function finish(sure) {
   if (!sure && !net.role && adult.tab && !G.bonus) { G.bonus = true; return offer('clock'); }
   if (net.role !== 'guest' && G.served) kept.done = Math.max(kept.done, lv); if (G.served) kept.coins += 5 + Math.round(G.score / 12); keep();
   state = 'end'; const n = results();
-  if (n > (best[lv] || 0)) { best[lv] = n; try { localStorage.setItem('lantern-best', JSON.stringify(best)); } catch {} }
-  $('next').hidden = lv === LEVELS.length - 1 || !G.served && locked(lv + 1); $('next').textContent = tr(adult.on ? 'Lesson, then next stall' : 'Next stall'); $('lang').hidden = false; for (const p of ['learn', 'offer', 'wear', 'adult']) $(p).hidden = true; $('hud').hidden = $('orders').hidden = $('foot').hidden = $('home').hidden = $('intro').hidden = true; $('end').hidden = false; $('menu').hidden = false; beep(523, 659, 784); net.push();
+  if (n > (best[lv] || 0)) { best[lv] = n; keep(); }
+  $('next').hidden = lv === LEVELS.length - 1 || !G.served && locked(lv + 1); $('next').textContent = tr(adult.on ? 'Lesson, then next stall' : 'Next stall'); $('lang').hidden = false; for (const p of ['learn', 'offer', 'wear', 'adult', 'who', 'fjoin']) $(p).hidden = true; $('hud').hidden = $('orders').hidden = $('foot').hidden = $('home').hidden = $('intro').hidden = true; $('end').hidden = false; $('menu').hidden = false; beep(523, 659, 784); net.push();
 }
 function pause(on) { if (state !== 'play' && state !== 'pause' || net.role === 'guest') return; state = on ? 'pause' : 'play'; buttons(); if (on) $('hint').textContent = tr('Paused.'); $('pause').blur(); net.push(); }
 function labels() {
@@ -1345,19 +1527,24 @@ const swap = () => { const f = free(); if (!f.length) return; active = f.find(i 
 
 
 $('levels').onclick = e => { const b = e.target.closest('button'); if (b) choose(+b.dataset.l); };
-$('lopts').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.w && adult.level === 3) { sayAll(QUAD[b.dataset.w]); b.classList.add('heard'); } else if (b.dataset.w) { const w = WORDS[adult.level][b.dataset.w]; talk(w[0], 'zh-CN'); setTimeout(() => { try { const u = new SpeechSynthesisUtterance(w[2]); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u); } catch {} }, 60); b.classList.add('heard'); } else answer(b); };
+$('lopts').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.w && adult.level === LITTLE) { const w = NOUN[b.dataset.w]; chat([[w[0], TALKS[0]], [w[1], TALKS[1]], [w[2], TALKS[2]]]); b.classList.add('heard'); } else if (b.dataset.w && adult.level === 3) { sayAll(QUAD[b.dataset.w]); b.classList.add('heard'); } else if (b.dataset.w) { const w = WORDS[adult.level][b.dataset.w]; talk(w[0], 'zh-CN'); setTimeout(() => { try { const u = new SpeechSynthesisUtterance(w[2]); u.lang = 'en-US'; u.rate = .85; speechSynthesis.speak(u); } catch {} }, 60); b.classList.add('heard'); } else answer(b); };
 $('lgo').onclick = schoolNext; $('lhear').onclick = () => { const w = les.q.say; if (les.q.read) return talk(...les.q.read); if (w) les.q.q.includes(w[2]) ? talk(w[2], 'en-US') : talk(w[0], 'zh-CN'); }; $('lquit').onclick = () => { try { speechSynthesis.cancel(); } catch {} if (les?.kind === 'clock') { state = 'play'; finish(true); } else home(); };
+$('bwho').onclick = who; $('wnew').onclick = () => addForm(false); $('wcancel').onclick = () => draft?.edit ? home() : who(); $('wadd').onsubmit = e => { e.preventDefault(); $('wname').blur(); saveDraft(); };
+$('wpick').onclick = e => { const b = e.target.closest('button'); if (b) switchTo(b.dataset.p); }; $('wfaces').onclick = e => { const b = e.target.closest('button'); if (b) { draft.face = +b.dataset.f; paintDraft(); } }; $('wlevels').onclick = e => { const b = e.target.closest('button'); if (b) { draft.level = +b.dataset.v; paintDraft(); } };
+$('pedit').onclick = () => addForm(true); $('premove').onclick = () => { const b = $('premove'); if (b.dataset.sure) { delete b.dataset.sure; b.textContent = tr('Remove this player'); removeMe(); } else { b.dataset.sure = 1; b.textContent = tr('Tap again to erase for good'); setTimeout(() => { delete b.dataset.sure; b.textContent = tr('Remove this player'); }, 4000); } };
+$('fmake').onclick = () => { fam.open(Array.from(crypto.getRandomValues(new Uint8Array(16)), v => ABC[v % 32]).join(''), false); famPaint(); }; $('fsend').onclick = sendFamily; $('fstop').onclick = () => { fam.stop(); famPaint(); };
+$('fenter').onsubmit = e => { e.preventDefault(); const c = plain($('fin').value); $('fin').blur(); if (goodCode(c)) askJoin(c); else $('fstate').textContent = tr('That code does not look right. It has 16 letters and numbers.'); };
 $('bwear').onclick = () => { $('wmsg').textContent = ''; wardrobe(); }; $('blearn').onclick = () => school(null); $('badult').onclick = () => grown(false); $('wback').onclick = $('aback').onclick = home; $('whats').onclick = e => { const b = e.target.closest('button'); if (b) wear(+b.dataset.h); };
 $('agate').onsubmit = e => { e.preventDefault(); if (+$('aa').value === sum[0] * sum[1]) { $('aa').blur(); grown(true); } else { $('aa').value = ''; tone(200, 170); } };
-$('aset').onclick = e => { const id = e.target.id; if (!id || e.target.tagName !== 'BUTTON' || id === 'aback') return; if (id === 'aon') adult.on = 1; else if (id === 'aoff') adult.on = 0; else if (/^al\d/.test(id)) adult.level = +id[2]; else if (/^an\d/.test(id)) adult.n = +id[2]; else if (/^am\d/.test(id)) adult.mins = +id.slice(2); else if (id.startsWith('fq')) adult.frq = +id[2]; else if (id.startsWith('g4')) { const k = id.slice(2); adult.s4[k] = adult.s4[k] ? 0 : 1; if (!Object.values(adult.s4).some(Boolean)) adult.s4.math = 1; } else if (id === 'atab') adult.tab = adult.tab ? 0 : 1; else if (id.startsWith('as')) adult[id.slice(2)] = adult[id.slice(2)] ? 0 : 1; else if (id === 'aopen') { kept.open = LEVELS.length - 1; kept.done = LEVELS.length - 1; } keep(); grown(true); };
+$('aset').onclick = e => { const id = e.target.id; if (!id || e.target.tagName !== 'BUTTON' || id === 'aback') return; if (id === 'aon') adult.on = 1; else if (id === 'aoff') adult.on = 0; else if (/^al\d/.test(id)) levelSetup(+id[2]); else if (id.startsWith('k5')) { const k = id.slice(2); adult.k5[k] = adult.k5[k] ? 0 : 1; if (!Object.values(adult.k5).some(Boolean)) adult.k5.math = 1; } else if (/^an\d/.test(id)) adult.n = +id[2]; else if (/^am\d/.test(id)) adult.mins = +id.slice(2); else if (id.startsWith('fq')) adult.frq = +id[2]; else if (id.startsWith('g4')) { const k = id.slice(2); adult.s4[k] = adult.s4[k] ? 0 : 1; if (!Object.values(adult.s4).some(Boolean)) adult.s4.math = 1; } else if (id === 'atab') adult.tab = adult.tab ? 0 : 1; else if (id.startsWith('as')) adult[id.slice(2)] = adult[id.slice(2)] ? 0 : 1; else if (id === 'aopen') { kept.open = LEVELS.length - 1; kept.done = LEVELS.length - 1; } else return; adult.at = Date.now(); keep(); grown(true); };
 $('igo').onclick = () => play(lv); $('iback').onclick = home;
-for (const d of [0, 1]) $('d' + d).onclick = () => { easy = !!d; try { localStorage.setItem('lantern-easy', d); } catch {} home(); };
+for (const d of [0, 1, 2]) $('d' + d).onclick = () => { easy = d; keep(); home(); };
 $('lang').onclick = $('lang2').onclick = switchLang;
 $('m1').onclick = () => { mode = 1; net.leave(); home(); }; $('m2').onclick = () => { mode = 2; home(); };
 $('again').onclick = () => play(lv); $('next').onclick = goNext; $('back').onclick = $('quit').onclick = home;
 $('pause').onclick = () => { if (net.role === 'guest') { net.leave(); home(); } else pause(state === 'play'); }; $('swap').onclick = () => { swap(); $('swap').blur(); };
 $('mute').onclick = () => { snd = (snd + 1) % 3; try { localStorage.setItem('lantern-sound', snd); } catch {} $('mute').textContent = tr(SND[snd]); $('mute').blur(); };
-document.addEventListener('visibilitychange', () => document.hidden && pause(true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); keep(true); fam.now(); } });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
 function tapTile(x, y) {
@@ -1406,9 +1593,9 @@ function loop(now) {                         // on a slow phone, take several sm
   if (state === 'play') { controllers(); while (left > .0005 && state === 'play') { const dt = Math.min(.05, left); left -= dt; net.role === 'guest' ? net.glide(dt) : step(dt); } hud(); }
   draw(); requestAnimationFrame(loop);
 }
-labels(); home(); requestAnimationFrame(loop);
+loadPlayer(crew.cur); labels(); { const f = /^#family-([A-Za-z0-9-]{16,20})$/.exec(location.hash), c = f && plain(f[1]); home(); if (c && goodCode(c) && ONLINE) { try { history.replaceState(null, '', location.pathname); } catch {} c === fam.code ? fam.begin() : askJoin(c); } else { fam.begin(); if (folk().length > 1 && !location.hash.startsWith('#join-')) who(); } } requestAnimationFrame(loop);
 { const m = /^#join-([A-Za-z0-9]{6})$/.exec(location.hash); if (m && ONLINE) { mode = 2; home(); net.join(m[1].toUpperCase()); } }
-if (location.hash === '#test') window.T_ = {net, free, spots, get state() { return state; }, LEVELS, intro, playStep, musicOn, get beat() { return beat; }, get ac() { return ac; }, step, tapTile, play, get G() { return G; }, get fine() { return fine; }, kept, adult, QUAD, BANK, SOCIAL, sums4, bankAsk, quadAsk, socialAsk, plan4, FACTS, WORDS, sums, tableAsk, rhyme, offer, get les() { return les; }, timeLeft, home, get active() { return active; }, set active(v) { active = v; }, stop() { state = 'pause'; }, go() { state = 'play'; }};
+if (location.hash === '#test') window.T_ = {net, free, spots, get state() { return state; }, LEVELS, intro, playStep, musicOn, get beat() { return beat; }, get ac() { return ac; }, step, tapTile, play, get G() { return G; }, get fine() { return fine; }, get kept() { return kept; }, get adult() { return adult; }, get best() { return best; }, get easy() { return easy; }, get crew() { return crew; }, fam, book, blend, join2, readPlayer, keep, little, NOUN, nextStep, QUAD, BANK, SOCIAL, sums4, bankAsk, quadAsk, socialAsk, plan4, FACTS, WORDS, sums, tableAsk, rhyme, offer, get les() { return les; }, timeLeft, home, get active() { return active; }, set active(v) { active = v; }, stop() { state = 'pause'; }, go() { state = 'play'; }};
 }
 </script>
 </body>

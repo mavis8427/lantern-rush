@@ -35,7 +35,11 @@ The host's browser runs the game, so the host needs to keep the page open. Messa
 - **Times tables:** when the clock runs out, three right answers give 30 more seconds, once per round. When the day's play time is used up, eight right answers give five more minutes, up to twenty a day.
 - **Grown-ups:** behind a multiplication question, choose the age level, subjects, number of questions and daily minutes, turn lessons off, or open every stall.
 
-Progress and settings stay in the browser on that device. Nothing about the player is sent anywhere.
+- **Kindergarten:** spoken questions with pictures, letters and numbers to tap, in Chinese, English and French, plus counting. Little chef mode has no burning, patient customers and an arrow that shows every next step.
+
+## Players and devices
+
+Each player has their own stars, coins, hats, lessons and daily time. Progress stays in the browser unless a grown-up makes a **family code**. Devices with the same code then share the players: the save is encrypted on the device (AES-GCM, with a key derived from the code) before it passes through the public relays, and saves made on two devices are added together. The relays may drop their copy at any time, but every device keeps a full one and sends it again. Keep the code private: anyone who has it can read and change the players.
 
 ## Credits
 
