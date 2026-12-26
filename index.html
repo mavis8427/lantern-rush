@@ -609,6 +609,9 @@ function flame(g, x, y, s, k) {
   [['#ff6a35',1],['#ffc247',.66],['#fff3c4',.34]].forEach(([c, q]) => { g.fillStyle = c; g.beginPath(); g.moveTo(x + w, y - s * q * k); g.bezierCurveTo(x + s * .5 * q, y - s * .4 * q, x + s * .42 * q, y, x, y); g.bezierCurveTo(x - s * .42 * q, y, x - s * .5 * q, y - s * .4 * q, x + w, y - s * q * k); g.fill(); });
 }
 /* ---------- art: a paper-craft night market. Every prop is drawn once, inked and shaded, then reused ---------- */
+let fine = 3, pace = 16, waitFor = 90;        // picture quality steps down by itself when a phone cannot keep up
+const SHARP = [1, 1.35, 1.8, 2.5], dpr = () => Math.min(devicePixelRatio || 1, SHARP[fine]);
+function tune(ms) { if (ms > 250 || document.hidden) return; pace += (ms - pace) * .06; if (--waitFor > 0) return; if (pace > 27 && fine > 0) { fine--; waitFor = 70; pace = 20; } }
 const INK = '#2c0f1e', SPR = new Map(), UNIT = 132;
 function sheet_(w, h) { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; }
 function inked(id, fn, line = 6) {          // fn(g, x, y, s) draws the shape; this adds paper shading and an ink line
@@ -746,11 +749,11 @@ function shop(g, x, y, s, c, dim) {         // a market stall seen from across t
 function ripples(g, w, h, y0, n) { g.strokeStyle = '#ffffff22'; g.lineWidth = 2.5; g.lineCap = 'round'; for (let i = 0; i < n; i++) { const a = (i * 137.5) % (w + 60) - 30, b = y0 + (i * 61.7) % Math.max(1, h - y0), s = calm ? 0 : Math.sin(clock + i) * 5, l = 8 + i % 4 * 4; g.beginPath(); g.moveTo(a + s, b); g.quadraticCurveTo(a + l / 2 + s, b - 3, a + l + s, b); g.stroke(); } }
 function wish(g, X, Y, r, i) { const b = calm ? 0 : Math.sin(clock + i * 2) * 3; Y += b; glow(g, X, Y, r * 4, '#ffcf7a', '77'); g.globalAlpha = .25; el(g, X, Y + r * 2.1, r * .8, r * 1.1, '#ffcf7a'); g.globalAlpha = 1; el(g, X, Y + r * 1.05, r * 1.7, r * .5, INK); el(g, X, Y + r * .95, r * 1.5, r * .36, ['#ff86a8', '#83d97c', '#c79dff'][i % 3]); box(g, X - r * .9, Y - r * 1.1, r * 1.8, r * 2.1, r * .4, INK); box(g, X - r * .72, Y - r * .92, r * 1.44, r * 1.75, r * .3, i % 3 ? '#ffd27c' : '#ff9a76'); el(g, X, Y + r * .1, r * .36, r * .55, '#fffbe6'); }
 function boat(g, o, x, y, r) { const b = calm ? 0 : Math.sin(clock * 1.3 + o.id) * 3; y += b; el(g, x, y + r * 1.35, r * 1.9, r * .3, '#00000040'); guest(g, o.who, x, y - r * .1, r, o.mood); for (const [d, c] of [[3, INK], [0, '#a8502f']]) { g.fillStyle = c; g.beginPath(); g.moveTo(x - r * 1.75 - d, y + r * .45 - d); g.quadraticCurveTo(x, y + r * .85 - d, x + r * 1.75 + d, y + r * .45 - d); g.quadraticCurveTo(x + r * 1.25, y + r * 1.4 + d, x, y + r * 1.4 + d); g.quadraticCurveTo(x - r * 1.25, y + r * 1.4 + d, x - r * 1.75 - d, y + r * .45 - d); g.fill(); } g.strokeStyle = '#ffd46b'; g.lineWidth = r * .1; g.beginPath(); g.moveTo(x - r * 1.45, y + r * .72); g.quadraticCurveTo(x, y + r * 1.08, x + r * 1.45, y + r * .72); g.stroke(); }
-function stars(g, w, h) { for (let i = 0; i < 46; i++) { g.globalAlpha = calm ? .6 : .35 + .35 * Math.sin(clock * 1.5 + i * 2.1); const r = i % 7 ? 1 : 1.9; el(g, (i * 97.3) % w, (i * 41.9) % Math.max(1, h), r, r, '#fff6d8'); } g.globalAlpha = 1; }
+function stars(g, w, h) { for (let i = 0; i < (fine > 1 ? 46 : 16); i++) { g.globalAlpha = calm ? .6 : .35 + .35 * Math.sin(clock * 1.5 + i * 2.1); const r = i % 7 ? 1 : 1.9; el(g, (i * 97.3) % w, (i * 41.9) % Math.max(1, h), r, r, '#fff6d8'); } g.globalAlpha = 1; }
 function scene(g, w, h, th, top) {
   const side = ox > 90, y = Math.max(top * .74, side ? h * .17 : 0), s = Math.min(74, Math.max(30, y * .8)); stars(g, w, y * .8);
   if (y > 24) for (let i = -1, n = Math.ceil(w / (s * 1.2)); i <= n; i++) shop(g, (i + .5) * s * 1.2 + (i % 2) * 5, y, s * (.86 + (i * i * 7 % 5) / 30), i + 8, .8);
-  g.fillStyle = '#ffffff30'; g.fillRect(0, y, w, 1.5); ripples(g, w, h, y + 8, 54);
+  g.fillStyle = '#ffffff30'; g.fillRect(0, y, w, 1.5); ripples(g, w, h, y + 8, fine > 1 ? 54 : 18);
 }
 function afloat(g, w, h) {
   const side = ox > 90;
@@ -769,7 +772,7 @@ function night(g, w, h) {                     // darkness with a hole for every 
   const hole = (x, y, r, s, c = '255,170,70') => { x = (ox + (x + .5) * T) / q; y = (oy + (y + .4) * T) / q; r *= T / q * (calm ? 1 : 1 + Math.sin(clock * 8 + x) * .02); const d = lg.createRadialGradient(x, y, 0, x, y, r); d.addColorStop(0, `rgba(0,0,0,${s})`); d.addColorStop(.45, `rgba(0,0,0,${s * .75})`); d.addColorStop(1, 'rgba(0,0,0,0)'); lg.fillStyle = d; lg.fillRect(x - r, y - r, r * 2, r * 2); const e = wg.createRadialGradient(x, y, 0, x, y, r * .8); e.addColorStop(0, `rgba(${c},${s * .5})`); e.addColorStop(1, `rgba(${c},0)`); wg.fillStyle = e; wg.fillRect(x - r, y - r, r * 2, r * 2); };
   for (const m of G.men) hole(m.x, m.y, 1.3 + m.flame / 100 * 2.3, .35 + m.flame / 154);
   for (const t of G.tiles.flat()) if (t.k === 'R') hole(t.x, t.y, 2.3, 1, '255,120,40'); else if (t.k === 'W') hole(t.x, t.y, 1.3, .8, '255,214,120'); else if (t.k === 'F' || t.k === 'P') hole(t.x, t.y, t.it ? 1.7 : 1.1, .9, '255,110,40');
-  g.imageSmoothingEnabled = true; g.drawImage(lc, 0, 0, W * q, H * q); g.globalCompositeOperation = 'soft-light'; g.drawImage(wc, 0, 0, W * q, H * q); g.globalCompositeOperation = 'source-over';
+  g.imageSmoothingEnabled = true; g.drawImage(lc, 0, 0, W * q, H * q); if (fine < 1) return; g.globalCompositeOperation = 'soft-light'; g.drawImage(wc, 0, 0, W * q, H * q); g.globalCompositeOperation = 'source-over';
 }
 function gate(g, t) {
   const x = ox + t.x * T, y = oy + t.y * T, open = t.k === G.gate, c = t.k === 'g' ? '#ff8058' : '#45c4b5'; t.o = (t.o ?? (open ? 1 : 0)) + ((open ? 1 : 0) - (t.o ?? 0)) * (calm ? 1 : .2); const w = T * (1 - t.o * .8);
@@ -778,7 +781,7 @@ function gate(g, t) {
 }
 let ground = null, gkey = '';
 function floor(g, th) {                      // boards never move, so they are painted once per stall and size
-  const d = Math.min(devicePixelRatio || 1, 2.5), key = [lv, G.L.th, Math.round(T * 50), d].join(); 
+  const d = dpr(), key = [lv, G.L.th, Math.round(T * 50), d].join(); 
   if (key !== gkey) {
     gkey = key; ground = sheet_((T * 8 + 2) * d, (T * 8 + 2) * d); const f = ground.getContext('2d'); f.scale(d, d);
     for (const t of G.tiles.flat()) {
@@ -826,7 +829,7 @@ function hero(g, w, h) {                     // the picture behind the title
   T = Math.max(38, Math.min(70, H * .2)); string(g, -20, w + 40, 4, Math.max(7, Math.round(w / 74)), 99); T = old;
 }
 function draw() {
-  const g = g0, w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2.5);
+  const g = g0, w = cv.clientWidth, h = cv.clientHeight, d = dpr();
   if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
   g.setTransform(d, 0, 0, d, 0, 0); g.imageSmoothingQuality = 'high'; if (!G) return;
   if (state === 'menu') return hero(g, w, h);
@@ -988,13 +991,13 @@ function controllers() {
 }
 let last = performance.now();
 function loop(now) {                         // on a slow phone, take several small steps per frame so the game keeps real time
-  let left = Math.min(1.2, Math.max(0, now - last) / 1000); last = now; clock += left;
+  tune(now - last); let left = Math.min(1.2, Math.max(0, now - last) / 1000); last = now; clock += left;
   if (state === 'play') { controllers(); while (left > .0005 && state === 'play') { const dt = Math.min(.05, left); left -= dt; net.role === 'guest' ? net.glide(dt) : step(dt); } hud(); }
   draw(); requestAnimationFrame(loop);
 }
 labels(); home(); requestAnimationFrame(loop);
 { const m = /^#join-([A-Za-z0-9]{6})$/.exec(location.hash); if (m && ONLINE) { mode = 2; home(); net.join(m[1].toUpperCase()); } }
-if (location.hash === '#test') window.T_ = {net, free, spots, get state() { return state; }, LEVELS, intro, playStep, musicOn, get beat() { return beat; }, get ac() { return ac; }, step, tapTile, play, get G() { return G; }, get active() { return active; }, set active(v) { active = v; }, stop() { state = 'pause'; }, go() { state = 'play'; }};
+if (location.hash === '#test') window.T_ = {net, free, spots, get state() { return state; }, LEVELS, intro, playStep, musicOn, get beat() { return beat; }, get ac() { return ac; }, step, tapTile, play, get G() { return G; }, get fine() { return fine; }, get active() { return active; }, set active(v) { active = v; }, stop() { state = 'pause'; }, go() { state = 'play'; }};
 }
 </script>
 </body>
