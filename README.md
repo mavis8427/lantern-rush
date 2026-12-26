@@ -22,14 +22,20 @@ The host's browser runs the game, so the host needs to keep the page open. Messa
 
 ## Features
 
-- Eight stalls with sinking planks, gusts, bell-operated paper doors, mist and rain
-- Live lantern light: the brighter a spirit's flame, the further it lights the stall. Spirits standing side by side share flame
-- Eight dishes, a recipe guide before each stall, and customers whose mood changes as they wait
-- Streak bonus for serving without a mistake
-- Normal and Relaxed difficulty
+- Fourteen stalls with sinking planks, gusts, paper doors, mist, rain, snow, moon rings and Mochi the cloud bunny
+- Twelve dishes, a recipe guide before each stall, moody customers and golden double-pay orders
+- Live lantern light; spirits standing side by side share flame
+- Dress-up hats bought with coins from playing and learning
 - English and Simplified Chinese, in portrait and landscape
-- Original music, played live with Web Audio
-- Best scores and settings saved in the browser
+- Original art, and original music played live with Web Audio
+
+## Learning
+
+- **Firefly school:** a short lesson of words, maths and science opens the next stall. A wrong answer is explained and comes back later, with no penalty.
+- **Times tables:** when the clock runs out, three right answers give 30 more seconds, once per round. When the day's play time is used up, eight right answers give five more minutes, up to twenty a day.
+- **Grown-ups:** behind a multiplication question, choose the age level, subjects, number of questions and daily minutes, turn lessons off, or open every stall.
+
+Progress and settings stay in the browser on that device. Nothing about the player is sent anywhere.
 
 ## Credits
 
