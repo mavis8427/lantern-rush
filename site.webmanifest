@@ -1,0 +1,13 @@
+{
+  "name": "Lantern Rush · 灯笼夜市",
+  "short_name": "Lantern Rush",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b3b46",
+  "theme_color": "#6d2233",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
