@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lantern Rush</title>
-<meta name="claude:search" content="Lantern Rush is a frantic co-op cooking game set at a night market. One or two people guide two paper-lantern spirits who prepare, cook, plate and serve orders before time runs out, while keeping their own flames lit. Switches between English and Simplified Chinese. Eight stalls, tap controls on phones; two players share a phone, a keyboard or two controllers. Has an original music-box soundtrack. A cooperative kitchen, time-management party game with teal water, coral lanterns and wooden stalls.">
+<meta name="claude:search" content="Lantern Rush is a frantic co-op cooking game set at a night market. One or two people guide two paper-lantern spirits who prepare, cook, plate and serve orders before time runs out, while keeping their own flames lit. Switches between English and Simplified Chinese. Eight stalls and tap controls. Play alone, or online in a room with up to four people on their own phones or computers. Has an original music-box soundtrack. A cooperative kitchen, time-management party game with teal water, coral lanterns and wooden stalls.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -50,13 +50,18 @@ footer{display:flex;align-items:center;gap:12px;padding:8px var(--r) var(--b) va
 #hint{flex:1;margin:0;font-size:15px;line-height:1.3}
 </style>
 <main id="stage"><canvas id="c" aria-label="Game kitchen"></canvas><div id="toast" role="status"></div></main>
-<footer id="foot"><p id="hint"></p><button id="lang2" hidden></button><button id="swap" class="go" data-t>Switch spirit</button></footer>
-<div id="pads"><div class="pad" style="--p:#ff8a66"><div class="stick"><i></i></div><button class="use" data-t>Use</button></div><div class="pad" style="--p:#7fe0d2"><div class="stick"><i></i></div><button class="use" data-t>Use</button></div></div>
+<footer id="foot"><p id="hint"></p><button id="quit" data-t hidden>Quit</button><button id="lang2" hidden></button><button id="swap" class="go" data-t>Switch spirit</button></footer>
 <style>
 #menu{position:fixed;inset:0;display:flex;align-items:flex-start;-webkit-overflow-scrolling:touch;justify-content:center;overflow:auto;background:linear-gradient(#08343a66,#08343aee 34%)}
 #card{width:min(560px,100%);padding:max(16px,env(safe-area-inset-top,0px)) var(--r) max(20px,env(safe-area-inset-bottom,0px)) var(--l);margin-top:auto}
 #card h1{font-size:clamp(34px,10.5vw,68px);color:var(--butter)}
 #card h2{font-size:34px;color:var(--butter)}
+#net{background:var(--deep);border-radius:16px;padding:12px;margin-bottom:12px}
+#nstart,#njoin,#nhead,#nwho{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#ncreate{flex:1 1 150px}#njoin{flex:1 1 200px;margin:0}
+#ncode{flex:1;width:0;min-width:96px;height:44px;border:0;border-radius:14px;padding:0 12px;font:800 18px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.08em;background:var(--cream);color:var(--ink);-webkit-user-select:text;user-select:text}
+#nhead div{flex:1 1 110px;font-size:14px;line-height:1.2}#nshow{display:block;font-size:30px;letter-spacing:.08em;color:var(--butter);-webkit-user-select:text;user-select:text}
+#nwho{margin-top:10px}#nwho span{display:flex;align-items:center;gap:6px;font-size:14px;padding:4px 10px;border-radius:12px;background:#ffffff14}#nwho i{width:16px;height:16px;border-radius:50%}
+#card #nmsg{margin:8px 0 0;font-size:15px}#card #nmsg:empty{display:none}#card #nsite{margin:4px 0 0}#net a{color:var(--butter)}
 #lang{float:right;margin-top:4px;background:var(--cream)}
 #card p{margin:6px 0 14px;max-width:52ch}
 #levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -70,15 +75,6 @@ footer{display:flex;align-items:center;gap:12px;padding:8px var(--r) var(--b) va
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.row button{flex:1}
 #steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px}#steps canvas{width:210px;height:50px}
 @media(min-width:700px) and (min-height:521px){#card{width:min(820px,100%)}#levels{grid-template-columns:repeat(4,minmax(0,1fr))}}
-#pads{display:none}
-.two #pads{display:flex;justify-content:space-between;gap:12px;background:var(--maroon);padding:10px var(--r) var(--b) var(--l)}
-.two #foot{display:none}
-.pad{display:flex;align-items:center;gap:10px;touch-action:none}
-.pad+.pad{flex-direction:row-reverse}
-.stick{width:96px;height:96px;border-radius:50%;background:var(--deep);border:4px solid var(--p);display:grid;place-items:center;touch-action:none}
-.stick i{width:42px;height:42px;border-radius:50%;background:var(--p);pointer-events:none}
-.use{width:64px;height:64px;padding:0;border-radius:50%;background:var(--p);touch-action:none}.use:active{background:#fff}
-@media(max-width:359px){.stick{width:84px;height:84px}.use{width:54px;height:54px}}
 @media(orientation:landscape) and (max-height:520px){
 body{display:grid;grid-template:auto minmax(0,1fr) auto/calc(152px + var(--l)) minmax(0,1fr) calc(152px + var(--r));background:var(--maroon)}
 header{grid-area:1/1;flex-wrap:wrap;padding-right:8px;gap:4px 12px}header div{margin:0;flex-wrap:wrap;gap:6px}header button{padding:8px 10px;font-size:14px}
@@ -86,8 +82,6 @@ header{grid-area:1/1;flex-wrap:wrap;padding-right:8px;gap:4px 12px}header div{ma
 #orders{grid-area:1/3/3/4;height:auto;background:none;flex-wrap:wrap;align-content:flex-start;padding:10px var(--r) 0 8px;gap:6px}
 .o{flex:0 0 calc(50% - 3px);height:88px;padding:2px 4px 5px}.o p span{display:none}.o .f{width:34px;height:29px}.o .d{height:34px}
 footer{grid-area:3/1;flex-direction:column;align-items:stretch;padding-right:8px;min-height:0;gap:6px}#hint{flex:none;font-size:14px}
-.two #pads{display:contents}.pad{grid-area:3/1;padding:0 8px var(--b) var(--l);gap:6px;justify-content:space-between}.pad+.pad{grid-area:3/3;padding:0 var(--r) var(--b) 8px}
-.stick{width:84px;height:84px}.use{width:58px;height:58px}
 #card{width:min(820px,100%)}#card h1{font-size:44px}#card p{margin:4px 0 8px;max-width:none}#home .seg{display:inline-flex;width:calc(50% - 5px);margin:0 0 4px}#diff{margin-left:6px!important}#levels{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-height:640px){#menu{background:linear-gradient(#08343a99,#08343af0 40%)}}
 @media(orientation:landscape) and (max-height:520px){#menu{background:#08343ae0}}
@@ -95,9 +89,13 @@ footer{grid-area:3/1;flex-direction:column;align-items:stretch;padding-right:8px
 <div id="menu"><div id="card"><button id="lang"></button>
 <div id="home"><h1 data-t>Lantern Rush</h1>
 <p data-t>Two lantern spirits, one busy night-market stall. Prep, cook, serve, and don't let your flames burn low.</p>
-<div id="mode" class="seg"><button id="m1" aria-pressed="true" data-t>One player</button><button id="m2" aria-pressed="false" data-t>Two players</button></div><div id="diff" class="seg"><button id="d0" data-t>Normal</button><button id="d1" data-t>Relaxed</button></div><p id="how"></p><div id="levels"></div></div>
-<div id="intro" hidden><h2 id="it"></h2><p id="ip"></p><div id="steps"></div><p id="ig"></p><div class="row"><button id="iback" data-t>Back</button><button id="igo" class="go" data-t>Start</button></div></div>
-<div id="end" hidden><h2 id="et"></h2><div id="stars"></div><p id="ep"></p><div class="row"><button id="again" data-t>Play again</button><button id="next" class="go" data-t>Next stall</button><button id="back" data-t>All stalls</button></div></div>
+<div id="mode" class="seg"><button id="m1" aria-pressed="true" data-t>One player</button><button id="m2" aria-pressed="false" data-t>Play online</button></div><div id="diff" class="seg"><button id="d0" data-t>Normal</button><button id="d1" data-t>Relaxed</button></div><section id="net" hidden>
+<div id="nstart"><button id="ncreate" class="go" data-t>Create a room</button><form id="njoin"><input id="ncode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="ABC234" aria-label="Room code"><button data-t>Join</button></form></div>
+<div id="nroom" hidden><div id="nhead"><div><span data-t>Room code</span><b class="n" id="nshow"></b></div><button id="ninvite" class="go" data-t>Send invite link</button><button id="nleave" data-t>Leave room</button></div><div id="nwho"></div></div>
+<p id="nmsg" role="status"></p><p id="nsite" hidden><a href="https://mavis8427.github.io/lantern-rush/" target="_blank" rel="noopener" data-t>Open the Lantern Rush website to play online</a></p></section>
+<p id="how"></p><div id="levels"></div></div>
+<div id="intro" hidden><h2 id="it"></h2><p id="ip"></p><div id="steps"></div><p id="ig"></p><div class="row" id="irow"><button id="iback" data-t>Back</button><button id="igo" class="go" data-t>Start</button></div></div>
+<div id="end" hidden><h2 id="et"></h2><div id="stars"></div><p id="ep"></p><div class="row" id="erow"><button id="again" data-t>Play again</button><button id="next" class="go" data-t>Next stall</button><button id="back" data-t>All stalls</button></div><p id="ewait" hidden data-t>The host picks what happens next.</p></div>
 </div></div>
 <script>
 {
@@ -143,6 +141,13 @@ const COOK = 7, BURN = 11, LENGTH = 150, PLANK = 10;
 const ZH = {
   'Bell Gates':'铃铛门', 'Ring to swap the doors':'摇铃换门', 'Misty Hill':'雾山', 'Only your light to see by':'只靠灯火照明', 'Rainy Ferry':'雨中渡口', 'Rain cools the fires':'雨水会减弱炉火', 'Moon Festival':'月光盛会', 'Everything at once':'全部挑战',
   'Pumpkin soup':'南瓜汤', 'Moon tea':'月光茶', 'Tea set':'茶点套餐', Harvest:'丰收拼盘',
+  'Play online':'连机', 'Create a room':'创建房间', Join:'加入', 'Room code':'房间号', 'Send invite link':'发送邀请链接', 'Link copied':'链接已复制', 'Leave room':'离开房间', Quit:'退出', Leave:'离开',
+  'Open the Lantern Rush website to play online':'打开灯笼夜市网站进行连机', 'Online play works on the website.':'连机功能需要在网站上使用。', 'The host picks what happens next.':'等待房主选择下一步。',
+  'Up to four players, each on their own phone or computer. One person creates a room and shares the link.':'最多四人连机，每人用自己的手机或电脑。一人创建房间，把链接发给朋友。',
+  'Connecting…':'正在连接……', 'Could not connect. Check your internet and try again.':'连接失败。请检查网络后重试。', 'Looking for the room…':'正在寻找房间……', 'No answer from that room. Check the code, and that the host has the game open.':'房间没有回应。请检查房间号，并确认房主已打开游戏。',
+  'Room codes have six letters and numbers.':'房间号是六位字母和数字。', 'Waiting for friends. You can also start now and they can join later.':'正在等朋友加入。你也可以先开始，朋友可以中途加入。', 'Everyone here? Choose a stall to start.':'人到齐了吗？选择一个关卡开始。', 'You are in! Waiting for the host to choose a stall.':'加入成功！等待房主选择关卡。', 'This room is full.':'房间已满。',
+  'Waiting for the host…':'正在等待房主……', 'Reconnecting…':'正在重新连接……', 'The host left the room.':'房主已离开房间。', 'A friend joined':'有朋友加入了', 'A friend left':'有朋友离开了', 'You will join at the next stall.':'下一关开始时你就能加入。', 'The host paused the game.':'房主暂停了游戏。',
+  Coral:'红色', Teal:'青色', Violet:'紫色', Gold:'金色', you:'你', host:'房主',
   Start:'开始', Back:'返回', Relaxed:'轻松', Normal:'标准', Go:'开始！', Ready:'准备',
   'Cook star buns and skewers. Tip: stand side by side to share flame.':'制作星星包和蘑菇串。小提示：两个精灵靠在一起可以分享灯火。',
   'The kitchen is cut in two. Prep on the left, cook and serve on the right.':'厨房分成两半。左边备菜，右边烹饪和上菜。',
@@ -172,10 +177,9 @@ const ZH = {
   'Put the bun on a leaf.':'把包子放到叶子上。', 'Burnt! Bin it.':'烧焦了！扔进垃圾桶。', 'Kneading. Stay there until it is a star.':'正在揉面。别走开，直到变成星星。', 'While it cooks, fetch a leaf.':'趁它在煮，去拿一片叶子。',
   'Tap the dough crate to start a star bun.':'点一下面团箱，开始做星星包。', 'Use the dough crate to start a star bun.':'去面团箱拿面团，开始做星星包。',
   'Tap a station and your spirit goes there and uses it. Tap the other spirit to switch. On a keyboard: arrows, Space to use, Q to switch.':'点一个工作台，精灵就会走过去使用它。点另一个精灵可以切换。键盘：方向键移动，空格键使用，Q 键切换。',
-  'For one keyboard. Coral spirit: W A S D to move, E to use. Teal spirit: arrows to move, Enter to use.':'两人共用一个键盘。红色精灵：W A S D 移动，E 使用。青色精灵：方向键移动，回车键使用。',
-  Use:'使用',
+ 
+  'Tap a station and your spirit goes there and uses it. Your spirit has the white ring.':'点一个工作台，精灵就会走过去使用它。白色光圈标出你的精灵。',
   'Tap a station and your spirit goes there and uses it. Tap the other spirit to switch.':'点一个工作台，精灵就会走过去使用它。点另一个精灵可以切换。',
-  'Share this screen. Coral spirit is on the left, teal on the right. Slide the stick to move, face a station and press Use.':'两人共用这个屏幕。左边控制红色精灵，右边控制青色精灵。滑动摇杆移动，面对工作台时按“使用”。',
   'The lanterns went out':'灯笼熄灭了', 'Stall survived':'撑过来了', 'A great night':'生意兴隆', 'Talk of the market':'夜市之星'
 };
 let lang = /^zh/i.test(navigator.language) ? 'zh' : 'en'; try { lang = localStorage.getItem('lantern-lang') || lang; } catch {}
@@ -187,17 +191,25 @@ let mode = 1, lv = 0, G = null, state = 'menu', snd = 0, active = 0, T = 40, ox 
 let best = {}; try { best = JSON.parse(localStorage.getItem('lantern-best')) || {}; } catch {}
 try { snd = +localStorage.getItem('lantern-sound') % 3 || 0; } catch {}
 const SND = ['Sound on', 'No music', 'Sound off'];
-const keys = {}, sticks = [null, null], touch = matchMedia('(pointer:coarse)').matches;
+const keys = {}, touch = matchMedia('(pointer:coarse)').matches;
 if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
 
 let easy = false; try { easy = localStorage.getItem('lantern-easy') === '1'; } catch {}
-const pad2 = [null, null];   // directions from game controllers
-function newGame(i) {
-  lv = i; active = 0;
+const pad2 = [];   // direction from a game controller
+// more friends means more orders and higher star targets
+const crowd = () => net.role ? Math.max(1, net.slots.filter(q => q && !q.gone).length) : 1;
+const goalsFor = i => LEVELS[i].goals.map(n => Math.round(n * [1, 1, 1.15, 1.4, 1.65][crowd()] / 5) * 5);
+function spots(L, n) {
+  const out = L.start.map(q => [...q]);
+  for (let i = 2; i < n; i++) { const q = [[...L.start[i % 2]]], seen = new Set([String(q[0])]); while (q.length) { const c = q.shift(); if (!out.some(o => String(o) === String(c))) { out.push(c); break; } for (const [dx, dy] of DIRS) { const m = [c[0] + dx, c[1] + dy]; if (!seen.has(String(m)) && L.map[m[1]]?.[m[0]] === '.') { seen.add(String(m)); q.push(m); } } } }
+  return out;
+}
+function newGame(i, count = 2) {
+  lv = i; active = net.role === 'guest' ? net.slot : 0;
   const L = LEVELS[i];
-  G = {L, W:8, H:L.map.length, t:LENGTH, score:0, served:0, missed:0, orders:[], next:2, n:0, fx:[], gust:16, blow:0, gate:'g', rain:14, wet:false, wait:0, shake:0, streak:0, top:0, pat:easy ? 110 : 75, side:'x', plank:PLANK,
+  G = {L, id:Math.random() * 1e9 | 0, goals:goalsFor(i), gap:L.gap * [1, 1, .85, .7, .6][crowd()], ev:[], seq:0, W:8, H:L.map.length, t:LENGTH, score:0, served:0, missed:0, orders:[], next:2, n:0, fx:[], gust:16, blow:0, gate:'g', rain:14, wet:false, wait:0, shake:0, streak:0, top:0, pat:easy ? 110 : 75, side:'x', plank:PLANK,
     tiles:L.map.map((r, y) => [...r].map((k, x) => ({k, x, y, it:null, p:0}))),
-    men:L.start.map(([x, y], id) => ({id, x, y, cx:x, cy:y, tx:x, ty:y, t:1, d:[0,1], path:[], goal:null, hold:null, work:null, flame:100, bump:0, pop:0, last:null}))};
+    men:spots(L, count).map(([x, y], id) => ({id, x, y, cx:x, cy:y, tx:x, ty:y, t:1, d:[0,1], path:[], goal:null, hold:null, work:null, flame:100, bump:0, pop:0, last:null}))};
   addOrder(L.menu[0]);
 }
 function addOrder(k) {
@@ -205,9 +217,148 @@ function addOrder(k) {
   G.orders.push({k, t:G.pat, id:G.n, who:G.n++ * 3 % 5, mood:0}); drawOrders();
 }
 
+/* ---------- online rooms ----------
+   The host's page runs the kitchen. Friends send taps; the host sends back the state several times a second.
+   Messages pass through a free public relay (MQTT over a secure WebSocket). They hold only game moves: no names or personal details. */
+const ONLINE = /\.github\.io$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const RELAYS = window.LANTERN_RELAYS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // the first letter of a code also says which relay the room uses
+const num = (v, a, b) => Math.min(b, Math.max(a, +v || 0));
+const net = {
+  role:null, code:'', slot:0, slots:[], dirs:[], cl:null, msg:'', heard:0, seen:0, lost:false, lib:null, beatId:0, sent:0,
+  me:(() => { let v; try { v = sessionStorage.getItem('lantern-me'); } catch {} if (!/^[a-z0-9]{8,12}$/.test(v || '')) v = Math.random().toString(36).slice(2, 12).padEnd(8, '0'); try { sessionStorage.setItem('lantern-me', v); } catch {} return v; })(),
+  load() { return this.lib ??= new Promise((ok, no) => { if (window.mqtt) return ok(); const e = document.createElement('script'); e.src = 'mqtt.min.js'; e.onload = ok; e.onerror = () => { this.lib = null; no(); }; document.head.append(e); }); },
+  topic(side) { return `lantern-rush/v1/${this.code}/${side}`; },
+  dial(relay, listen) {                    // connects and subscribes, or fails after nine seconds
+    return new Promise((ok, no) => {
+      const c = window.mqtt.connect(relay, {clientId:'lr_' + this.me + Math.random().toString(36).slice(2, 6), keepalive:20, connectTimeout:8000, reconnectPeriod:2000, clean:true}); let up = false;
+      const t = setTimeout(() => { if (!up) { c.end(true); no(); } }, 9000);
+      c.on('error', () => {}); c.on('connect', () => c.subscribe(this.topic(listen), e => { if (e || up) return; up = true; clearTimeout(t); ok(c); }));
+      c.on('message', (_, b) => { if (c !== this.cl || b.length > 20000) return; try { const m = JSON.parse(b.toString()); this.role === 'host' ? this.fromGuest(m) : this.fromHost(m); } catch {} });
+    });
+  },
+  tell(m) { this.msg = m; lobby(); },
+  async create() {
+    if (this.busy) return; this.leave(); this.busy = true; this.tell('Connecting…'); const go = this.run = {};
+    try { await this.load(); } catch { this.busy = false; return this.tell('Could not connect. Check your internet and try again.'); }
+    for (let i = 0; i < RELAYS.length; i++) {
+      const first = [...ABC].filter((_, q) => q % RELAYS.length === i), pick = a => a[crypto.getRandomValues(new Uint32Array(1))[0] % a.length];
+      this.code = pick(first) + Array.from({length:5}, () => pick([...ABC])).join('');
+      try { const c = await this.dial(RELAYS[i], 'g'); if (go !== this.run) return c.end(true); this.cl = c; this.role = 'host'; this.slot = 0; this.slots = [{pid:this.me, seen:Infinity}]; this.busy = false; this.msg = ''; this.start(); home(); return; } catch {}
+      if (go !== this.run) return;
+    }
+    this.busy = false; this.code = ''; this.tell('Could not connect. Check your internet and try again.');
+  },
+  async join(code) {
+    if (this.busy) return; if (code.length !== 6 || [...code].some(q => !ABC.includes(q))) return this.tell('Room codes have six letters and numbers.');
+    this.leave(); this.busy = true; this.tell('Connecting…'); const go = this.run = {}; this.code = code;
+    try { await this.load(); const c = await this.dial(RELAYS[ABC.indexOf(code[0]) % RELAYS.length], 'h'); if (go !== this.run) return c.end(true); this.cl = c; }
+    catch { if (go !== this.run) return; this.busy = false; this.code = ''; return this.tell('Could not connect. Check your internet and try again.'); }
+    this.busy = false; this.role = 'guest'; this.slot = -1; this.slots = []; this.heard = 0; this.since = performance.now(); this.tell('Looking for the room…'); try { history.replaceState(null, '', '#join-' + code); } catch {} this.start(); this.act('hi');
+  },
+  leave() {
+    this.run = null; this.busy = false; if (this.cl) { this.bye(); const c = this.cl; setTimeout(() => c.end(true), 300); }
+    clearInterval(this.beatId); Object.assign(this, {cl:null, role:null, code:'', slot:0, slots:[], dirs:[], msg:'', heard:0, lost:false}); active = 0;
+    if (location.hash.startsWith('#join-')) try { history.replaceState(null, '', location.pathname); } catch {}
+  },
+  bye() { try { this.send(this.role === 'host' ? 'h' : 'g', this.role === 'host' ? {st:'bye'} : {p:this.me, a:'bye'}); } catch {} },
+  send(side, m) { if (this.cl?.connected) this.cl.publish(this.topic(side), JSON.stringify(m)); },
+  act(a, ...v) { this.send('g', {p:this.me, a, v}); },
+  start() { clearInterval(this.beatId); this.beatId = setInterval(() => this.tick(), 125); },
+  tick() {
+    const now = performance.now();
+    if (this.role === 'host') {
+      for (const q of this.slots) if (q && !q.gone && now - q.seen > 12000) { q.gone = true; toast('A friend left'); this.changed(); }
+      if (now - this.sent > (state === 'play' ? 120 : 1200)) this.push(); return;
+    }
+    const d = state === 'play' && G.men[active] ? heading(G.men[active]) : null, k = String(d || '');
+    if (k !== this.lastDir || d && now - this.dirAt > 250) { if (k !== this.lastDir || d) this.act('dir', ...(d || [0, 0])); this.lastDir = k; this.dirAt = now; }
+    if (now - this.seen > 2000) { this.seen = now; this.act('hi'); }
+    const quiet = now - (this.heard || this.since);
+    if (!this.heard) { if (quiet > 9000 && this.msg !== 'No answer from that room. Check the code, and that the host has the game open.') this.tell('No answer from that room. Check the code, and that the host has the game open.'); }
+    else if (quiet > 5000 !== this.lost) { this.lost = quiet > 5000; if (this.lost) { say(this.cl?.connected ? 'Waiting for the host…' : 'Reconnecting…'); this.msg = 'Waiting for the host…'; } else this.msg = ''; lobby(); }
+    else if (this.lost && now % 4000 < 130) say('Waiting for the host…');
+  },
+  changed() { lobby(); if (state === 'play' || state === 'pause') buttons(); this.push(); },
+  settle() { if (this.role === 'host') this.slots = this.slots.filter(q => q && !q.gone); else if (!this.role) this.slots = []; this.dirs = []; },
+  fromGuest(m) {
+    if (typeof m?.p !== 'string' || !/^[a-z0-9]{8,12}$/.test(m.p) || m.p === this.me) return;
+    let i = this.slots.findIndex(q => q?.pid === m.p);
+    if (m.a === 'bye') { if (i > 0 && !this.slots[i].gone) { this.slots[i].gone = true; toast('A friend left'); this.changed(); } return; }
+    if (i < 0 || this.slots[i].gone) {
+      if (i < 0) { i = this.slots.findIndex(q => q?.gone); if (i < 0) i = this.slots.length; if (i > 3) return; }
+      this.slots[i] = {pid:m.p, seen:0}; if (active === i) active = 0; toast('A friend joined'); beep(660, 880); this.slots[i].seen = performance.now(); this.changed();
+    }
+    this.slots[i].seen = performance.now(); const o = G.men[i], v = Array.isArray(m.v) ? m.v : [];
+    if (state !== 'play' || !o) return;
+    if (m.a === 'tap') { const x = v[0] | 0, y = v[1] | 0; if (tile(x, y) && tile(x, y).k !== '~') send(o, x, y); }
+    else if (m.a === 'use' && G.wait <= 0) useFacing(o);
+    else if (m.a === 'dir') { const d = [Math.sign(+v[0] || 0), Math.sign(+v[1] || 0)]; this.dirs[i] = Math.abs(d[0]) + Math.abs(d[1]) === 1 ? {d, until:performance.now() + 700} : null; }
+  },
+  push() {
+    if (this.role !== 'host') return; this.sent = performance.now(); const st = state === 'menu' ? 'lobby' : state, f = v => Math.round(v * 100) / 100;
+    const m = {st, lv, ps:this.slots.map(q => q && !q.gone ? q.pid : 0)};
+    if (st !== 'lobby' && st !== 'intro') m.g = {id:G.id, n:['t', 'wait', 'score', 'served', 'missed', 'top', 'streak', 'plank', 'blow', 'shake', 'pat'].map(k => f(G[k])), side:G.side, gate:G.gate, wet:G.wet ? 1 : 0, goals:G.goals,
+      o:G.orders.map(o => [o.k, f(o.t), o.id, o.who]), m:G.men.map(o => [o.cx, o.cy, o.tx, o.ty, f(o.t), o.d[0], o.d[1], Math.round(o.flame), f(o.bump), o.work ? 1 : 0, o.hold]), i:G.tiles.flat().filter(t => t.it).map(t => [t.x, t.y, f(t.p), t.it]), ev:G.ev};
+    this.send('h', m);
+  },
+  item(v) {                                // only known food gets drawn, whatever arrives
+    if (!v || typeof v !== 'object') return null; const ok = k => Object.values(CRATE).includes(k);
+    if (v.leaf) return {leaf:1, c:Array.isArray(v.c) ? v.c.filter(ok).slice(0, 3) : []}; return ok(v.k) ? {k:v.k, s:num(v.s, 0, 3) | 0} : null;
+  },
+  fromHost(m) {
+    if (!m || typeof m.st !== 'string') return;
+    if (m.st === 'bye') { this.leave(); home(); return this.tell('The host left the room.'); }
+    const first = !this.heard; this.heard = performance.now(); if (first) this.msg = '';
+    if (!Array.isArray(m.ps)) return; const old = String(this.slots.map(q => q?.pid)) + this.slot;
+    this.slots = m.ps.slice(0, 4).map(q => typeof q === 'string' ? {pid:q} : null); this.slot = active = this.slots.findIndex(q => q?.pid === this.me);
+    if (this.slot < 0) { active = 99; if (this.slots.filter(Boolean).length > 3) this.msg = 'This room is full.'; }
+    const diff = old !== String(this.slots.map(q => q?.pid)) + this.slot, l = num(m.lv, 0, LEVELS.length - 1) | 0;
+    if (m.st === 'lobby' || m.st === 'intro' || !m.g) { if (state !== 'menu' || lv !== l) { lv = l; home(); } else if (diff || first) lobby(); return; }
+    const q = m.g; let fresh = false;
+    if (!G || G.id !== q.id || state === 'menu') { newGame(l, num(q.m.length, 2, 4)); G.id = q.id; G.seq = q.ev.length ? q.ev.at(-1)[0] - (q.n[1] > 2 ? 1 : 0) : 0; G.orders = []; fresh = true; beat = 0; stage(); }
+    ['t', 'wait', 'score', 'served', 'missed', 'top', 'streak', 'plank', 'blow', 'shake', 'pat'].forEach((k, i) => { G[k] = num(q.n[i], 0, 1e5); });
+    G.side = q.side === 'y' ? 'y' : 'x'; G.gate = q.gate === 'h' ? 'h' : 'g'; G.wet = !!q.wet; G.goals = q.goals.slice(0, 3).map(v => num(v, 0, 1e4));
+    const ids = String(G.orders.map(o => o.id)); G.orders = q.o.slice(0, 4).filter(o => Object.hasOwn(DISH, o[0])).map(o => ({k:o[0], t:num(o[1], 0, 200), id:o[2] | 0, who:num(o[3], 0, 4) | 0, mood:G.orders.find(z => z.id === o[2])?.mood ?? 0}));
+    if (fresh || ids !== String(G.orders.map(o => o.id))) drawOrders();
+    q.m.slice(0, 4).forEach((v, i) => { const o = G.men[i]; if (!o) return; [o.cx, o.cy, o.tx, o.ty] = v.slice(0, 4).map(z => num(z, 0, 7) | 0); o.t = num(v[4], 0, 1); o.d = [num(v[5], -1, 1), num(v[6], -1, 1)]; o.flame = num(v[7], 0, 100); o.bump = num(v[8], 0, 1); o.work = v[9] ? {} : null; const h = this.item(v[10]); if (JSON.stringify(h) !== JSON.stringify(o.hold)) { o.hold = h; o.pop = .22; } if (fresh) { o.x = o.cx; o.y = o.cy; } });
+    for (const t of G.tiles.flat()) t.it = null;
+    for (const v of q.i.slice(0, 64)) { const t = tile(v[0] | 0, v[1] | 0), it = this.item(v[3]); if (t && it) { t.it = it; t.p = num(v[2], 0, 99); } }
+    for (const e of q.ev) if (e[0] > G.seq) { G.seq = e[0]; if (e[1] === 'b' && Array.isArray(e[2])) tone(...e[2].slice(0, 5).map(v => num(v, 60, 3000))); else if (e[1] === 't') { if (e[3] || Object.hasOwn(ZH, e[2])) say(e[2], num(e[3], 0, 999), num(e[4], 0, 4)); } else if (e[1] === 'p' && /^#[0-9a-f]{6,8}$/i.test(e[4])) spray(num(e[2], 0, 7), num(e[3], 0, 7), e[4], num(e[5], 0, 20)); }
+    if (diff) buttons();
+    if (m.st === 'end') { if (state !== 'end') finish(); }
+    else { const p = m.st === 'pause'; if (state === 'end' || state === 'intro') stage(); if (p !== (state === 'pause')) { state = p ? 'pause' : 'play'; buttons(); if (p) $('hint').textContent = tr('The host paused the game.'); } }
+  },
+  glide(dt) {                              // between messages, carry on moving so friends look smooth
+    if (this.lost) return;
+    if (G.wait > 0) { G.wait = Math.max(0, G.wait - dt); return; }
+    G.t = Math.max(0, G.t - dt); G.blow = Math.max(0, G.blow - dt); G.shake = Math.max(0, G.shake - dt); if (G.L.planks) G.plank = Math.max(0, G.plank - dt);
+    for (const o of G.orders) o.t = Math.max(0, o.t - dt);
+    for (const m of G.men) { m.pop = Math.max(0, m.pop - dt); m.bump = Math.max(0, m.bump - dt); m.t = Math.min(1, m.t + dt * (m.flame < 20 ? 3 : 6.5)); const x = m.cx + (m.tx - m.cx) * m.t, y = m.cy + (m.ty - m.cy) * m.t, far = Math.hypot(x - m.x, y - m.y) > 2.5, k = far ? 1 : Math.min(1, dt * 14); m.x += (x - m.x) * k; m.y += (y - m.y) * k; }
+    for (const t of G.tiles.flat()) if (t.it) { if (t.k === 'F' || t.k === 'P') { t.p += dt * (G.wet && t.k === 'F' ? .5 : 1); mist(t, t.it.s === 3 ? '#2a2226aa' : '#ffffff55', t.it.s === 3 ? .16 : .07); } }
+    G.fx = G.fx.filter(f => (f.t -= dt) > 0); for (const f of G.fx) { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += (f.a ?? 6) * dt; }
+  }
+};
+function lobby() {
+  const on = !!net.role, n = net.slots.filter(q => q && !q.gone).length;
+  $('net').hidden = mode !== 2; $('nstart').hidden = on || !ONLINE; $('nsite').hidden = ONLINE; $('nroom').hidden = !on; $('nshow').textContent = net.code; $('ncreate').disabled = !!net.busy;
+  $('nwho').innerHTML = net.slots.map((q, i) => q && !q.gone ? `<span><i style="background:${PAL[i][0]}"></i>${tr(TINT[i])}${i === net.slot ? ` (${tr('you')})` : i === 0 ? ` (${tr('host')})` : ''}</span>` : '').join('');
+  $('nmsg').textContent = tr(net.msg || (!ONLINE ? 'Online play works on the website.' : !on ? 'Up to four players, each on their own phone or computer. One person creates a room and shares the link.' : net.role === 'guest' ? 'You are in! Waiting for the host to choose a stall.' : n < 2 ? 'Waiting for friends. You can also start now and they can join later.' : 'Everyone here? Choose a stall to start.'));
+}
+$('ncreate').onclick = () => net.create(); $('nleave').onclick = () => { net.leave(); home(); };
+$('njoin').onsubmit = e => { e.preventDefault(); $('ncode').blur(); net.join($('ncode').value.trim().toUpperCase()); };
+$('ninvite').onclick = async () => {
+  const url = location.origin + location.pathname + '#join-' + net.code;
+  if (touch && navigator.share) { try { await navigator.share({title:tr('Lantern Rush'), url}); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); net.tell('Link copied'); setTimeout(() => { if (net.msg === 'Link copied') net.tell(''); }, 2500); } catch { net.tell(url); }
+};
+addEventListener('pagehide', e => { if (!e.persisted && net.role) net.bye(); });   // a refresh keeps the room code, so a friend comes straight back
+
 /* ---------- sound ---------- */
 let ac;
-function beep(...notes) {
+function note_(...e) { if (net.role === 'host' && G) { G.ev.push([++G.seq, ...e]); if (G.ev.length > 14) G.ev.shift(); } }
+function beep(...notes) { note_('b', notes); tone(...notes); }
+function tone(...notes) {
   if (snd === 2 || !ac) return;
   notes.forEach((f, i) => {
     const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .08;
@@ -216,7 +367,8 @@ function beep(...notes) {
   });
 }
 let toastT;
-function toast(s) { $('toast').textContent = tr(s); $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 1500); }
+function toast(s, pay, mult) { note_('t', s, pay, mult); say(s, pay, mult); }
+function say(s, pay, mult) { $('toast').textContent = pay ? `+${pay} ${tr('coins')}${mult > 1 ? '  ×' + mult : ''}` : tr(s); $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('on'), 1500); }
 
 /* ---------- music: an original tune, played live by the page ---------- */
 const TUNE = [   // one row per bar, eight half-beats each, 0 = rest
@@ -303,7 +455,7 @@ function use(m, x, y) {
     const key = [...h.c].sort().join(), i = G.orders.findIndex(o => [...DISH[o.k].c].sort().join() === key);
     if (i < 0) { toast(h.c.length ? 'Nobody ordered that' : 'That leaf is empty'); G.streak = 0; return no(); }
     const o = G.orders.splice(i, 1)[0], mult = Math.min(4, ++G.streak), pay = DISH[o.k].pay + Math.round(6 * o.t / G.pat) * mult; G.top = Math.max(G.top, G.streak);
-    G.score += pay; G.served++; m.hold = null; toast('+' + pay + ' ' + tr('coins') + (mult > 1 ? '  ×' + mult : '')); beep(523, 659, 784, 1046); puff(x, y, '#ffe6ad', 18); puff(x, y, '#ff8a66', 10); t.ring = clock; drawOrders();
+    G.score += pay; G.served++; m.hold = null; toast('', pay, mult); beep(523, 659, 784, 1046); puff(x, y, '#ffe6ad', 18); puff(x, y, '#ff8a66', 10); t.ring = clock; drawOrders();
     if (!G.orders.length) G.next = Math.min(G.next, 1.5);
   } else if (t.k === 'C') {
     if (h && !h.leaf && h.s === 0 && h.k !== 'tea' && !t.it) { t.it = h; t.p = 0; m.hold = null; m.work = t; ok(); }
@@ -322,13 +474,14 @@ function use(m, x, y) {
     else no();
   }
 }
-function puff(x, y, c, n) { for (let i = 0; i < n; i++) G.fx.push({x:x + .5, y:y + .3, vx:(Math.random() - .5) * 3, vy:-Math.random() * 3, t:.8, c}); }
+function puff(x, y, c, n) { if (n > 1) note_('p', x, y, c, n); spray(x, y, c, n); }
+function spray(x, y, c, n) { for (let i = 0; i < n; i++) G.fx.push({x:x + .5, y:y + .3, vx:(Math.random() - .5) * 3, vy:-Math.random() * 3, t:.8, c}); }
 
 function heading(m) {
   if (pad2[m.id]) return pad2[m.id];
-  if (mode === 2 && sticks[m.id]) return sticks[m.id];
+  const far = net.dirs[m.id]; if (far && far.until > performance.now()) return far.d;
   const wasd = [['KeyS',0,1],['KeyD',1,0],['KeyW',0,-1],['KeyA',-1,0]], arr = [['ArrowDown',0,1],['ArrowRight',1,0],['ArrowUp',0,-1],['ArrowLeft',-1,0]];
-  const set = mode === 2 ? (m.id ? arr : wasd) : m.id === active ? wasd.concat(arr) : [];
+  const set = m.id === active ? wasd.concat(arr) : [];
   const k = set.find(k => keys[k[0]]); return k && [k[1], k[2]];
 }
 function mist(t, c, n) { if (!calm && G.fx.length < 90 && Math.random() < n) G.fx.push({x:t.x + .35 + Math.random() * .3, y:t.y + .1, vx:(Math.random() - .5) * .3, vy:-.7, t:1.1, c, r:.13, a:0}); }
@@ -336,7 +489,7 @@ function step(dt) {
   if (G.wait > 0) { const n = Math.ceil(G.wait); G.wait -= dt; if (Math.ceil(G.wait) !== n) beep(G.wait > 0 ? 523 : 1046); return; }
   G.shake = Math.max(0, G.shake - dt);
   G.t -= dt; G.next -= dt;
-  if (G.next <= 0) { if (G.orders.length < 4) addOrder(); G.next = G.L.gap; }
+  if (G.next <= 0) { if (G.orders.length < 4) addOrder(); G.next = G.gap; }
   for (const o of [...G.orders]) { o.t -= dt; if (o.t <= 0) { G.orders.splice(G.orders.indexOf(o), 1); G.missed++; G.score = Math.max(0, G.score - 10); G.streak = 0; G.shake = .3; toast('A customer left'); beep(260, 180); drawOrders(); } }
   if (G.L.planks && (G.plank -= dt) <= 0) {
     G.plank = PLANK; G.side = G.side === 'x' ? 'y' : 'x';
@@ -346,7 +499,7 @@ function step(dt) {
     }
   }
   if (G.L.rain && (G.rain -= dt) <= 0) { G.wet = !G.wet; G.rain = G.wet ? 10 : 15; toast(G.wet ? 'Rain! Fires cook slowly' : 'The rain has stopped'); }
-  { const [a, b] = G.men, near = Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 1.2, gap = a.flame - b.flame;   // side by side, the brighter spirit lends flame
+  for (let i = 0; i < G.men.length; i++) for (let j = i + 1; j < G.men.length; j++) { const a = G.men[i], b = G.men[j], near = Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < 1.2, gap = a.flame - b.flame;   // side by side, the brighter spirit lends flame
     if (near && Math.abs(gap) > 6) { const q = Math.sign(gap) * Math.min(Math.abs(gap) / 2, 45 * dt); a.flame -= q; b.flame += q; if (Math.random() < .3) puff((a.x + b.x) / 2, (a.y + b.y) / 2, '#ffd36b', 1); } }
   if (G.L.gust) { G.blow -= dt; if ((G.gust -= dt) <= 0) { G.gust = 22; G.blow = 1.6; for (const m of G.men) m.flame = Math.max(0, m.flame - 28); toast('A gust! Check your flames'); beep(220, 330, 220); } }
   for (const m of G.men) {
@@ -380,9 +533,10 @@ function step(dt) {
 
 /* ---------- guidance ---------- */
 function guide() {
-  const m = G.men[active], h = m.hold, all = G.tiles.flat(), f = p => all.find(p), r = (s, t) => ({s, t});
+  const m = G.men[active]; if (!m) return {s:'You will join at the next stall.'};
+  const h = m.hold, all = G.tiles.flat(), f = p => all.find(p), r = (s, t) => ({s, t});
   if (m.flame < 20) return r('Your flame is low, so you are slow. Visit the brazier.', f(t => t.k === 'R' && route(m, t.x, t.y, true)));
-  if (lv || G.served) return {s:['Knead or chop, cook, put it on a leaf, then serve at the window.', 'Only the left side can prep. Pass food over the middle counters.', 'One side of the pier is always up. Blinking planks are about to sink.', 'A gust steals flame. Relight at the brazier.', 'Bells swap which doors are open. You can also pass food over the wall.', 'Low light? Visit a brazier, or stand beside the other spirit.', 'Pots cook pumpkin and blossoms. Fires cook buns and skewers.', 'Pots cook pumpkin and blossoms. Fires cook buns and skewers.'][lv]};
+  if (lv || G.served || net.role) return {s:['Knead or chop, cook, put it on a leaf, then serve at the window.', 'Only the left side can prep. Pass food over the middle counters.', 'One side of the pier is always up. Blinking planks are about to sink.', 'A gust steals flame. Relight at the brazier.', 'Bells swap which doors are open. You can also pass food over the wall.', 'Low light? Visit a brazier, or stand beside the other spirit.', 'Pots cook pumpkin and blossoms. Fires cook buns and skewers.', 'Pots cook pumpkin and blossoms. Fires cook buns and skewers.'][lv]};
   if (h?.leaf) { if (h.c.length) return r('Serve it at the window.', f(t => t.k === 'W')); const s = f(t => t.k === 'F' && t.it); return s ? r(s.it.s < 2 ? 'Wait for the bun to cook, then collect it.' : 'Scoop the bun onto your leaf.', s) : r('Leaf in hand. Put it on a counter for now.', f(t => t.k === '#' && t.y === 4)); }
   if (h?.k === 'dough') return h.s === 0 ? r('Take the dough to a board to knead it.', f(t => t.k === 'C')) : h.s === 1 ? r('Now cook it over a fire.', f(t => t.k === 'F' && !t.it)) : h.s === 2 ? r('Put the bun on a leaf.', f(t => t.k === 'L')) : r('Burnt! Bin it.', f(t => t.k === 'T'));
   if (m.work) return r('Kneading. Stay there until it is a star.');
@@ -471,17 +625,18 @@ function station(g, t) {
     if (hot && t.it.s === 2) { const q = (t.p - COOK) / BURN; if (q < .45) { el(g, x + T * .85, u + T * .08, T * .16, T * .16, '#2b8a72'); g.strokeStyle = '#fff'; g.lineWidth = T * .05; g.beginPath(); g.moveTo(x + T * .77, u + T * .08); g.lineTo(x + T * .83, u + T * .14); g.lineTo(x + T * .93, u + T * .02); g.stroke(); } else if (clock * 5 % 2 < 1.3) bar(g, mx, u - T * .02, T * .7, q, '#ff3d22'); }
   }
 }
+const PAL = [['#e2452f','#ff9a62','#a5282b'], ['#2f9aa0','#7fe0d2','#1f6d73'], ['#7d4fc4','#c9a4ff','#52318c'], ['#c78a1c','#ffe28c','#8a5c10']], TINT = ['Coral', 'Teal', 'Violet', 'Gold'];
 function spirit(g, m) {
   const hop = calm ? 0 : m.t < 1 ? Math.abs(Math.sin(m.t * Math.PI)) * .1 : Math.sin(clock * 3 + m.id) * .025;
   const sh = m.bump ? Math.sin(m.bump * 60) * T * .05 : 0, wob = m.work && !calm ? Math.sin(clock * 22) * T * .035 : 0;
   const sq = calm ? 0 : m.t < 1 ? Math.sin(m.t * Math.PI) * .07 : Math.sin(clock * 3 + m.id) * .02;
-  const x = ox + (m.x + .5) * T + sh, base = oy + (m.y + .82) * T, lit = .35 + .65 * m.flame / 100, tall = m.id === 1;
+  const x = ox + (m.x + .5) * T + sh, base = oy + (m.y + .82) * T, lit = .35 + .65 * m.flame / 100, tall = m.id % 2 === 1;
   const rw = T * (tall ? .29 : .36) * (1 - sq), rh = T * (tall ? .38 : .31) * (1 + sq), y = base - rh - T * .1 - hop * T + wob;
   el(g, x, base, T * .3, T * .1, '#7a3f2e66');
-  if (m.id === active && mode === 1) { g.strokeStyle = '#fff'; g.lineWidth = T * .06; g.beginPath(); g.ellipse(x, base, T * .4, T * .16, 0, 0, 7); g.stroke(); }
+  if (m.id === active) { g.strokeStyle = '#fff'; g.lineWidth = T * .06; g.beginPath(); g.ellipse(x, base, T * .4, T * .16, 0, 0, 7); g.stroke(); }
   const gl = g.createRadialGradient(x, y, 2, x, y, T * 1.05); gl.addColorStop(0, `rgba(255,220,130,${.6 * lit})`); gl.addColorStop(1, 'rgba(255,220,130,0)'); g.fillStyle = gl; g.fillRect(x - T * 1.1, y - T * 1.1, T * 2.2, T * 2.2);
-  g.strokeStyle = tall ? '#1f6d73' : '#a5282b'; g.lineWidth = T * .05; for (const a of [-.07, 0, .07]) { g.beginPath(); g.moveTo(x + a * T, y + rh); g.lineTo(x + a * T * 1.3 - wob, y + rh + T * .13); g.stroke(); }
-  const pal = tall ? ['#2f9aa0','#7fe0d2','#1f6d73'] : ['#e2452f','#ff9a62','#a5282b'];
+  g.strokeStyle = PAL[m.id][2]; g.lineWidth = T * .05; for (const a of [-.07, 0, .07]) { g.beginPath(); g.moveTo(x + a * T, y + rh); g.lineTo(x + a * T * 1.3 - wob, y + rh + T * .13); g.stroke(); }
+  const pal = PAL[m.id];
   el(g, x, y, rw, rh, pal[0]);
   g.save(); g.beginPath(); g.ellipse(x, y, rw, rh, 0, 0, 7); g.clip();
   g.globalAlpha = lit; el(g, x - rw * .1, y - rh * .05, rw * .8, rh * .85, pal[1]); g.globalAlpha = lit * .75; el(g, x, y + rh * .1, rw * .5, rh * .55, '#fff0b8'); g.globalAlpha = .35;
@@ -598,18 +753,20 @@ function hud() {
 const svgStar = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${on ? '#e8503a' : '#b99f78'}" d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z"/></svg>`;
 const starsOf = n => [1, 2, 3].map(i => svgStar(n >= i)).join('');
 function home() {
-  state = 'menu'; pads(); newGame(lv); $('menu').hidden = false; $('home').hidden = false; $('end').hidden = $('intro').hidden = true; $('hud').hidden = $('orders').hidden = $('foot').hidden = true;
+  state = 'menu'; newGame(lv); $('menu').hidden = false; $('home').hidden = false; $('end').hidden = $('intro').hidden = true; $('hud').hidden = $('orders').hidden = $('foot').hidden = true;
   $('levels').innerHTML = LEVELS.map((l, i) => `<button data-l="${i}">${tr(l.name)}<small>${tr(l.note)}</small><span aria-label="${lang === 'zh' ? `3 颗星中的 ${best[i] || 0} 颗` : `${best[i] || 0} of 3 stars`}">${starsOf(best[i] || 0)}</span></button>`).join('');
   $('d0').setAttribute('aria-pressed', !easy); $('d1').setAttribute('aria-pressed', easy);
   $('m1').setAttribute('aria-pressed', mode === 1); $('m2').setAttribute('aria-pressed', mode === 2);
-  $('how').textContent = tr(touch ? mode === 1 ? 'Tap a station and your spirit goes there and uses it. Tap the other spirit to switch.' : 'Share this screen. Coral spirit is on the left, teal on the right. Slide the stick to move, face a station and press Use.' : mode === 1 ? 'Tap a station and your spirit goes there and uses it. Tap the other spirit to switch. On a keyboard: arrows, Space to use, Q to switch.' : 'For one keyboard. Coral spirit: W A S D to move, E to use. Teal spirit: arrows to move, Enter to use.');
-  $('swap').hidden = mode === 2;
+  $('swap').hidden = !free().length; lobby();
+  $('how').textContent = tr(mode === 2 ? 'Tap a station and your spirit goes there and uses it. Your spirit has the white ring.' : touch ? 'Tap a station and your spirit goes there and uses it. Tap the other spirit to switch.' : 'Tap a station and your spirit goes there and uses it. Tap the other spirit to switch. On a keyboard: arrows, Space to use, Q to switch.');
+  $('levels').hidden = mode === 2 && net.role !== 'host'; $('diff').hidden = net.role === 'guest';
+  net.push();
 }
 const TIPS = ['Cook star buns and skewers. Tip: stand side by side to share flame.', 'The kitchen is cut in two. Prep on the left, cook and serve on the right.', 'Two bridges take turns to sink. Get off when the planks blink.', 'Gusts blow your flames down. Keep near a brazier or a bright friend.', 'Ring a bell to open one set of paper doors and close the other.', 'It is very dark. The brighter your flame, the further you see.', 'Rain halves the heat of open fires. Pots are not affected.', 'Every dish, gusts and a dim moon. Good luck!'];
 function intro(i) {                          // what to cook here, step by step, before the clock starts
-  wake(); newGame(i); state = 'intro'; pads(); const L = LEVELS[i], use = [...new Set(L.menu.flatMap(k => DISH[k].c))];
+  wake(); newGame(i); state = 'intro'; net.push(); const L = LEVELS[i], use = [...new Set(L.menu.flatMap(k => DISH[k].c))];
   $('home').hidden = $('end').hidden = true; $('intro').hidden = $('menu').hidden = false; $('hud').hidden = $('orders').hidden = $('foot').hidden = true;
-  $('it').textContent = tr(L.name); $('ip').textContent = tr(TIPS[i]); $('ig').innerHTML = L.goals.map((n, q) => starsOf(q + 1).split('</svg>').slice(0, q + 1).join('</svg>') + '</svg> ' + n).join(' &nbsp; ');
+  $('it').textContent = tr(L.name); $('ip').textContent = tr(TIPS[i]); $('ig').innerHTML = G.goals.map((n, q) => starsOf(q + 1).split('</svg>').slice(0, q + 1).join('</svg>') + '</svg> ' + n).join(' &nbsp; ');
   $('steps').innerHTML = use.map(() => '<canvas width="420" height="100"></canvas>').join('');
   use.forEach((k, q) => {
     const g = $('steps').children[q].getContext('2d'), way = {dough:'CF', mush:'CF', pump:'CP', berry:'C', tea:'P'}[k], old = [T, ox, oy], n = way.length * 2 + 2; let x = 40; g.scale(1, 1);
@@ -617,72 +774,72 @@ function intro(i) {                          // what to cook here, step by step,
     item(g, {k, s:0}, x, 50, 70); for (const w of way) { x += 52; go(); x += 52; T = 72; ox = x - 36; oy = 24; station(g, {k:w, x:0, y:0, it:null, p:0}); } [T, ox, oy] = old; x += 52; go(); x += 56; item(g, {k, s:k === 'berry' ? 1 : 2}, x, 50, 78);
   });
 }
+function stage() {                          // show the kitchen and its controls
+  $('menu').hidden = true; $('hud').hidden = $('orders').hidden = $('foot').hidden = false; state = 'play'; buttons(); document.activeElement?.blur();
+}
+function buttons() {
+  const p = state === 'pause', guest = net.role === 'guest';
+  $('pause').textContent = tr(guest ? 'Leave' : p ? 'Resume' : 'Pause'); $('lang2').hidden = !p; $('quit').hidden = !p || guest; $('swap').hidden = p || !free().length;
+}
 function play(i) {
   wake(); beat = 0;
-  newGame(i); G.wait = 3; beep(523); $('menu').hidden = true; $('hud').hidden = $('orders').hidden = $('foot').hidden = false; state = 'play'; pads(); $('pause').textContent = tr('Pause'); $('lang2').hidden = true; $('swap').hidden = mode === 2; document.activeElement?.blur();
+  net.settle(); newGame(i, Math.max(2, crowd())); G.wait = 3; beep(523); stage(); net.push();
 }
-const pads = () => document.body.classList.toggle('two', touch && mode === 2 && state === 'play');
 function results() {
-  const n = G.L.goals.filter(x => G.score >= x).length, zh = lang === 'zh';
+  const n = G.goals.filter(x => G.score >= x).length, zh = lang === 'zh';
   $('et').textContent = tr(['The lanterns went out', 'Stall survived', 'A great night', 'Talk of the market'][n]); $('stars').innerHTML = starsOf(n);
-  $('ep').textContent = zh ? `${G.score} 金币，上菜 ${G.served} 份，错过 ${G.missed} 份，最佳连击 ${G.top}。` + (n < 3 ? `再得一颗星需要 ${G.L.goals[n]} 金币。` : '')
-    : `${G.score} coins, ${G.served} served, ${G.missed} missed, best streak ${G.top}.` + (n < 3 ? ` Next star at ${G.L.goals[n]} coins.` : '');
+  $('erow').hidden = net.role === 'guest'; $('ewait').hidden = net.role !== 'guest';
+  $('ep').textContent = zh ? `${G.score} 金币，上菜 ${G.served} 份，错过 ${G.missed} 份，最佳连击 ${G.top}。` + (n < 3 ? `再得一颗星需要 ${G.goals[n]} 金币。` : '')
+    : `${G.score} coins, ${G.served} served, ${G.missed} missed, best streak ${G.top}.` + (n < 3 ? ` Next star at ${G.goals[n]} coins.` : '');
   return n;
 }
 function finish() {
-  state = 'end'; pads(); const n = results();
+  state = 'end'; const n = results();
   if (n > (best[lv] || 0)) { best[lv] = n; try { localStorage.setItem('lantern-best', JSON.stringify(best)); } catch {} }
-  $('next').hidden = lv === LEVELS.length - 1; $('foot').hidden = $('home').hidden = $('intro').hidden = true; $('end').hidden = false; $('menu').hidden = false; beep(523, 659, 784);
+  $('next').hidden = lv === LEVELS.length - 1; $('foot').hidden = $('home').hidden = $('intro').hidden = true; $('end').hidden = false; $('menu').hidden = false; beep(523, 659, 784); net.push();
 }
-function pause(on) { if (state !== 'play' && state !== 'pause') return; state = on ? 'pause' : 'play'; pads(); $('pause').textContent = tr(on ? 'Resume' : 'Pause'); if (on) $('hint').textContent = tr('Paused.'); $('lang2').hidden = !on; $('swap').hidden = on || mode === 2; $('pause').blur(); }
+function pause(on) { if (state !== 'play' && state !== 'pause' || net.role === 'guest') return; state = on ? 'pause' : 'play'; buttons(); if (on) $('hint').textContent = tr('Paused.'); $('pause').blur(); net.push(); }
 function labels() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   for (const [e, t] of fixed) e.textContent = tr(t);
   for (const id of ['lang', 'lang2']) { $(id).textContent = lang === 'zh' ? 'English' : '中文'; $(id).lang = lang === 'zh' ? 'en' : 'zh-CN'; }
-  $('mute').textContent = tr(SND[snd]); $('pause').textContent = tr(state === 'pause' ? 'Resume' : 'Pause');
+  $('mute').textContent = tr(SND[snd]); buttons();
   $('orders').setAttribute('aria-label', tr('Orders waiting')); cv.setAttribute('aria-label', tr('Game kitchen'));
 }
 function switchLang() {
   lang = lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('lantern-lang', lang); } catch {}
   labels(); if (state === 'menu') home(); else if (state === 'intro') intro(lv); else if (state === 'end') results(); else { drawOrders(); hud(); $('hint').textContent = tr('Paused.'); }
 }
-const swap = () => { active = 1 - active; beep(700); };
+// spirits nobody else is holding: the other one when you play alone, or a spirit whose friend has left
+const free = () => net.role === 'guest' || !G ? [] : G.men.map(m => m.id).filter(i => i !== active && (i === 0 || !net.slots[i] || net.slots[i].gone));
+const swap = () => { const f = free(); if (!f.length) return; active = f.find(i => i > active) ?? f[0]; tone(700); };
+
 
 $('levels').onclick = e => { const b = e.target.closest('button'); if (b) intro(+b.dataset.l); };
 $('igo').onclick = () => play(lv); $('iback').onclick = home;
 for (const d of [0, 1]) $('d' + d).onclick = () => { easy = !!d; try { localStorage.setItem('lantern-easy', d); } catch {} home(); };
 $('lang').onclick = $('lang2').onclick = switchLang;
-$('m1').onclick = () => { mode = 1; home(); }; $('m2').onclick = () => { mode = 2; home(); };
-$('again').onclick = () => play(lv); $('next').onclick = () => intro(lv + 1); $('back').onclick = home;
-$('pause').onclick = () => pause(state === 'play'); $('swap').onclick = () => { swap(); $('swap').blur(); };
+$('m1').onclick = () => { mode = 1; net.leave(); home(); }; $('m2').onclick = () => { mode = 2; home(); };
+$('again').onclick = () => play(lv); $('next').onclick = () => intro(lv + 1); $('back').onclick = $('quit').onclick = home;
+$('pause').onclick = () => { if (net.role === 'guest') { net.leave(); home(); } else pause(state === 'play'); }; $('swap').onclick = () => { swap(); $('swap').blur(); };
 $('mute').onclick = () => { snd = (snd + 1) % 3; try { localStorage.setItem('lantern-sound', snd); } catch {} $('mute').textContent = tr(SND[snd]); $('mute').blur(); };
 document.addEventListener('visibilitychange', () => document.hidden && pause(true));
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 
 function tapTile(x, y) {
+  if (net.role === 'guest') { if (G.men[active]) { net.act('tap', x, y); spray(x, y, '#ffffff', 5); } return; }
   const near = G.men.findIndex((m, i) => i !== active && Math.round(m.x) === x && Math.round(m.y) === y);
-  if (mode === 1 && near >= 0) return swap();
+  if (near >= 0 && free().includes(near)) { active = near; return tone(700); }
   if (tile(x, y).k === '~') return;
-  if (!send(G.men[active], x, y) && send(G.men[1 - active], x, y)) active = 1 - active;   // the other spirit can reach it
+  if (!send(G.men[active], x, y)) { const o = free().find(i => send(G.men[i], x, y)); if (o !== undefined) active = o; }   // another free spirit can reach it
 }
 cv.addEventListener('pointerdown', e => {
-  if (state !== 'play' || touch && mode === 2) return; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  if (state !== 'play' ) return; const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
   const x = Math.floor((px - ox) / T); let y = Math.floor((py - oy) / T);
   const low = tile(x, y + 1); if ((py - oy) / T - y > .8 && low && !FLOOR.includes(low.k)) y++;   // station tops are raised
   if (y === -1) y = 0; if (tile(x, y)) tapTile(x, y);
 });
-const useFacing = m => m.t === 1 ? use(m, m.cx + m.d[0], m.cy + m.d[1]) : (m.path = [], m.goal = [m.tx + m.d[0], m.ty + m.d[1]]);
-document.querySelectorAll('.pad').forEach((p, i) => {
-  const st = p.querySelector('.stick'), knob = st.firstElementChild; let id = null;
-  const move = e => {
-    if (e.pointerId !== id) return; const r = st.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, n = Math.hypot(x, y), k = Math.min(1, 26 / (n || 1));
-    knob.style.transform = `translate(${x * k}px,${y * k}px)`; sticks[i] = n < 12 ? null : Math.abs(x) > Math.abs(y) ? [Math.sign(x), 0] : [0, Math.sign(y)];
-  };
-  const stop = e => { if (e.pointerId === id) { id = null; sticks[i] = null; knob.style.transform = ''; } };
-  st.onpointerdown = e => { e.preventDefault(); id = e.pointerId; try { st.setPointerCapture(id); } catch {} move(e); };
-  st.onpointermove = move; st.onpointerup = st.onpointercancel = st.onlostpointercapture = stop;
-  p.querySelector('.use').onpointerdown = e => { e.preventDefault(); if (state === 'play' && G.wait <= 0) useFacing(G.men[i]); };
-});
+const useFacing = m => net.role === 'guest' ? net.act('use') : m.t === 1 ? use(m, m.cx + m.d[0], m.cy + m.d[1]) : (m.path = [], m.goal = [m.tx + m.d[0], m.ty + m.d[1]]);
 // iPhone: stop pinch and scroll during play
 document.addEventListener('gesturestart', e => e.preventDefault());
 document.addEventListener('touchmove', e => { if (state === 'play') e.preventDefault(); }, {passive:false});
@@ -691,29 +848,28 @@ addEventListener('keydown', e => {
   if (state !== 'play') { if (state === 'pause' && e.code === 'KeyP') pause(false); return; }
   if (/^(Arrow|Space|Enter)/.test(e.code)) e.preventDefault();
   keys[e.code] = true; if (e.repeat) return;
-  const act = useFacing;
   if (e.code === 'KeyP') pause(true);
-  else if (mode === 2) { if (e.code === 'KeyE') act(G.men[0]); if (e.code === 'Enter' || e.code === 'Slash') act(G.men[1]); }
-  else { if (e.code === 'KeyQ') swap(); if (['Space', 'Enter', 'KeyE'].includes(e.code)) act(G.men[active]); }
+  else { if (e.code === 'KeyQ') swap(); if (['Space', 'Enter', 'KeyE'].includes(e.code) && G.men[active]) useFacing(G.men[active]); }
 });
 addEventListener('keyup', e => keys[e.code] = false);
 
-// game controllers: one each for two players, or one for the spirit in use
+// a game controller moves your spirit
 let held = [];
 function controllers() {
   let list = []; try { list = [...navigator.getGamepads()].filter(Boolean); } catch {}
-  pad2[0] = pad2[1] = null;
-  list.slice(0, 2).forEach((p, i) => {
-    const b = q => !!p.buttons[q]?.pressed, x = b(15) ? 1 : b(14) ? -1 : p.axes[0] || 0, y = b(13) ? 1 : b(12) ? -1 : p.axes[1] || 0, id = mode === 2 ? i : active, was = held[i] || [];
+  pad2.length = 0;
+  if (G.men[active]) list.slice(0, 1).forEach((p, i) => {
+    const b = q => !!p.buttons[q]?.pressed, x = b(15) ? 1 : b(14) ? -1 : p.axes[0] || 0, y = b(13) ? 1 : b(12) ? -1 : p.axes[1] || 0, id = active, was = held[i] || [];
     if (Math.max(Math.abs(x), Math.abs(y)) > .45) pad2[id] = Math.abs(x) > Math.abs(y) ? [Math.sign(x), 0] : [0, Math.sign(y)];
     const now = [b(0) || b(1), b(2) || b(3)]; held[i] = now;
-    if (now[0] && !was[0] && G.wait <= 0) useFacing(G.men[id]); if (now[1] && !was[1] && mode === 1) swap();
+    if (now[0] && !was[0] && G.wait <= 0) useFacing(G.men[id]); if (now[1] && !was[1]) swap();
   });
 }
 let last = performance.now();
-function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; if (state === 'play') { controllers(); step(dt); hud(); } draw(); requestAnimationFrame(loop); }
+function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; clock += dt; if (state === 'play') { controllers(); if (net.role === 'guest') net.glide(dt); else step(dt); hud(); } draw(); requestAnimationFrame(loop); }
 labels(); home(); requestAnimationFrame(loop);
-if (location.hash === '#test') window.T_ = {LEVELS, intro, playStep, musicOn, get beat() { return beat; }, get ac() { return ac; }, step, tapTile, play, get G() { return G; }, get active() { return active; }, set active(v) { active = v; }, stop() { state = 'pause'; }, go() { state = 'play'; }};
+{ const m = /^#join-([A-Za-z0-9]{6})$/.exec(location.hash); if (m && ONLINE) { mode = 2; home(); net.join(m[1].toUpperCase()); } }
+if (location.hash === '#test') window.T_ = {net, free, spots, get state() { return state; }, LEVELS, intro, playStep, musicOn, get beat() { return beat; }, get ac() { return ac; }, step, tapTile, play, get G() { return G; }, get active() { return active; }, set active(v) { active = v; }, stop() { state = 'pause'; }, go() { state = 'play'; }};
 }
 </script>
 </body>
