@@ -221,7 +221,7 @@ function addOrder(k) {
    The host's page runs the kitchen. Friends send taps; the host sends back the state several times a second.
    Messages pass through a free public relay (MQTT over a secure WebSocket). They hold only game moves: no names or personal details. */
 const ONLINE = /\.github\.io$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-const RELAYS = window.LANTERN_RELAYS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+const RELAYS = window.LANTERN_RELAYS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // the first letter of a code also says which relay the room uses
 const num = (v, a, b) => Math.min(b, Math.max(a, +v || 0));
 const net = {

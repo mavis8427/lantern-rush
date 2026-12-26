@@ -12,7 +12,7 @@ Open `index.html` in a browser. There is nothing to build or install. The fonts 
 2. Send the invite link, or read out the six-character room code. Up to four people can play, each on their own phone or computer.
 3. The host picks a stall. Friends can also join part-way through, and a spirit whose player leaves can be used by the host.
 
-The host's browser runs the game, so the host needs to keep the page open. Messages travel through free public MQTT relays (EMQX, HiveMQ or Mosquitto). They carry only game moves, with no names or accounts, and the relays offer no uptime guarantee.
+The host's browser runs the game, so the host needs to keep the page open. Messages travel through free public MQTT relays (EMQX or HiveMQ). They carry only game moves, with no names or accounts, and the relays offer no uptime guarantee.
 
 ## Controls
 
