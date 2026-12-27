@@ -52,10 +52,12 @@ header div{margin-left:auto;display:flex;gap:8px}
 #stage>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--butter);padding:6px 16px;border-radius:20px;font-weight:800;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
 #toast.on{opacity:1}
+#calls{display:flex;gap:8px;align-items:center;padding:7px var(--r) 7px var(--l);background:#5e1c2c;border-top:4px solid #2c0f1e}#clist{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;padding-bottom:3px}#calls button{flex:none;width:54px;height:54px;min-height:0;padding:3px;border-radius:16px;border:3px solid #2c0f1e;background:var(--cream)}#calls canvas{display:block;width:100%;height:100%;pointer-events:none}#calls #mic{border-radius:50%;padding:0;border:0;background:none;box-shadow:none}#calls+footer{border-top:0}.online #foot{min-height:52px;padding-top:4px}@media(max-width:480px) and (orientation:portrait){#calls button{width:50px;height:50px}#clist{gap:7px;margin-right:calc(-1*var(--r))}}
 footer{display:flex;align-items:center;gap:12px;padding:8px var(--r) var(--b) var(--l);background:var(--maroon);min-height:64px}
 #hint{flex:1;margin:0;font-size:15px;line-height:1.3}
 </style>
 <main id="stage"><canvas id="c" aria-label="Game kitchen"></canvas><div id="toast" role="status"></div></main>
+<div id="calls" hidden><button id="mic" hidden><canvas width="104" height="104"></canvas></button><div id="clist"></div></div>
 <footer id="foot"><p id="hint"></p><button id="quit" data-t hidden>Quit</button><button id="lang2" hidden></button><button id="swap" class="go" data-t>Switch spirit</button></footer>
 <style>
 #menu{position:fixed;inset:0;display:flex;align-items:flex-start;-webkit-overflow-scrolling:touch;justify-content:center;overflow:auto;background:linear-gradient(#08343a66,#08343aee 34%)}
@@ -66,7 +68,8 @@ footer{display:flex;align-items:center;gap:12px;padding:8px var(--r) var(--b) va
 #nstart,#njoin,#nhead,#nwho{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#ncreate{flex:1 1 150px}#njoin{flex:1 1 200px;margin:0}
 #ncode{flex:1;width:0;min-width:96px;height:44px;border:0;border-radius:14px;padding:0 12px;font:800 18px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.08em;background:var(--cream);color:var(--ink);-webkit-user-select:text;user-select:text}
 #nhead div{flex:1 1 110px;font-size:14px;line-height:1.2}#nshow{display:block;font-size:30px;letter-spacing:.08em;color:var(--butter);-webkit-user-select:text;user-select:text}
-#nwho{margin-top:10px}#nwho span{display:flex;align-items:center;gap:6px;font-size:14px;padding:4px 10px;border-radius:12px;background:#ffffff14}#nwho i{width:16px;height:16px;border-radius:50%}
+#nwho{margin-top:10px}#nwho button{min-height:44px;min-width:44px;margin:-8px -10px -8px 2px;padding:0 10px;background:none;box-shadow:none;color:#ffb39f;font-size:20px}#nwho [data-sure]{font-size:14px;color:#fff}#nvoice{display:flex;gap:8px;margin-top:10px}#nvoice:not(:has(>:not([hidden]))){display:none}#lmic{display:flex;align-items:center;gap:8px;padding:4px 16px 4px 6px;flex:1}#lmic canvas{width:42px;height:42px}#card #vnote{margin:8px 0 0;font-size:15px;color:#ffe08a}
+#nwho span{display:flex;align-items:center;gap:6px;font-size:14px;padding:4px 10px;border-radius:12px;background:#ffffff14}#nwho i{width:16px;height:16px;border-radius:50%}
 #card #nmsg{margin:8px 0 0;font-size:15px}#card #nmsg:empty{display:none}#card #nsite{margin:4px 0 0}#net a{color:var(--butter)}
 #xrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}#xrow button{padding:9px 6px;white-space:normal;line-height:1.2;font-size:15px}#xrow small{display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:600;margin-top:3px}#bwear{background:#ffb3c9}#blearn{background:#d8f27a}
 .coin{display:inline-block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc83a 55%,#c98a14);border:2px solid #2c0f1e;vertical-align:-3px}
@@ -79,7 +82,7 @@ footer{display:flex;align-items:center;gap:12px;padding:8px var(--r) var(--b) va
 #card #lsub{margin:10px 0 0;color:#7fe0d2;font-weight:800;font-size:15px}#card #lsub:empty{display:none}#card #lsub+h2{margin-top:4px}#lopts.cards em.en{color:#5b2d63}#lopts.cards em.fr{color:#1f6fb0}#lopts.cards em.es{color:#b8501e}#snew{flex-wrap:wrap}#adult #snew button{flex:1 1 30%}
 #card #lwhy{background:#05262b;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:17px;max-width:none}#lgo{width:100%;min-height:54px;font-size:19px;margin-top:12px}
 #next{order:-1;flex:1 0 100%!important;min-height:54px;font-size:19px}#offer{text-align:center}#offer p{margin-inline:auto}#whats{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}#whats button{white-space:normal;padding:4px 4px 9px;border:3px solid #2c0f1e;border-radius:18px;background:var(--cream);font-size:14px;line-height:1.2}#whats [aria-pressed=true]{background:#ffe08a}#whats canvas{display:block;width:100%}#whats small{display:block;font-size:13px;font-weight:600;color:#8a3a2a;margin-top:2px}
-#adult h3{font-size:15px;margin:14px 0 6px;color:var(--butter)}#adult .seg{margin:0;flex-wrap:wrap}#adult .seg button{padding:8px 6px;font-size:15px;white-space:normal;flex:1 1 52px}#card #aq{font-size:30px;font-weight:800;color:#ffe08a}#aa{flex:1;min-width:100px;height:48px;border:3px solid #2c0f1e;border-radius:14px;font:800 22px Nunito,sans-serif;padding:0 12px;background:var(--cream);color:var(--ink)}
+#adult .fine{font-size:14px;margin:0 0 8px}#adult h3{font-size:15px;margin:14px 0 6px;color:var(--butter)}#adult .seg{margin:0;flex-wrap:wrap}#adult .seg button{padding:8px 6px;font-size:15px;white-space:normal;flex:1 1 52px}#card #aq{font-size:30px;font-weight:800;color:#ffe08a}#aa{flex:1;min-width:100px;height:48px;border:3px solid #2c0f1e;border-radius:14px;font:800 22px Nunito,sans-serif;padding:0 12px;background:var(--cream);color:var(--ink)}
 #bwho{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 14px 4px 8px;margin-bottom:10px;background:var(--cream)}#bwho canvas{width:46px;height:44px}#bwho b{display:block;font-size:17px;line-height:1.15}#bwho small{font-size:13px;font-weight:600}
 #wpick,#wfaces{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:12px}#wfaces{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}#wpick button,#wfaces button{padding:6px 6px 12px;border:3px solid #2c0f1e;border-radius:20px;background:var(--cream);white-space:normal}#wfaces button{padding:3px;border-radius:14px}#wpick canvas,#wfaces canvas{display:block;width:100%}#wpick b{display:block;font-size:20px;overflow-wrap:anywhere}#wpick small{font-size:14px;font-weight:600}#wfaces [aria-pressed=true]{background:#ffe08a;outline:3px solid #ffe08a}
 #who h3,#adult h3{font-size:15px;margin:14px 0 6px;color:var(--butter)}#wname,#fin{width:100%;height:50px;border:3px solid #2c0f1e;border-radius:14px;font:800 19px Nunito,sans-serif;padding:0 14px;background:var(--cream);color:var(--ink);-webkit-user-select:text;user-select:text}#wlevels{flex-wrap:wrap}#wlevels button{flex:1 1 30%;padding:8px 6px;font-size:15px}
@@ -101,7 +104,7 @@ footer{display:flex;align-items:center;gap:12px;padding:8px var(--r) var(--b) va
 @media(orientation:landscape) and (max-height:520px){
 body{display:grid;grid-template:auto minmax(0,1fr) auto/calc(152px + var(--l)) minmax(0,1fr) calc(152px + var(--r));background:var(--maroon)}
 header{grid-area:1/1;flex-wrap:wrap;padding-right:8px;gap:4px 12px}header div{margin:0;flex-wrap:wrap;gap:6px}header button{padding:8px 10px;font-size:14px}
-#stage{grid-area:1/2/-1/3}
+#stage{grid-area:1/2/-1/3}#calls{grid-area:3/3;flex-wrap:wrap;background:none;border:0;padding:0 var(--r) var(--b) 8px;gap:5px;align-content:flex-end}#clist{flex-wrap:wrap;gap:5px;overflow:visible}#calls button{width:42px;height:42px;border-radius:12px}.online .o{height:74px}.online .o .d{height:26px}.online #orders{gap:4px;padding-top:6px}
 #orders{grid-area:1/3/3/4;height:auto;background:none;flex-wrap:wrap;align-content:flex-start;padding:10px var(--r) 0 8px;gap:6px}
 .o{flex:0 0 calc(50% - 3px);height:88px;padding:2px 4px 5px}.o p span{display:none}.o .f{width:34px;height:29px}.o .d{height:34px}
 footer{grid-area:3/1;flex-direction:column;align-items:stretch;padding-right:8px;min-height:0;gap:6px}#hint{flex:none;font-size:14px}
@@ -133,7 +136,7 @@ header{background:linear-gradient(#86303f,#6d2233);border-bottom:4px solid #2c0f
 <p data-t>Two lantern spirits, one busy night-market stall. Prep, cook, serve, and don't let your flames burn low.</p>
 <div id="mode" class="seg"><button id="m1" aria-pressed="true" data-t>One player</button><button id="m2" aria-pressed="false" data-t>Play online</button></div><div id="diff" class="seg"><button id="d0" data-t>Normal</button><button id="d1" data-t>Relaxed</button><button id="d2" data-t>Little chef</button></div><section id="net" hidden>
 <div id="nstart"><button id="ncreate" class="go" data-t>Create a room</button><form id="njoin"><input id="ncode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="ABC234" aria-label="Room code"><button data-t>Join</button></form></div>
-<div id="nroom" hidden><div id="nhead"><div><span data-t>Room code</span><b class="n" id="nshow"></b></div><button id="ninvite" class="go" data-t>Send invite link</button><button id="nleave" data-t>Leave room</button></div><div id="nwho"></div></div>
+<div id="nroom" hidden><div id="nhead"><div><span data-t>Room code</span><b class="n" id="nshow"></b></div><button id="ninvite" class="go" data-t>Send invite link</button><button id="nleave" data-t>Leave room</button></div><div id="nwho"></div><div id="nvoice"><button id="lmic" hidden><canvas width="104" height="104"></canvas><span></span></button><button id="mstop" data-t hidden>Hang up</button></div><p id="vnote" role="status" hidden></p></div>
 <p id="nmsg" role="status"></p><p id="nsite" hidden><a href="https://mavis8427.github.io/lantern-rush/" target="_blank" rel="noopener" data-t>Open the Lantern Rush website to play online</a></p></section>
 <p id="how"></p><div id="xrow"><button id="bwear"><b data-t>Dress up</b><small><i class="coin"></i><span id="hcoins">0</span></small></button><button id="blearn"><b data-t>Firefly school</b><small data-t>Practise any time</small></button><button id="badult"><b data-t>Grown-ups</b><small data-t>Lessons and time</small></button></div><p id="htime"></p><div id="levels"></div><p id="lockmsg" role="status"></p></div>
 <div id="learn" hidden><div id="ltop"><canvas id="lface" width="160" height="140"></canvas><div id="lflies" role="img"></div><button id="lquit" data-t>Stop</button></div><p id="lsub"></p><h2 id="lq"></h2><canvas id="lpic" width="640" height="200" hidden></canvas><button id="lhear" data-t hidden>Hear it</button><div id="lopts"></div><p id="lwhy" role="status"></p><button id="lgo" class="go" hidden></button></div>
@@ -145,7 +148,7 @@ header{background:linear-gradient(#86303f,#6d2233);border-bottom:4px solid #2c0f
 <div id="adult" hidden><h2 data-t>Grown-ups</h2><form id="agate"><p data-t>Answer this to open the settings.</p><p id="aq"></p><div class="row"><input id="aa" inputmode="numeric" autocomplete="off" aria-label="Answer"><button class="go" data-t>Open</button></div></form>
 <div id="aset"><div id="famcard"><h3 data-t>Same players on every device</h3><div id="foff"><p data-t>Make a family code on this device, then open the link on the other one. Names, stars, coins and lessons are encrypted before they leave, and only devices with the code can read them.</p><div class="row"><button id="fmake" class="go" data-t>Make a family code</button></div><form id="fenter"><input id="fin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="22" placeholder="ABCD-2345-…" aria-label="Family code"><button data-t>Use a code</button></form></div>
 <div id="fon"><p><span data-t>Family code. Keep it private, like a house key.</span><b id="fcode"></b></p><div class="row"><button id="fsend" class="go" data-t>Send to another device</button><button id="fstop" data-t>Stop on this device</button></div></div><p id="fstate" role="status"></p><p id="fsite" hidden><a href="https://mavis8427.github.io/lantern-rush/" target="_blank" rel="noopener" data-t>Open the website to share players between devices</a></p></div>
-<h3><span data-t>Settings for</span> <span id="pname"></span></h3><div class="row"><button id="pedit" data-t>Change name or picture</button><button id="premove" data-t>Remove this player</button></div><h3 data-t>Lesson before the next stall</h3><div class="seg"><button id="aon" data-t>On</button><button id="aoff" data-t>Off</button></div><h3 data-t>Level</h3><div class="seg"><button id="al4" data-t>Kindergarten</button><button id="al3" data-t>Grade 4</button><button id="al0" data-t>Ages 5–7</button><button id="al1" data-t>Ages 8–10</button><button id="al2" data-t>Ages 11–13</button></div><h3 data-t>Correct answers needed</h3><div class="seg"><button id="an3">3</button><button id="an5">5</button><button id="an8">8</button></div><h3 data-t>Subjects</h3><div class="seg" id="slit"><button id="k5zh" data-t>Chinese</button><button id="k5en" data-t>English class</button><button id="k5fr" data-t>French</button><button id="k5math" data-t>Counting</button></div><div class="seg" id="snew"><button id="g4fr" data-t>French</button><button id="g4en" data-t>English class</button><button id="g4es" data-t>Spanish</button><button id="g4zh" data-t>Chinese</button><button id="g4math" data-t>Maths</button><button id="g4soc" data-t>Social studies</button><button id="g4sci" data-t>Science</button></div><div class="seg" id="sold"><button id="aswords" data-t>Words</button><button id="asmath" data-t>Maths</button><button id="assci" data-t>Science</button></div><div id="sfr"><h3 data-t>Ask maths and social studies in</h3><div class="seg"><button id="fq0" data-t>Game language</button><button id="fq1">Français</button></div></div><h3 data-t>Play time each day, in minutes</h3><div class="seg"><button id="am0" data-t>No limit</button><button id="am15">15</button><button id="am20">20</button><button id="am30">30</button><button id="am45">45</button><button id="am60">60</button></div><h3 data-t>Times tables for 30 more seconds in a stall</h3><div class="seg"><button id="atab" data-t>Offer it</button></div><h3 data-t>Right answers so far</h3><p id="arep"></p><div class="row"><button id="aopen" data-t>Open every stall</button></div></div><div class="row"><button id="aback" data-t>Back</button></div></div>
+<h3><span data-t>Settings for</span> <span id="pname"></span></h3><div class="row"><button id="pedit" data-t>Change name or picture</button><button id="premove" data-t>Remove this player</button></div><h3 data-t>Lesson before the next stall</h3><div class="seg"><button id="aon" data-t>On</button><button id="aoff" data-t>Off</button></div><h3 data-t>Level</h3><div class="seg"><button id="al4" data-t>Kindergarten</button><button id="al3" data-t>Grade 4</button><button id="al0" data-t>Ages 5–7</button><button id="al1" data-t>Ages 8–10</button><button id="al2" data-t>Ages 11–13</button></div><h3 data-t>Correct answers needed</h3><div class="seg"><button id="an3">3</button><button id="an5">5</button><button id="an8">8</button></div><h3 data-t>Subjects</h3><div class="seg" id="slit"><button id="k5zh" data-t>Chinese</button><button id="k5en" data-t>English class</button><button id="k5fr" data-t>French</button><button id="k5math" data-t>Counting</button></div><div class="seg" id="snew"><button id="g4fr" data-t>French</button><button id="g4en" data-t>English class</button><button id="g4es" data-t>Spanish</button><button id="g4zh" data-t>Chinese</button><button id="g4math" data-t>Maths</button><button id="g4soc" data-t>Social studies</button><button id="g4sci" data-t>Science</button></div><div class="seg" id="sold"><button id="aswords" data-t>Words</button><button id="asmath" data-t>Maths</button><button id="assci" data-t>Science</button></div><div id="sfr"><h3 data-t>Ask maths and social studies in</h3><div class="seg"><button id="fq0" data-t>Game language</button><button id="fq1">Français</button></div></div><h3 data-t>Play time each day, in minutes</h3><div class="seg"><button id="am0" data-t>No limit</button><button id="am15">15</button><button id="am20">20</button><button id="am30">30</button><button id="am45">45</button><button id="am60">60</button></div><h3 data-t>Times tables for 30 more seconds in a stall</h3><div class="seg"><button id="atab" data-t>Offer it</button></div><h3 data-t>Talking in online rooms</h3><p class="fine" data-t>Voices go straight between the players’ devices and are never recorded. Only share a room code with people you know. In the same room at home, leave this off to avoid echoes.</p><div class="seg"><button id="avoff" data-t>Off</button><button id="avon" data-t>On</button></div><h3 data-t>Picture calls are spoken in</h3><div class="seg"><button id="ac0" data-t>Game language</button><button id="ac1">中文</button><button id="ac2">English</button><button id="ac3">Français</button></div><h3 data-t>Right answers so far</h3><p id="arep"></p><div class="row"><button id="aopen" data-t>Open every stall</button></div></div><div class="row"><button id="aback" data-t>Back</button></div></div>
 <div id="intro" hidden><h2 id="it"></h2><p id="ip"></p><div id="steps"></div><p id="ig"></p><div class="row" id="irow"><button id="iback" data-t>Back</button><button id="igo" class="go" data-t>Start</button></div></div>
 <div id="end" hidden><h2 id="et"></h2><div id="stars"></div><p id="ep"></p><div class="row" id="erow"><button id="again" data-t>Play again</button><button id="next" class="go" data-t>Next stall</button><button id="back" data-t>All stalls</button></div><p id="ewait" hidden data-t>The host picks what happens next.</p></div>
 </div></div>
@@ -222,6 +225,9 @@ const ZH = {
   'Same players on every device':'多台设备共用记录', 'Make a family code on this device, then open the link on the other one. Names, stars, coins and lessons are encrypted before they leave, and only devices with the code can read them.':'在这台设备上生成家庭码，再到另一台设备打开链接。昵称、星星、金币和学习记录会先加密再传送，只有知道家庭码的设备能读取。', 'Make a family code':'生成家庭码', 'Use a code':'输入家庭码', 'Family code. Keep it private, like a house key.':'家庭码（像家里的钥匙一样，不要给外人）', 'Send to another device':'发到另一台设备', 'Stop on this device':'这台设备停止同步', 'Open the website to share players between devices':'打开网站，才能在多台设备间同步',
   'In sync':'已同步 ✓', 'Offline for now. Everything is saved here and will sync later.':'暂时没连上。记录已存在这台设备，稍后会自动同步。', 'No saved players found yet. Open the game on the first device, with the internet on.':'还没找到记录。请先在第一台设备上打开游戏并连上网。', 'That code does not look right. It has 16 letters and numbers.':'家庭码不对，应该是 16 位字母和数字。',
   'Join your family on this device?':'让这台设备加入你的家庭？', 'This device will get the same players, stars and coins. Only say yes if the link came from your own family.':'加入后，这台设备会有同样的玩家、星星和金币。只有链接来自自己家人时才点“加入”。', 'Not now':'先不要', 'Yes, join':'加入',
+  'Turn on talking':'打开语音', 'Waiting…':'请稍等……', 'Talking is on':'语音已打开', Muted:'已静音', 'Hang up':'挂断', 'Remove from room':'请他离开房间', 'Remove?':'确定请离开？', 'The host asked you to leave this room.':'房主请你离开了这个房间。',
+  'Tap Allow so friends can hear you.':'请点“允许”，朋友才能听到你。', 'No microphone was found.':'没有找到麦克风。', 'The microphone is blocked. Allow it for this site in Safari’s settings.':'麦克风被关闭了。请在 Safari 设置里允许这个网站使用麦克风。', 'This browser cannot do voice. Use the picture calls.':'这个浏览器不支持语音，可以用图片喊话。', 'Voice could not connect on this network. Use the picture calls.':'这个网络连不上语音，可以用图片喊话。',
+  'Talking in online rooms':'连机时语音通话', 'Voices go straight between the players’ devices and are never recorded. Only share a room code with people you know. In the same room at home, leave this off to avoid echoes.':'声音直接在玩家的设备之间传送，不会录音。房间号只发给认识的人。如果大家在同一个房间里玩，请关闭语音，以免有回音。', 'Picture calls are spoken in':'图片喊话用什么语言读出来',
   'Dress up':'装扮', 'Grade 4':'四年级', French:'法语', 'English class':'英语', Spanish:'西班牙语', Chinese:'中文', 'Social studies':'社会', 'Three words in four languages. Tap a card to hear them.':'三个词，四种语言。点一下卡片，听听怎么说。', 'Ask maths and social studies in':'数学和社会题用什么语言', 'Game language':'跟随游戏语言', 'Firefly school':'萤火虫学堂', 'Practise any time':'随时练习', 'Grown-ups':'大人设置', 'Lessons and time':'学习与时间', Stop:'先不学了', 'Hear it':'听一听', 'Earn more time':'答题赚时间',
   'Learn these three words first. Tap a card to hear it.':'先学三个词语。点一下卡片，可以听发音。', 'I am ready':'我准备好了', 'Great!':'真棒！', 'You got it!':'答对啦！', 'So bright!':'好亮呀！', 'Good try! Here is how it works:':'没关系，我们一起看看：', 'All lit! Finish':'全部点亮啦！完成', 'Next question':'下一题',
   'Finish the stall before it first, then the little lesson opens this one.':'先玩完前一关，再完成小课堂，这一关就会打开。', 'Lesson, then next stall':'小课堂 → 下一关',
@@ -302,24 +308,126 @@ function addOrder(k) {
   const gold = lv > 7 && G.n > 1 && Math.random() < .17; G.orders.push({k, gold, t:G.pat, id:G.n, who:G.n++ * 3 % 5, mood:0}); drawOrders();
 }
 
+/* ---------- quick calls: tap a picture and a friend hears it in their own language ---------- */
+const NEED = {dough:['面团', 'dough', 'de la pâte'], mush:['蘑菇', 'mushrooms', 'des champignons'], berry:['莓果', 'berries', 'des baies'], pump:['南瓜', 'pumpkin', 'de la citrouille'], tea:['月光花', 'blossoms', 'des fleurs'], egg:['鸡蛋', 'eggs', 'des œufs'], cloud:['云朵', 'cloud puffs', 'des nuages']};
+const FOODS = Object.values(CRATE);
+const SHOUT = {
+  10:['快上菜！', 'Serve it!', 'Il faut servir !', (g, x, y, r) => stamp(g, inked('propW', (g, x, y, s) => prop(g, 'W', x, y, s), 5), x, y, r * 1.7)],
+  11:['帮帮我！', 'Help me!', 'Aide-moi !', (g, x, y, r) => { el(g, x, y, r * .86, r * .86, INK); el(g, x, y, r * .74, r * .74, '#ff6f52'); box(g, x - r * .13, y - r * .5, r * .26, r * .62, r * .12, '#fff'); el(g, x, y + r * .38, r * .15, r * .15, '#fff'); }],
+  12:['放在台面上！', 'Put it on the counter!', 'Mets-le sur le comptoir !', (g, x, y, r) => { box(g, x - r * .85, y + r * .3, r * 1.7, r * .46, r * .1, INK); box(g, x - r * .77, y + r * .37, r * 1.54, r * .31, r * .07, '#ecc48c'); for (const [c, q] of [[INK, .1], ['#45c4b5', 0]]) { g.fillStyle = c; g.beginPath(); g.moveTo(x - r * (.22 + q), y - r * (.85 + q)); g.lineTo(x + r * (.22 + q), y - r * (.85 + q)); g.lineTo(x + r * (.22 + q), y - r * .3); g.lineTo(x + r * (.55 + q), y - r * (.3 + q * .5)); g.lineTo(x, y + r * (.22 + q * .6)); g.lineTo(x - r * (.55 + q), y - r * (.3 + q * .5)); g.lineTo(x - r * (.22 + q), y - r * .3); g.fill(); } }],
+  13:['等一下！', 'Wait!', 'Attends !', (g, x, y, r) => { el(g, x, y, r * .86, r * .86, INK); el(g, x, y, r * .74, r * .74, '#fff6e2'); g.strokeStyle = INK; g.lineCap = 'round'; g.lineWidth = r * .14; g.beginPath(); g.moveTo(x, y - r * .45); g.lineTo(x, y); g.lineTo(x + r * .32, y + r * .2); g.stroke(); }],
+  14:['我来做！', 'I’ll do it!', 'Je m’en occupe !', (g, x, y, r, id = 0) => lamp(g, id, x, y + r * .88, r * 1.62, {glow:1, up:true})],
+  15:['太棒了！', 'Great job!', 'Bravo !', (g, x, y, r) => { star(g, x, y, r * .78, INK); star(g, x, y, r * .66, '#ffd046'); for (const q of [-1, 1]) el(g, x + q * r * .2, y, r * .07, r * .1, INK); g.strokeStyle = INK; g.lineWidth = r * .07; g.lineCap = 'round'; g.beginPath(); g.arc(x, y + r * .1, r * .16, .2, Math.PI - .2); g.stroke(); }],
+  16:['小心烧焦！', 'Watch the stove!', 'Attention, ça brûle !', (g, x, y, r) => { flame(g, x, y + r * .75, r * 1.7, 1); }]
+};
+const callText = (n, l) => { const f = NEED[FOODS[n]]; return SHOUT[n] ? SHOUT[n][l] : f ? [`我要${f[0]}！`, `I need ${f[1]}!`, `Il me faut ${f[2]} !`][l] : ''; };
+const callIcon = (g, n, x, y, r, id) => SHOUT[n] ? SHOUT[n][3](g, x, y, r, id) : item(g, {k:FOODS[n], s:0}, x, y, r * 1.7);
+const callTongue = () => adult.call ? adult.call - 1 : zh_() ? 0 : 1;   // 0 follows the game, then Chinese, English, French
+let lastCall = 0;
+function callOut(n) {                        // sent by whoever taps; the host passes it on to everyone
+  if (!net.role || !callText(n, 0) || performance.now() - lastCall < 700) return; lastCall = performance.now(); tone(740, 988);
+  if (net.role === 'host') { note_('c', 0, n); shown(0, n, true); net.push(); } else { net.act('call', n); shown(net.slot, n, true); }
+}
+function shown(slot, n, own) {
+  const m = G?.men[slot]; if (!callText(n, 0)) return; if (m) { m.say = n; m.sayT = 3; }
+  if (!own) { tone(988, 1319); chat([[callText(n, callTongue()), TALKS[callTongue()]]]); }
+}
+function bubble(g, m) {
+  const x = ox + (m.x + .5) * T, r = T * .44, y = Math.max(r + 6, oy + m.y * T - T * (m.hold ? 1.02 : .72)), X = Math.min(ox + T * 8 - r, Math.max(ox + r, x)), z = calm ? 1 : Math.min(1, (3 - m.sayT) * 6), q = r * (.6 + z * .4);
+  g.globalAlpha = Math.min(1, m.sayT * 3); for (const [c, d] of [[INK, 3], ['#fffaf0', 0]]) { el(g, X, y, q + d, q + d, c); g.fillStyle = c; g.beginPath(); g.moveTo(X - q * .35 - d, y + q * .8); g.lineTo(X + q * .35 + d, y + q * .8); g.lineTo(x, y + q * 1.4 + d * 1.6); g.fill(); } callIcon(g, m.say, X, y, q * .74, m.id); g.globalAlpha = 1;
+}
+function callBar() {                         // foods of this stall first, then the everyday calls
+  const on = !!net.role && (state === 'play' || state === 'pause'); $('calls').hidden = !on; document.body.classList.toggle('online', on); if (!on) return; voicePaint();
+  const id = lv + '|' + lang + '|' + net.slot; if ($('clist').dataset.id === id) return; $('clist').dataset.id = id; const food = [...new Set(LEVELS[lv].map.join(''))].filter(k => CRATE[k]).map(k => FOODS.indexOf(CRATE[k]));
+  $('clist').innerHTML = [11, ...food, 12, 10, 13, 16, 14, 15].map(n => `<button data-c="${n}" aria-label="${esc(callText(n, zh_() ? 0 : 1))}"><canvas width="104" height="104"></canvas></button>`).join(''); for (const b of $('clist').children) callIcon(b.firstChild.getContext('2d'), +b.dataset.c, 52, 52, 43, Math.max(0, net.slot));
+}
+
+/* ---------- live voice: straight from device to device, only between players in the room, and only if a grown-up allows it ---------- */
+const ICE = window.LANTERN_ICE || [{urls:['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478']}];
+const voice = {
+  on:false, mute:false, mic:null, peers:{}, beat:0, note:'', run:0,
+  mates() { return net.slots.map(q => q && !q.gone ? q.pid : null).filter(p => p && p !== net.me); },
+  async tap() {
+    if (!this.on) return this.open(); this.mute = !this.mute; for (const t of this.mic.getTracks()) t.enabled = !this.mute; tone(this.mute ? 330 : 660); this.hello(); voicePaint();
+  },
+  async open() {
+    if (!net.role || !adult.voice || this.busy) return; if (!navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) { this.note = 'This browser cannot do voice. Use the picture calls.'; return voicePaint(); }
+    this.busy = true; const run = ++this.run; this.note = 'Tap Allow so friends can hear you.'; voicePaint();
+    try { const s = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}, video:false}); if (run !== this.run || !net.role) { s.getTracks().forEach(t => t.stop()); return; } this.mic = s; this.on = true; this.mute = false; this.note = ''; wake(); }
+    catch (e) { this.note = e?.name === 'NotFoundError' ? 'No microphone was found.' : 'The microphone is blocked. Allow it for this site in Safari’s settings.'; }
+    finally { this.busy = false; }
+    if (this.on) { clearInterval(this.beat); this.beat = setInterval(() => this.tick(), 1000); this.count = 0; this.hello(); } voicePaint();
+  },
+  close() {
+    this.run++; this.busy = false; if (this.on) this.send({k:'off'}); clearInterval(this.beat); for (const p of Object.keys(this.peers)) this.drop(p); this.mic?.getTracks().forEach(t => t.stop()); this.mic = null; this.on = this.mute = false; this.note = ''; voicePaint();
+  },
+  send(m) { net.send('v', {p:net.me, ...m}); },
+  hello(to) { this.send({k:'here', mu:this.mute ? 1 : 0, ...(to ? {to} : {})}); },
+  tick() {
+    if (!net.role) return this.close(); const mates = this.mates(), now = performance.now(); if (++this.count % 4 === 0) this.hello();
+    for (const [id, q] of Object.entries(this.peers)) if (!mates.includes(id) || now - q.seen > 16000) this.drop(id);
+    for (const q of Object.values(this.peers)) if (!q.ok && now - q.born > 14000) { q.tries++; if (q.tries > 2) q.bad = true; else this.link(q, true); }
+    const bad = Object.values(this.peers).some(q => q.bad); this.note = bad ? 'Voice could not connect on this network. Use the picture calls.' : ''; voicePaint();
+  },
+  peer(id) { return this.peers[id] ??= {id, pc:null, tries:0, born:performance.now(), seen:performance.now(), ok:false, bad:false, mu:false, ice:[], loud:0}; },
+  drop(id) { const q = this.peers[id]; if (!q) return; delete this.peers[id]; try { q.pc?.close(); } catch {} q.el?.remove(); try { q.src?.disconnect(); } catch {} voicePaint(); },
+  link(q, again) {                           // the player whose id sorts first makes the offer
+    try { q.pc?.close(); } catch {} q.ice = []; q.ok = false; q.born = performance.now(); const pc = q.pc = new RTCPeerConnection({iceServers:ICE}); for (const t of this.mic.getTracks()) pc.addTrack(t, this.mic);
+    pc.onicecandidate = e => { if (e.candidate && q.pc === pc) this.send({k:'ice', to:q.id, s:e.candidate.toJSON()}); };
+    pc.ontrack = e => { if (q.pc === pc) this.hear(q, e.streams[0] || new MediaStream([e.track])); };
+    pc.onconnectionstatechange = () => { if (q.pc !== pc) return; const s = pc.connectionState; q.ok = s === 'connected'; if (q.ok) { q.tries = 0; q.bad = false; } else if (s === 'failed') q.born = -1e6; voicePaint(); };
+    if (net.me < q.id) (async () => { await pc.setLocalDescription(await pc.createOffer()); if (q.pc === pc) this.send({k:'offer', to:q.id, s:pc.localDescription.sdp}); })().catch(() => {}); else if (again) this.send({k:'again', to:q.id});
+    return pc;
+  },
+  hear(q, stream) {
+    q.el ??= Object.assign(document.createElement('audio'), {autoplay:true}); q.el.setAttribute('playsinline', ''); q.el.srcObject = stream; if (!q.el.isConnected) document.body.append(q.el); q.el.play().catch(() => {});
+    try { q.src?.disconnect(); q.src = ac.createMediaStreamSource(stream); q.an = ac.createAnalyser(); q.an.fftSize = 512; q.src.connect(q.an); q.buf = new Uint8Array(q.an.fftSize); } catch {}
+  },
+  async got(m) {
+    if (!this.on || typeof m?.p !== 'string' || m.p === net.me || m.to && m.to !== net.me || !this.mates().includes(m.p)) return; if (m.k === 'off') return this.drop(m.p);
+    const fresh = !this.peers[m.p], q = this.peer(m.p); q.seen = performance.now();
+    if (m.k === 'here') { q.mu = !!m.mu; if (fresh) { this.hello(m.p); this.link(q); } return voicePaint(); }
+    if (typeof m.to !== 'string') return;
+    if (m.k === 'again') { if (net.me < m.p) this.link(q); return; }
+    if (m.k === 'offer' && m.p < net.me && typeof m.s === 'string') { const pc = this.link(q); await pc.setRemoteDescription({type:'offer', sdp:m.s}); await pc.setLocalDescription(await pc.createAnswer()); if (q.pc === pc) this.send({k:'answer', to:q.id, s:pc.localDescription.sdp}); for (const c of q.ice.splice(0)) await pc.addIceCandidate(c).catch(() => {}); }
+    else if (m.k === 'answer' && q.pc?.signalingState === 'have-local-offer') { await q.pc.setRemoteDescription({type:'answer', sdp:String(m.s)}); for (const c of q.ice.splice(0)) await q.pc.addIceCandidate(c).catch(() => {}); }
+    else if (m.k === 'ice' && m.s && typeof m.s === 'object') { if (q.pc?.remoteDescription) await q.pc.addIceCandidate(m.s).catch(() => {}); else if (q.ice.length < 40) q.ice.push(m.s); }
+  },
+  loud(id) { const q = this.peers[id]; if (!q?.an || !q.ok) return 0; q.an.getByteTimeDomainData(q.buf); let s = 0; for (const v of q.buf) s += (v - 128) ** 2; q.loud = q.loud * .8 + Math.sqrt(s / q.buf.length) * .2; return q.loud > 3 ? Math.min(1, q.loud / 18) : 0; }
+};
+function micPic(c, st) {                     // st: off, on, mute, wait
+  const g = c.getContext('2d'); g.clearRect(0, 0, 104, 104); el(g, 52, 52, 46, 46, INK); el(g, 52, 52, 41, 41, {off:'#d8cfc6', on:'#7be08a', mute:'#ff8a70', wait:'#ffe08a'}[st]); box(g, 39, 18, 26, 42, 13, INK); g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.arc(52, 48, 22, .15, Math.PI - .15); g.stroke(); g.beginPath(); g.moveTo(52, 71); g.lineTo(52, 82); g.moveTo(40, 83); g.lineTo(64, 83); g.stroke();
+  if (st === 'off' || st === 'mute') { g.lineWidth = 13; g.strokeStyle = '#fffaf0'; g.beginPath(); g.moveTo(24, 24); g.lineTo(80, 80); g.stroke(); g.lineWidth = 7; g.strokeStyle = '#c9283a'; g.stroke(); }
+}
+function voicePaint() {
+  const ps = Object.values(voice.peers), st = voice.busy ? 'wait' : !voice.on ? 'off' : voice.mute ? 'mute' : 'on', word = {off:'Turn on talking', wait:'Waiting…', on:'Talking is on', mute:'Muted'}[st], ok = ps.filter(q => q.ok).length;
+  for (const id of ['mic', 'lmic']) { $(id).hidden = !adult?.voice || !net.role; micPic($(id).querySelector('canvas'), st); $(id).setAttribute('aria-label', tr(word)); }
+  $('lmic').querySelector('span').textContent = tr(word) + (voice.on ? ` · ${ok}/${Math.max(ps.length, voice.mates().length)}` : ''); $('mstop').hidden = !voice.on; $('vnote').textContent = tr(voice.note); $('vnote').hidden = !voice.note || !adult?.voice;
+}
+
 /* ---------- online rooms ----------
    The host's page runs the kitchen. Friends send taps; the host sends back the state several times a second.
-   Messages pass through a free public relay (MQTT over a secure WebSocket). They hold only game moves: no names or personal details. */
+   Messages pass through a free public relay (MQTT over a secure WebSocket). They hold only game moves and voice set-up, and they are encrypted with a key made from the room code. */
 const ONLINE = /\.github\.io$/.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const RELAYS = window.LANTERN_RELAYS || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // the first letter of a code also says which relay the room uses
 const num = (v, a, b) => Math.min(b, Math.max(a, +v || 0));
 const net = {
-  role:null, code:'', slot:0, slots:[], dirs:[], cl:null, msg:'', heard:0, seen:0, lost:false, lib:null, beatId:0, sent:0,
+  role:null, code:'', slot:0, slots:[], dirs:[], cl:null, banned:new Set(), msg:'', heard:0, seen:0, lost:false, lib:null, beatId:0, sent:0,
   me:(() => { let v; try { v = sessionStorage.getItem('lantern-me'); } catch {} if (!/^[a-z0-9]{8,12}$/.test(v || '')) v = Math.random().toString(36).slice(2, 12).padEnd(8, '0'); try { sessionStorage.setItem('lantern-me', v); } catch {} return v; })(),
   load() { return this.lib ??= new Promise((ok, no) => { if (window.mqtt) return ok(); const e = document.createElement('script'); e.src = 'mqtt.min.js'; e.onload = ok; e.onerror = () => { this.lib = null; no(); }; document.head.append(e); }); },
-  topic(side) { return `lantern-rush/v1/${this.code}/${side}`; },
+  topic(side) { return `lantern-rush/v2/${this.room}/${side}`; },
+  async lock() {                           // the relay sees neither the room code nor anything said in the room
+    const e = new TextEncoder(), raw = await crypto.subtle.importKey('raw', e.encode(this.code), 'PBKDF2', false, ['deriveBits']), bits = new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:e.encode('lantern-rush room v2'), iterations:250000}, raw, 512));
+    this.key = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']); this.room = [...bits.slice(32, 52)].map(b => b.toString(16).padStart(2, '0')).join('');
+  },
   dial(relay, listen) {                    // connects and subscribes, or fails after nine seconds
     return new Promise((ok, no) => {
       const c = window.mqtt.connect(relay, {clientId:'lr_' + this.me + Math.random().toString(36).slice(2, 6), keepalive:20, connectTimeout:8000, reconnectPeriod:2000, clean:true}); let up = false;
       const t = setTimeout(() => { if (!up) { c.end(true); no(); } }, 9000);
-      c.on('error', () => {}); c.on('connect', () => c.subscribe(this.topic(listen), e => { if (e || up) return; up = true; clearTimeout(t); ok(c); }));
-      c.on('message', (_, b) => { if (c !== this.cl || b.length > 20000) return; try { const m = JSON.parse(b.toString()); this.role === 'host' ? this.fromGuest(m) : this.fromHost(m); } catch {} });
+      c.on('error', () => {}); c.on('connect', () => c.subscribe([this.topic(listen), this.topic('v')], e => { if (e || up) return; up = true; clearTimeout(t); ok(c); }));
+      let line = Promise.resolve(); const key = this.key;
+      c.on('message', (where, b) => { if (b.length < 30 || b.length > 24000) return; const side = where.slice(-1), u = new Uint8Array(b); line = line.then(async () => { if (c !== this.cl) return; try { const m = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0, 12), additionalData:new TextEncoder().encode(side)}, key, u.slice(12)))); if (c !== this.cl) return; if (side === 'v') await voice.got(m); else this.role === 'host' ? this.fromGuest(m) : this.fromHost(m); } catch {} }); });
     });
   },
   tell(m) { this.msg = m; lobby(); },
@@ -329,7 +437,7 @@ const net = {
     for (let i = 0; i < RELAYS.length; i++) {
       const first = [...ABC].filter((_, q) => q % RELAYS.length === i), pick = a => a[crypto.getRandomValues(new Uint32Array(1))[0] % a.length];
       this.code = pick(first) + Array.from({length:5}, () => pick([...ABC])).join('');
-      try { const c = await this.dial(RELAYS[i], 'g'); if (go !== this.run) return c.end(true); this.cl = c; this.role = 'host'; this.slot = 0; this.slots = [{pid:this.me, seen:Infinity}]; this.busy = false; this.msg = ''; this.start(); home(); return; } catch {}
+      try { await this.lock(); const c = await this.dial(RELAYS[i], 'g'); if (go !== this.run) return c.end(true); this.cl = c; this.role = 'host'; this.slot = 0; this.slots = [{pid:this.me, seen:Infinity}]; this.busy = false; this.msg = ''; this.start(); home(); return; } catch {}
       if (go !== this.run) return;
     }
     this.busy = false; this.code = ''; this.tell('Could not connect. Check your internet and try again.');
@@ -337,17 +445,20 @@ const net = {
   async join(code) {
     if (this.busy) return; if (code.length !== 6 || [...code].some(q => !ABC.includes(q))) return this.tell('Room codes have six letters and numbers.');
     this.leave(); this.busy = true; this.tell('Connecting…'); const go = this.run = {}; this.code = code;
-    try { await this.load(); const c = await this.dial(RELAYS[ABC.indexOf(code[0]) % RELAYS.length], 'h'); if (go !== this.run) return c.end(true); this.cl = c; }
+    try { await this.load(); await this.lock(); const c = await this.dial(RELAYS[ABC.indexOf(code[0]) % RELAYS.length], 'h'); if (go !== this.run) return c.end(true); this.cl = c; }
     catch { if (go !== this.run) return; this.busy = false; this.code = ''; return this.tell('Could not connect. Check your internet and try again.'); }
     this.busy = false; this.role = 'guest'; this.slot = -1; this.slots = []; this.heard = 0; this.since = performance.now(); this.tell('Looking for the room…'); try { history.replaceState(null, '', '#join-' + code); } catch {} this.start(); this.act('hi', kept.hat);
   },
   leave() {
-    this.run = null; this.busy = false; if (this.cl) { this.bye(); const c = this.cl; setTimeout(() => c.end(true), 300); }
+    voice.close(); this.run = null; this.banned = new Set(); this.busy = false; if (this.cl) { this.bye(); const c = this.cl; setTimeout(() => c.end(true), 500); }
     clearInterval(this.beatId); Object.assign(this, {cl:null, role:null, code:'', slot:0, slots:[], dirs:[], msg:'', heard:0, lost:false}); active = 0;
     if (location.hash.startsWith('#join-')) try { history.replaceState(null, '', location.pathname); } catch {}
   },
   bye() { try { this.send(this.role === 'host' ? 'h' : 'g', this.role === 'host' ? {st:'bye'} : {p:this.me, a:'bye'}); } catch {} },
-  send(side, m) { if (this.cl?.connected) this.cl.publish(this.topic(side), JSON.stringify(m)); },
+  send(side, m) {
+    const c = this.cl, key = this.key, where = this.topic(side), text = JSON.stringify(m); if (!c?.connected) return Promise.resolve();
+    return this.out = (this.out || Promise.resolve()).then(async () => { const e = new TextEncoder(), iv = crypto.getRandomValues(new Uint8Array(12)), d = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv, additionalData:e.encode(side)}, key, e.encode(text))), o = new Uint8Array(12 + d.length); o.set(iv); o.set(d, 12); if (c.connected) c.publish(where, o); }).catch(() => {});
+  },
   act(a, ...v) { this.send('g', {p:this.me, a, v}); },
   start() { clearInterval(this.beatId); this.beatId = setInterval(() => this.tick(), 125); },
   tick() {
@@ -366,8 +477,10 @@ const net = {
   },
   changed() { lobby(); if (state === 'play' || state === 'pause') buttons(); this.push(); },
   settle() { if (this.role === 'host') this.slots = this.slots.filter(q => q && !q.gone); else if (!this.role) this.slots = []; this.dirs = []; },
+  kick(i) { const q = this.slots[i]; if (this.role !== 'host' || i < 1 || !q || q.gone) return; this.banned.add(q.pid); this.send('h', {st:'kick', p:q.pid}); q.gone = true; voice.drop(q.pid); this.changed(); },
   fromGuest(m) {
     if (typeof m?.p !== 'string' || !/^[a-z0-9]{8,12}$/.test(m.p) || m.p === this.me) return;
+    if (this.banned.has(m.p)) { if (m.a === 'hi') this.send('h', {st:'kick', p:m.p}); return; }
     let i = this.slots.findIndex(q => q?.pid === m.p);
     if (m.a === 'bye') { if (i > 0 && !this.slots[i].gone) { this.slots[i].gone = true; toast('A friend left'); this.changed(); } return; }
     if (i < 0 || this.slots[i].gone) {
@@ -375,6 +488,7 @@ const net = {
       this.slots[i] = {pid:m.p, seen:0}; if (active === i) active = 0; toast('A friend joined'); beep(660, 880); this.slots[i].seen = performance.now(); this.changed();
     }
     this.slots[i].seen = performance.now(); if (m.a === 'hi' && Array.isArray(m.v)) this.slots[i].hat = num(m.v[0], 0, HATS.length - 1) | 0; const o = G.men[i], v = Array.isArray(m.v) ? m.v : [];
+    if (m.a === 'call') { const n = v[0] | 0, q = this.slots[i], now = performance.now(); if (callText(n, 0) && !(now - q.called < 600)) { q.called = now; note_('c', i, n); shown(i, n); this.push(); } return; }
     if (state !== 'play' || !o) return;
     if (m.a === 'tap') { const x = v[0] | 0, y = v[1] | 0; if (tile(x, y) && tile(x, y).k !== '~') send(o, x, y); }
     else if (m.a === 'use' && G.wait <= 0) useFacing(o);
@@ -393,6 +507,7 @@ const net = {
   },
   fromHost(m) {
     if (!m || typeof m.st !== 'string') return;
+    if (m.st === 'kick') { if (m.p === this.me) { this.leave(); home(); this.tell('The host asked you to leave this room.'); } return; }
     if (m.st === 'bye') { this.leave(); home(); return this.tell('The host left the room.'); }
     const first = !this.heard; this.heard = performance.now(); if (first) this.msg = '';
     if (!Array.isArray(m.ps)) return; const old = String(this.slots.map(q => q?.pid)) + this.slot;
@@ -410,7 +525,7 @@ const net = {
     if (G.pet && Array.isArray(q.pet)) { const p = G.pet; p.gx = num(q.pet[0], 0, 7); p.gy = num(q.pet[1], 0, 7); p.joy = num(q.pet[2], 0, 5); p.cool = num(q.pet[3], 0, 20); p.dir = q.pet[4] < 0 ? -1 : 1; p.t = q.pet[5] ? .5 : 1; if (fresh) { p.x = p.gx; p.y = p.gy; } }
     for (const t of G.tiles.flat()) t.it = null;
     for (const v of q.i.slice(0, 64)) { const t = tile(v[0] | 0, v[1] | 0), it = this.item(v[3]); if (t && it) { t.it = it; t.p = num(v[2], 0, 99); } }
-    for (const e of q.ev) if (e[0] > G.seq) { G.seq = e[0]; if (e[1] === 'b' && Array.isArray(e[2])) tone(...e[2].slice(0, 5).map(v => num(v, 60, 3000))); else if (e[1] === 't') { if (e[3] || Object.hasOwn(ZH, e[2])) say(e[2], num(e[3], 0, 999), num(e[4], 0, 4)); } else if (e[1] === 'p' && /^#[0-9a-f]{6,8}$/i.test(e[4])) spray(num(e[2], 0, 7), num(e[3], 0, 7), e[4], num(e[5], 0, 20)); }
+    for (const e of q.ev) if (e[0] > G.seq) { G.seq = e[0]; if (e[1] === 'c') { if (e[2] !== this.slot) shown(num(e[2], 0, 3) | 0, e[3] | 0); } else if (e[1] === 'b' && Array.isArray(e[2])) tone(...e[2].slice(0, 5).map(v => num(v, 60, 3000))); else if (e[1] === 't') { if (e[3] || Object.hasOwn(ZH, e[2])) say(e[2], num(e[3], 0, 999), num(e[4], 0, 4)); } else if (e[1] === 'p' && /^#[0-9a-f]{6,8}$/i.test(e[4])) spray(num(e[2], 0, 7), num(e[3], 0, 7), e[4], num(e[5], 0, 20)); }
     if (diff) buttons();
     if (m.st === 'end') { if (state !== 'end') finish(); }
     else { const p = m.st === 'pause'; if (state === 'end' || state === 'intro') stage(); if (p !== (state === 'pause')) { state = p ? 'pause' : 'play'; buttons(); if (p) $('hint').textContent = tr('The host paused the game.'); } }
@@ -427,11 +542,14 @@ const net = {
   }
 };
 function lobby() {
+  voicePaint();
   const on = !!net.role, n = net.slots.filter(q => q && !q.gone).length;
   $('net').hidden = mode !== 2; $('nstart').hidden = on || !ONLINE; $('nsite').hidden = ONLINE; $('nroom').hidden = !on; $('nshow').textContent = net.code; $('ncreate').disabled = !!net.busy;
-  $('nwho').innerHTML = net.slots.map((q, i) => q && !q.gone ? `<span><i style="background:${PAL[i][0]}"></i>${tr(TINT[i])}${i === net.slot ? ` (${tr('you')})` : i === 0 ? ` (${tr('host')})` : ''}</span>` : '').join('');
+  $('nwho').innerHTML = net.slots.map((q, i) => q && !q.gone ? `<span><i style="background:${PAL[i][0]}"></i>${tr(TINT[i])}${i === net.slot ? ` (${tr('you')})` : i === 0 ? ` (${tr('host')})` : ''}${net.role === 'host' && i ? `<button data-k="${i}" aria-label="${tr('Remove from room')}">×</button>` : ''}</span>` : '').join('');
   $('nmsg').textContent = tr(net.msg || (!ONLINE ? 'Online play works on the website.' : !on ? 'Up to four players, each on their own phone or computer. One person creates a room and shares the link.' : net.role === 'guest' ? 'You are in! Waiting for the host to choose a stall.' : n < 2 ? 'Waiting for friends. You can also start now and they can join later.' : 'Everyone here? Choose a stall to start.'));
 }
+$('nwho').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.sure) net.kick(+b.dataset.k); else { b.dataset.sure = 1; b.textContent = tr('Remove?'); } };
+$('mic').onclick = $('lmic').onclick = () => voice.tap(); $('mstop').onclick = () => voice.close(); $('clist').onclick = e => { const b = e.target.closest('button'); if (b) callOut(+b.dataset.c); };
 $('ncreate').onclick = () => net.create(); $('nleave').onclick = () => { net.leave(); home(); };
 $('njoin').onsubmit = e => { e.preventDefault(); $('ncode').blur(); net.join($('ncode').value.trim().toUpperCase()); };
 $('ninvite').onclick = async () => {
@@ -488,7 +606,7 @@ function musicOn() { return snd === 0 && state !== 'pause' && !document.hidden &
 setInterval(() => {
   if (!ac) return;
   if (!bus) { bus = ac.createGain(); bus.gain.value = 0; bus.connect(ac.destination); }
-  const on = musicOn(); bus.gain.setTargetAtTime(on ? 1.3 : 0, ac.currentTime, on ? .15 : .04); if (!on) return;
+  const on = musicOn(); bus.gain.setTargetAtTime(on ? voice.on ? .45 : 1.3 : 0, ac.currentTime, on ? .15 : .04); if (!on) return;
   if (due < ac.currentTime) due = ac.currentTime + .06;
   while (due < ac.currentTime + .25) {
     const live = state === 'play', md = live ? MOOD[lv] : CALM, d = 30 / (md.bpm * (live && G.t < 20 ? 1.2 : 1));
@@ -824,6 +942,7 @@ function spirit(g, m) {
   if (m.hold) item(g, m.hold, x, top - T * .19 - o.lift * .3, T * .74 * (1 + (calm ? 0 : Math.sin(m.pop / .22 * Math.PI) * .3)));
   if (m.flame < 35) bar(g, x, base + T * .05, T * .5, lit, '#ff8a3d');
 }
+function waves(g, m) { const id = net.slots[m.id]?.pid, v = id && id !== net.me ? voice.loud(id) : 0; if (!v) return; const x = ox + (m.x + .5) * T, y = oy + (m.y + .45) * T; g.lineCap = 'round'; for (const q of [-1, 1]) for (let i = 0; i < 2; i++) { g.globalAlpha = Math.min(1, v * 2.4 - i * .5); if (g.globalAlpha <= 0) continue; for (const [c, w] of [[INK, .09], ['#7be08a', .05]]) { g.strokeStyle = c; g.lineWidth = T * w; g.beginPath(); g.arc(x, y, T * (.55 + i * .15), q > 0 ? -.45 : Math.PI - .45, q > 0 ? .45 : Math.PI + .45); g.stroke(); } } g.globalAlpha = 1; }
 function guest(g, k, x, y, r, mood) { const c = inked('guest' + k + mood, (g, x, y, s) => rawGuest(g, k, x, y, s * .4, mood)); stamp(g, c, x, y, r / .4); }
 
 /* the world around the stall */
@@ -942,6 +1061,7 @@ function draw() {
   if (G.L.fly) for (let i = 0; i < 9; i++) { const X = ox + (4.5 + 3.6 * Math.sin((calm ? 0 : clock * .23) + i * 2.1)) * T, Y = oy + (4.4 + 3.6 * Math.cos((calm ? 0 : clock * .19) + i * 1.7)) * T; glow(g, X, Y, T * .3, '#d8ff7a', 'aa'); el(g, X, Y, T * .045, T * .045, '#fbffd6'); }
   if (tip?.t && G.wait <= 0) { const q = calm ? 0 : Math.sin(clock * 6) * T * .05, x = ox + (tip.t.x + .5) * T, y = oy + tip.t.y * T - T * .3 + q; g.fillStyle = '#ffe08a'; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineWidth = 5; g.beginPath(); g.moveTo(x - T * .22, y - T * .28); g.lineTo(x + T * .22, y - T * .28); g.lineTo(x, y + T * .04); g.closePath(); g.stroke(); g.fill(); }
   for (const f of G.fx) { g.globalAlpha = Math.min(1, f.t * 2); const soft = f.a === 0 && f.r > .1, R = T * (f.r || .075) * (soft ? 1.8 - f.t * .7 : 1), X = ox + f.x * T, Y = oy + f.y * T; if (f.c === '#ff6f9c') heart(g, X, Y, R * 1.5, f.c); else if (!f.r) star(g, X, Y, R, f.c); else el(g, X, Y, R, R, f.c); } g.globalAlpha = 1;
+  if (net.role) for (const m of G.men) { if (voice.on) waves(g, m); if (m.sayT > 0) { m.sayT -= Math.min(.1, Math.max(0, clock - (m.sayAt || clock))); bubble(g, m); } m.sayAt = clock; }
   if (state === 'play' && G.wait > 0) { const n = Math.ceil(G.wait), z = 1 + (G.wait % 1) * .5; g.font = `${T * 2.2 * z}px "Lilita One", "PingFang SC", "Noto Sans SC", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = T * .26; g.lineJoin = 'round'; g.strokeStyle = INK; g.fillStyle = '#ffe08a'; g.strokeText(n, w / 2, oy + T * 4); g.fillText(n, w / 2, oy + T * 4); }
   if (G.blow > 0) { g.strokeStyle = '#ffffff99'; g.lineCap = 'round'; for (let i = 0; i < 12; i++) { g.lineWidth = 2 + i % 3; const a = ((1.6 - G.blow) * w * 1.1 + i * 97) % (w + 120) - 100, b = h * (i + .5) / 12; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(a + 40, b - 12, a + 90, b); g.stroke(); } }
   if (tip && $('hint').textContent !== tr(tip.s)) $('hint').textContent = tr(tip.s);
@@ -1017,7 +1137,7 @@ const store = {get(k) { try { return JSON.parse(localStorage.getItem(k)); } catc
 const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4);
 let DEV = store.get('lantern-dev'); if (!/^[a-z0-9]{8,12}$/.test(DEV || '')) { DEV = uid(); store.set('lantern-dev', DEV); }
 const LITTLE = 4;                            // the kindergarten level
-const freshAdult = () => ({on:1, n:5, level:3, math:1, words:1, sci:1, mins:30, tab:1, v:4, at:0, frq:0, s4:{fr:1, en:1, es:1, zh:1, math:1, soc:1, sci:0}, k5:{zh:1, en:1, fr:1, math:1}});
+const freshAdult = () => ({on:1, n:5, level:3, math:1, words:1, sci:1, mins:30, tab:1, voice:0, call:0, v:4, at:0, frq:0, s4:{fr:1, en:1, es:1, zh:1, math:1, soc:1, sci:0}, k5:{zh:1, en:1, fr:1, math:1}});
 const freshKept = () => ({coins:0, open:0, done:-1, hat:0, own:[0], box:{}, tab:{}, day:'', used:0, extra:0, earn:{}, spend:{}, ub:{}, eb:{}, tb:{}, cb:0, uc:0, xc:0});
 let crew = store.get('lantern-crew'), live = 0;
 const total = o => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0), clone = o => JSON.parse(JSON.stringify(o)), pkey = id => 'lantern-p-' + id;
@@ -1398,7 +1518,7 @@ function choose(i) {                         // a stall picked from the menu
   $('lockmsg').textContent = tr('Finish the stall before it first, then the little lesson opens this one.'); tone(200, 170);
 }
 function goNext() { const n = lv + 1; adult.on ? school(n) : intro(n); }
-function panel(id) { for (const p of ['home', 'intro', 'end', 'learn', 'wear', 'adult', 'offer', 'who', 'fjoin']) $(p).hidden = p !== id; $('menu').hidden = false; $('hud').hidden = $('orders').hidden = $('foot').hidden = true; $('lang').hidden = id === 'learn'; $('menu').scrollTop = 0; }
+function panel(id) { for (const p of ['home', 'intro', 'end', 'learn', 'wear', 'adult', 'offer', 'who', 'fjoin']) $(p).hidden = p !== id; $('menu').hidden = false; $('hud').hidden = $('orders').hidden = $('foot').hidden = $('calls').hidden = true; $('lang').hidden = id === 'learn'; $('menu').scrollTop = 0; }
 
 /* ---------- dress-up ---------- */
 const SUBS = {fr:'French', en:'English class', es:'Spanish', zh:'Chinese', math:'Maths', soc:'Social studies', sci:'Science', words:'Words', table:'Times tables'};
@@ -1423,7 +1543,7 @@ function wear(i) { if (!kept.own.includes(i)) { if (kept.coins < HATS[i][1]) { $
 let sum = null;
 function grown(ok) {
   panel('adult'); $('agate').hidden = !!ok; $('aset').hidden = !ok; if (!ok) { sum = [12 + rnd(8), 13 + rnd(6)]; $('aq').textContent = `${sum[0]} × ${sum[1]} = ?`; $('aa').value = ''; return; }
-  const on = (id, v) => $(id).setAttribute('aria-pressed', !!v); on('aon', adult.on); on('aoff', !adult.on); famPaint(); $('pname').textContent = nameOf(me_()); [0, 1, 2, 3, 4].forEach(i => on('al' + i, adult.level === i)); for (const n of [3, 5, 8]) on('an' + n, adult.n === n); for (const k of ['words', 'math', 'sci']) on('as' + k, adult[k]);
+  const on = (id, v) => $(id).setAttribute('aria-pressed', !!v); on('aon', adult.on); on('aoff', !adult.on); on('avon', adult.voice); on('avoff', !adult.voice); for (let i = 0; i < 4; i++) on('ac' + i, adult.call === i); famPaint(); $('pname').textContent = nameOf(me_()); [0, 1, 2, 3, 4].forEach(i => on('al' + i, adult.level === i)); for (const n of [3, 5, 8]) on('an' + n, adult.n === n); for (const k of ['words', 'math', 'sci']) on('as' + k, adult[k]);
   for (const n of [0, 15, 20, 30, 45, 60]) on('am' + n, adult.mins === n); on('atab', adult.tab);
   $('sold').hidden = adult.level >= 3; $('slit').hidden = adult.level !== LITTLE; for (const k of Object.keys(adult.k5)) on('k5' + k, adult.k5[k]); $('snew').hidden = $('sfr').hidden = adult.level !== 3; for (const k of Object.keys(adult.s4)) on('g4' + k, adult.s4[k]); on('fq0', !adult.frq); on('fq1', adult.frq);
   const T = {}, name = SUBS; for (const d of Object.values(kept.tb)) for (const k in d) { T[k] ??= [0, 0]; T[k][0] += d[k][0]; T[k][1] += d[k][1]; } $('arep').textContent = (adult.level === LITTLE ? ['zh', 'en', 'fr', 'math'] : adult.level === 3 ? ['fr', 'en', 'es', 'zh', 'math', 'soc', ...(adult.s4.sci ? ['sci'] : []), 'table'] : ['words', 'math', 'sci', 'table']).map(k => `${tr(name[k])} ${T[k] ? `${T[k][0]} / ${T[k][1]}` : '0 / 0'}`).join('   ·   ');
@@ -1459,7 +1579,7 @@ function offer(kind, next) {                 // time is up: stop here, or earn s
 const svgStar = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${on ? '#e8503a' : '#b99f78'}" d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z"/></svg>`;
 const starsOf = n => [1, 2, 3].map(i => svgStar(n >= i)).join('');
 function home() {
-  state = 'menu'; document.body.classList.add('home'); newGame(lv); $('menu').hidden = false; for (const p of ['end', 'intro', 'learn', 'offer', 'wear', 'adult', 'who', 'fjoin']) $(p).hidden = true; $('home').hidden = $('lang').hidden = false; $('lockmsg').textContent = ''; $('hud').hidden = $('orders').hidden = $('foot').hidden = true;
+  state = 'menu'; document.body.classList.add('home'); newGame(lv); $('menu').hidden = false; for (const p of ['end', 'intro', 'learn', 'offer', 'wear', 'adult', 'who', 'fjoin']) $(p).hidden = true; $('home').hidden = $('lang').hidden = false; $('lockmsg').textContent = ''; $('hud').hidden = $('orders').hidden = $('foot').hidden = $('calls').hidden = true;
   $('levels').innerHTML = LEVELS.map((l, i) => `<button data-l="${i}"${locked(i) ? ' class="lock"' : ''}><canvas width="400" height="150"></canvas><b>${tr(l.name)}</b><small>${tr(l.note)}</small><span aria-label="${lang === 'zh' ? `3 颗星中的 ${best[i] || 0} 颗` : `${best[i] || 0} of 3 stars`}">${starsOf(best[i] || 0)}</span></button>`).join('');
   [...$('levels').querySelectorAll('canvas')].forEach(thumb);
   $('hcoins').textContent = kept.coins; { const t = timeLeft(); $('htime').textContent = t === Infinity ? '' : zh_() ? `今天还能玩 ${Math.ceil(t / 60)} 分钟` : `${Math.ceil(t / 60)} min of play left today`; }
@@ -1473,7 +1593,7 @@ function home() {
 const TIPS = ['Cook star buns and skewers. Tip: stand side by side to share flame.', 'The kitchen is cut in two. Prep on the left, cook and serve on the right.', 'Two bridges take turns to sink. Get off when the planks blink.', 'Gusts blow your flames down. Keep near a brazier or a bright friend.', 'Ring a bell to open one set of paper doors and close the other.', 'It is very dark. The brighter your flame, the further you see.', 'Rain halves the heat of open fires. Pots are not affected.', 'Every dish, gusts and a dim moon. Good luck!', 'Eggs go straight onto the fire. Walk up to Mochi the bunny for a cuddle and brighter flames.', 'Chill cloud puffs in the ice chest. It is cold, so flames burn down faster.', 'Step on a moon ring to pop out of the other one.', 'Bridges sink in turn, clouds need chilling, and Mochi is waiting for a cuddle.', 'It is dark and the kitchen is cut in two. Use the rings, or pass food over the wall.', 'Everything you have learned, all together. You can do it!'];
 function intro(i) {                          // what to cook here, step by step, before the clock starts
   wake(); newGame(i); state = 'intro'; document.body.classList.remove('home'); net.push(); const L = LEVELS[i], use = [...new Set(L.menu.flatMap(k => DISH[k].c))];
-  for (const p of ['home', 'end', 'learn', 'offer', 'wear', 'adult', 'who', 'fjoin']) $(p).hidden = true; $('lang').hidden = false; $('intro').hidden = $('menu').hidden = false; $('hud').hidden = $('orders').hidden = $('foot').hidden = true;
+  for (const p of ['home', 'end', 'learn', 'offer', 'wear', 'adult', 'who', 'fjoin']) $(p).hidden = true; $('lang').hidden = false; $('intro').hidden = $('menu').hidden = false; $('hud').hidden = $('orders').hidden = $('foot').hidden = $('calls').hidden = true;
   $('it').textContent = tr(L.name); $('ip').textContent = tr(TIPS[i]) + (i > 7 ? ' ' + tr('Golden orders pay double.') : ''); $('ig').innerHTML = G.goals.map((n, q) => starsOf(q + 1).split('</svg>').slice(0, q + 1).join('</svg>') + '</svg> ' + n).join(' &nbsp; ');
   $('steps').innerHTML = use.map(() => '<canvas width="420" height="100"></canvas>').join('');
   use.forEach((k, q) => {
@@ -1487,7 +1607,7 @@ function stage() {                          // show the kitchen and its controls
 }
 function buttons() {
   const p = state === 'pause', guest = net.role === 'guest';
-  $('pause').textContent = tr(guest ? 'Leave' : p ? 'Resume' : 'Pause'); $('lang2').hidden = !p; $('quit').hidden = !p || guest; $('swap').hidden = p || !free().length;
+  $('pause').textContent = tr(guest ? 'Leave' : p ? 'Resume' : 'Pause'); $('lang2').hidden = !p; $('quit').hidden = !p || guest; $('swap').hidden = p || !free().length; callBar();
 }
 function play(i) {
   if (!net.role && timeLeft() <= 0) return offer('day', i);
@@ -1507,7 +1627,7 @@ function finish(sure) {
   if (net.role !== 'guest' && G.served) kept.done = Math.max(kept.done, lv); if (G.served) kept.coins += 5 + Math.round(G.score / 12); keep();
   state = 'end'; const n = results();
   if (n > (best[lv] || 0)) { best[lv] = n; keep(); }
-  $('next').hidden = lv === LEVELS.length - 1 || !G.served && locked(lv + 1); $('next').textContent = tr(adult.on ? 'Lesson, then next stall' : 'Next stall'); $('lang').hidden = false; for (const p of ['learn', 'offer', 'wear', 'adult', 'who', 'fjoin']) $(p).hidden = true; $('hud').hidden = $('orders').hidden = $('foot').hidden = $('home').hidden = $('intro').hidden = true; $('end').hidden = false; $('menu').hidden = false; beep(523, 659, 784); net.push();
+  $('next').hidden = lv === LEVELS.length - 1 || !G.served && locked(lv + 1); $('next').textContent = tr(adult.on ? 'Lesson, then next stall' : 'Next stall'); $('lang').hidden = false; for (const p of ['learn', 'offer', 'wear', 'adult', 'who', 'fjoin']) $(p).hidden = true; $('hud').hidden = $('orders').hidden = $('foot').hidden = $('calls').hidden = $('home').hidden = $('intro').hidden = true; $('end').hidden = false; $('menu').hidden = false; beep(523, 659, 784); net.push();
 }
 function pause(on) { if (state !== 'play' && state !== 'pause' || net.role === 'guest') return; state = on ? 'pause' : 'play'; buttons(); if (on) $('hint').textContent = tr('Paused.'); $('pause').blur(); net.push(); }
 function labels() {
@@ -1536,7 +1656,7 @@ $('fmake').onclick = () => { fam.open(Array.from(crypto.getRandomValues(new Uint
 $('fenter').onsubmit = e => { e.preventDefault(); const c = plain($('fin').value); $('fin').blur(); if (goodCode(c)) askJoin(c); else $('fstate').textContent = tr('That code does not look right. It has 16 letters and numbers.'); };
 $('bwear').onclick = () => { $('wmsg').textContent = ''; wardrobe(); }; $('blearn').onclick = () => school(null); $('badult').onclick = () => grown(false); $('wback').onclick = $('aback').onclick = home; $('whats').onclick = e => { const b = e.target.closest('button'); if (b) wear(+b.dataset.h); };
 $('agate').onsubmit = e => { e.preventDefault(); if (+$('aa').value === sum[0] * sum[1]) { $('aa').blur(); grown(true); } else { $('aa').value = ''; tone(200, 170); } };
-$('aset').onclick = e => { const id = e.target.id; if (!id || e.target.tagName !== 'BUTTON' || id === 'aback') return; if (id === 'aon') adult.on = 1; else if (id === 'aoff') adult.on = 0; else if (/^al\d/.test(id)) levelSetup(+id[2]); else if (id.startsWith('k5')) { const k = id.slice(2); adult.k5[k] = adult.k5[k] ? 0 : 1; if (!Object.values(adult.k5).some(Boolean)) adult.k5.math = 1; } else if (/^an\d/.test(id)) adult.n = +id[2]; else if (/^am\d/.test(id)) adult.mins = +id.slice(2); else if (id.startsWith('fq')) adult.frq = +id[2]; else if (id.startsWith('g4')) { const k = id.slice(2); adult.s4[k] = adult.s4[k] ? 0 : 1; if (!Object.values(adult.s4).some(Boolean)) adult.s4.math = 1; } else if (id === 'atab') adult.tab = adult.tab ? 0 : 1; else if (id.startsWith('as')) adult[id.slice(2)] = adult[id.slice(2)] ? 0 : 1; else if (id === 'aopen') { kept.open = LEVELS.length - 1; kept.done = LEVELS.length - 1; } else return; adult.at = Date.now(); keep(); grown(true); };
+$('aset').onclick = e => { const id = e.target.id; if (!id || e.target.tagName !== 'BUTTON' || id === 'aback') return; if (id === 'aon') adult.on = 1; else if (id === 'aoff') adult.on = 0; else if (/^al\d/.test(id)) levelSetup(+id[2]); else if (id.startsWith('k5')) { const k = id.slice(2); adult.k5[k] = adult.k5[k] ? 0 : 1; if (!Object.values(adult.k5).some(Boolean)) adult.k5.math = 1; } else if (/^an\d/.test(id)) adult.n = +id[2]; else if (/^am\d/.test(id)) adult.mins = +id.slice(2); else if (id === 'avon' || id === 'avoff') { adult.voice = id === 'avon' ? 1 : 0; if (!adult.voice) voice.close(); } else if (/^ac\d$/.test(id)) adult.call = +id[2]; else if (id.startsWith('fq')) adult.frq = +id[2]; else if (id.startsWith('g4')) { const k = id.slice(2); adult.s4[k] = adult.s4[k] ? 0 : 1; if (!Object.values(adult.s4).some(Boolean)) adult.s4.math = 1; } else if (id === 'atab') adult.tab = adult.tab ? 0 : 1; else if (id.startsWith('as')) adult[id.slice(2)] = adult[id.slice(2)] ? 0 : 1; else if (id === 'aopen') { kept.open = LEVELS.length - 1; kept.done = LEVELS.length - 1; } else return; adult.at = Date.now(); keep(); grown(true); };
 $('igo').onclick = () => play(lv); $('iback').onclick = home;
 for (const d of [0, 1, 2]) $('d' + d).onclick = () => { easy = d; keep(); home(); };
 $('lang').onclick = $('lang2').onclick = switchLang;
@@ -1595,7 +1715,7 @@ function loop(now) {                         // on a slow phone, take several sm
 }
 loadPlayer(crew.cur); labels(); { const f = /^#family-([A-Za-z0-9-]{16,20})$/.exec(location.hash), c = f && plain(f[1]); home(); if (c && goodCode(c) && ONLINE) { try { history.replaceState(null, '', location.pathname); } catch {} c === fam.code ? fam.begin() : askJoin(c); } else { fam.begin(); if (folk().length > 1 && !location.hash.startsWith('#join-')) who(); } } requestAnimationFrame(loop);
 { const m = /^#join-([A-Za-z0-9]{6})$/.exec(location.hash); if (m && ONLINE) { mode = 2; home(); net.join(m[1].toUpperCase()); } }
-if (location.hash === '#test') window.T_ = {net, free, spots, get state() { return state; }, LEVELS, intro, playStep, musicOn, get beat() { return beat; }, get ac() { return ac; }, step, tapTile, play, get G() { return G; }, get fine() { return fine; }, get kept() { return kept; }, get adult() { return adult; }, get best() { return best; }, get easy() { return easy; }, get crew() { return crew; }, fam, book, blend, join2, readPlayer, keep, little, NOUN, nextStep, QUAD, BANK, SOCIAL, sums4, bankAsk, quadAsk, socialAsk, plan4, FACTS, WORDS, sums, tableAsk, rhyme, offer, get les() { return les; }, timeLeft, home, get active() { return active; }, set active(v) { active = v; }, stop() { state = 'pause'; }, go() { state = 'play'; }};
+if (location.hash === '#test') window.T_ = {voice, callOut, callText,  net, free, spots, get state() { return state; }, LEVELS, intro, playStep, musicOn, get beat() { return beat; }, get ac() { return ac; }, step, tapTile, play, get G() { return G; }, get fine() { return fine; }, get kept() { return kept; }, get adult() { return adult; }, get best() { return best; }, get easy() { return easy; }, get crew() { return crew; }, fam, book, blend, join2, readPlayer, keep, little, NOUN, nextStep, QUAD, BANK, SOCIAL, sums4, bankAsk, quadAsk, socialAsk, plan4, FACTS, WORDS, sums, tableAsk, rhyme, offer, get les() { return les; }, timeLeft, home, get active() { return active; }, set active(v) { active = v; }, stop() { state = 'pause'; }, go() { state = 'play'; }};
 }
 </script>
 </body>

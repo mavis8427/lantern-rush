@@ -12,7 +12,12 @@ Open `index.html` in a browser. There is nothing to build or install. The fonts 
 2. Send the invite link, or read out the six-character room code. Up to four people can play, each on their own phone or computer.
 3. The host picks a stall. Friends can also join part-way through, and a spirit whose player leaves can be used by the host.
 
-The host's browser runs the game, so the host needs to keep the page open. Messages travel through free public MQTT relays (EMQX or HiveMQ). They carry only game moves, with no names or accounts, and the relays offer no uptime guarantee.
+The host's browser runs the game, so the host needs to keep the page open. Messages travel through free public MQTT relays (EMQX or HiveMQ), which offer no uptime guarantee. They are encrypted (AES-GCM) with a key made from the room code, so the relay sees neither the code nor the game. The host can remove a player from the room.
+
+### Talking to each other
+
+- **Picture calls:** tap a picture such as dough, help or serve. A bubble appears over your spirit, and each friend hears the call in the language chosen on their device (Chinese, English or French). No microphone is needed.
+- **Live voice:** off until a grown-up turns it on in **Grown-ups**. Sound goes directly between the players' devices with WebRTC, encrypted, and is never recorded. Connecting directly means the devices learn each other's network addresses, so share room codes only with people you know. There is no TURN server, so some networks cannot connect; picture calls still work there. Players in the same room should leave voice off to avoid echoes.
 
 ## Controls
 
